@@ -121,9 +121,9 @@
       {
         "id": "rustore",
         "type": "rustore",
-        "available": false,
-        "primary": false,
-        "url": "",
+        "available": true,
+        "primary": true,
+        "url": "https://www.rustore.ru/catalog/app/ru.porubezhye.game",
         "sublabel": {
           "ru": "Скачать в",
           "en": "Download on"
@@ -150,15 +150,6 @@
       }
     ],
     "storeBadges": [
-      {
-        "id": "rustore",
-        "store": "rustore",
-        "tone": "review",
-        "label": {
-          "ru": "На модерации в RuStore · скоро в сторе",
-          "en": "In RuStore review · coming soon"
-        }
-      },
       {
         "id": "appgallery",
         "store": "appgallery",
@@ -241,7 +232,7 @@
         "Без pay-to-win",
         "Одной рукой"
       ],
-      "storesNote": "Официальная сборка Velavant с GitHub Releases · Публикация в RuStore, Huawei AppGallery и VK Play в процессе",
+      "storesNote": "Доступно в RuStore и как официальный APK с GitHub Releases · Публикация в Huawei AppGallery и VK Play в процессе",
       "coverAlt": "Порубежье — пошаговая славянская тактика в стиле тёмного фэнтези",
       "features": [
         {
@@ -308,7 +299,7 @@
         "No Pay-to-Win",
         "One-Hand Play"
       ],
-      "storesNote": "Official Velavant build via GitHub Releases · RuStore, Huawei AppGallery & VK Play releases in progress",
+      "storesNote": "Available on RuStore and as an official APK via GitHub Releases · Huawei AppGallery & VK Play releases in progress",
       "coverAlt": "Porubezhye — dark Slavic folklore turn-based tactical RPG",
       "features": [
         {

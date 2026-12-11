@@ -432,7 +432,7 @@ async function runTests() {
       assert.ok(homeRu.body.includes("Crimson Dossier"));
       assert.ok(homeRu.body.includes("Часовой Ларь"));
       assert.ok(homeRu.body.includes("Subterra"));
-      assert.ok(homeRu.body.includes("На модерации в RuStore · скоро в сторе"));
+      assert.ok(homeRu.body.includes("btn-store-rustore"), "Live Porubezhye RuStore button should render on home page");
       assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
       assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе"));
       assert.ok(homeRu.body.includes("На модерации в VK Play (ПК) · скоро в каталоге"));
@@ -453,7 +453,7 @@ async function runTests() {
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip"));
       assert.ok(homeRu.body.includes("Трасса-0"));
-      assert.ok(!homeRu.body.includes("rustore.ru/catalog/app/ru.porubezhye.game"), "Outdated direct RuStore link should be removed");
+      assert.ok(homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore link should be rendered");
       assert.ok(!homeRu.body.includes("btn-store-appgallery"), "Inactive AppGallery button should stay hidden until URL is set");
 
       const homeEn = await httpGet(port, "/en/");
@@ -463,7 +463,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("Clockwork Vault"));
       assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 9 of 9"), "EN home should render platform filter with EN status text");
       assert.ok(homeEn.body.includes("/assets/projects/subterra/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
-      assert.ok(homeEn.body.includes("In RuStore review · coming soon"));
+      assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("In Huawei AppGallery review · coming soon"));
       assert.ok(homeEn.body.includes("In Huawei AppGallery review (Android, v1.1.0) · coming soon"));
       assert.ok(homeEn.body.includes("In VK Play review (PC) · coming soon"));
@@ -477,7 +477,7 @@ async function runTests() {
       const proj = await httpGet(port, "/projects/porubezhye/");
       assert.equal(proj.status, 200);
       assert.ok(proj.body.includes("Колесо умений"));
-      assert.ok(proj.body.includes("На модерации в RuStore · скоро в сторе"));
+      assert.ok(proj.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(proj.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
       assert.ok(proj.body.includes("Porubezhye.apk"));
 
