@@ -179,10 +179,10 @@
       }
     ],
     "privacy": {
-      "effectiveDate": "2026-12-05",
+      "effectiveDate": "2026-12-11",
       "effectiveDateDisplay": {
-        "ru": "5 декабря 2026 г.",
-        "en": "December 5, 2026"
+        "ru": "11 декабря 2026 г.",
+        "en": "December 11, 2026"
       },
       "collectsData": false,
       "offlineOnly": true,
@@ -204,10 +204,12 @@
       },
       "permissions": {
         "ru": [
-          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу)."
+          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу).",
+          "Локальное чтение датчика акселерометра устройства (не требует системного разрешения Android) используется исключительно в оперативной памяти для визуального эффекта параллакса на главном экране; показания датчика не сохраняются и не передаются за пределы устройства."
         ],
         "en": [
-          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access)."
+          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access).",
+          "Local reading of the device accelerometer sensor (requires no Android system permission) is processed exclusively in volatile memory for the main menu parallax tilt effect; sensor readings are never stored or transmitted off the device."
         ]
       },
       "storage": {
