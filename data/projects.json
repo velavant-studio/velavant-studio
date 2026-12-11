@@ -1,0 +1,2886 @@
+[
+  {
+    "slug": "porubezhye",
+    "status": "released",
+    "featured": true,
+    "order": 1,
+    "packageId": "ru.porubezhye.game",
+    "version": "1.0.2",
+    "ageRating": "12+",
+    "platforms": [
+      "Android",
+      "PC"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/porubezhye/cover_ru.webp",
+      "coverEn": "/assets/projects/porubezhye/cover_en.webp",
+      "ogImage": "/assets/projects/porubezhye/og.jpg",
+      "icon": "/assets/projects/porubezhye/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/porubezhye/01_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — главное меню с живой заставкой Марены",
+            "en": "Porubezhye — main menu featuring animated Marena backdrop"
+          },
+          "caption": {
+            "ru": "Главное меню и дух вечной зимы Марены",
+            "en": "Main menu and Marena's eternal winter"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/02_battle.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — пошаговый 3D-бой дружины против нечисти на гексах 8×10",
+            "en": "Porubezhye — turn-based 3D combat on an 8×10 hex battlefield"
+          },
+          "caption": {
+            "ru": "Тактический 3D-бой на гексах 8×10",
+            "en": "Tactical 3D 8×10 hex combat"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/03_map.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — карта кампании Акта I со стоянками, дорогами и врагами",
+            "en": "Porubezhye — Act I campaign map with routes and landmarks"
+          },
+          "caption": {
+            "ru": "Карта похода Акта I: Долина, Топи, Чёрный бор",
+            "en": "Act I campaign map across frontier biomes"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/04_ostrog.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — панорамная 2.5D-диорама Острога с постройками и гарнизоном",
+            "en": "Porubezhye — panoramic 2.5D Ostrog fortress diorama"
+          },
+          "caption": {
+            "ru": "Острог: укрепления, кузня, капище и гарнизон",
+            "en": "Ostrog fortress management diorama"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/05_skills.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — Колесо умений воеводы с 11 школами развития",
+            "en": "Porubezhye — Hero Skill Wheel with 11 schools"
+          },
+          "caption": {
+            "ru": "Колесо умений: 11 школ и 13 чар двух кругов",
+            "en": "Skill Wheel: 11 schools and 13 spells"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/06_bestiary.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — иллюстрированный Бестиарий существ и примет нечисти",
+            "en": "Porubezhye — illustrated Bestiary and Slavic folklore omens"
+          },
+          "caption": {
+            "ru": "Былины и Бестиарий: 24 отряда и 12 примет",
+            "en": "Lore & Bestiary: 24 units and 12 omens"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~173 МБ)",
+          "en": "Download APK (Android, ~173 MB)"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в RuStore · скоро в сторе",
+          "en": "In RuStore review · coming soon"
+        }
+      },
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
+          "en": "In Huawei AppGallery review · coming soon"
+        }
+      },
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в VK Play (ПК) · скоро в каталоге",
+          "en": "In VK Play review (PC) · coming soon"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-05",
+      "effectiveDateDisplay": {
+        "ru": "5 декабря 2026 г.",
+        "en": "December 5, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
+      "summary": {
+        "ru": "Текущая сборка игры полностью автономна: 0 разрешений Android, без учётных записей и сторонних трекеров. Прогресс хранится локально на устройстве.",
+        "en": "The current release is 100% offline: 0 Android permissions, no accounts, and no third-party tracking SDKs. Saves are stored locally on your device."
+      },
+      "permissions": {
+        "ru": [
+          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу)."
+        ],
+        "en": [
+          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access)."
+        ]
+      },
+      "storage": {
+        "ru": "Файлы сохранений кампании, настроек и «Свитка деяний» создаются и хранятся исключительно локально в изолированной памяти приложения на устройстве пользователя. Они никогда не отправляются на внешние серверы и полностью удаляются при очистке данных приложения или его деинсталляции в настройках ОС.",
+        "en": "Campaign saves, settings, and Chronicle records are stored exclusively on the user's device inside the application's private sandboxed storage. They are never transmitted to external servers and are deleted automatically when you clear app data or uninstall the game."
+      },
+      "networkAndThirdParties": {
+        "ru": "В текущую офлайн-сборку игры не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Приложение не устанавливает сетевых соединений. Если в будущих обновлениях будут добавлены сетевые функции или рекламные SDK, данная политика будет обновлена до их публикации. Магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические данные загрузки и обновлений согласно собственным политикам конфиденциальности.",
+        "en": "The current offline build contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or social plugins, and makes no network connections. If future updates introduce online features or ad SDKs, this policy will be updated prior to release. App stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical installation and update metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 12+. Поскольку приложение не собирает никаких персональных данных и не имеет сетевых функций, оно не осуществляет сбор сведений о детях и соответствует требованиям 152-ФЗ, COPPA и GDPR в части защиты несовершеннолетних.",
+        "en": "The game carries a 12+ age rating. Because the app collects zero personal data and has no network features, it never knowingly collects information from children and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
+      }
+    },
+    "ru": {
+      "title": "Порубежье",
+      "fullTitle": "Порубежье: Сказ о воеводе и Нави",
+      "statusLabel": "Релиз · Android / ПК",
+      "genre": "Пошаговая славянская тактика · Офлайн",
+      "shortDesc": "Сказ о воеводе и Нави в духе русской книжной графики. Отстраивайте Острог, ведите дружину в гексовые бои 8×10 и раскрывайте 12 примет нечисти в 5 главах кампании — без pay-to-win и таймеров энергии.",
+      "longDesc": [
+        "Край острогов стоит на границе Нави и мира живых. Из-за реки ползёт ледяной туман, а с ним — орды нечисти: упыри, навки, волколаки, болотные колдуны и древние князья Нави.",
+        "Возглавьте дружину воеводы Долослава, укрепите Острог, соберите ратников и богатырей и защитите родную землю от вечной зимы Марены. Игра создана в традициях русской книжной иллюстрации, полностью работает без интернета и удобно управляется одной рукой в портретной ориентации."
+      ],
+      "tags": [
+        "Гексовая тактика 8×10",
+        "Офлайн-кампания",
+        "Без pay-to-win",
+        "Одной рукой"
+      ],
+      "storesNote": "Официальная сборка Velavant с GitHub Releases · Публикация в RuStore, Huawei AppGallery и VK Play в процессе",
+      "coverAlt": "Порубежье — пошаговая славянская тактика в стиле тёмного фэнтези",
+      "features": [
+        {
+          "title": "Тактические битвы на гексах 8×10",
+          "text": "Пошаговый 3D-бой с динамической шкалой инициативы, кострами, телеграфируемыми умениями нечисти, ответными ударами и механикой «Ведание нечисти» (12 примет с обетами и оберегами)."
+        },
+        {
+          "title": "24 вида 2.5D-анимированных отрядов",
+          "text": "12 воинов дружины (от Ратников и Лучников до Витязей, Кудесников и Святогоров) и 12 видов нечисти Нави, Леса и Воды с живыми боевыми позами и эффектами."
+        },
+        {
+          "title": "Колесо умений и 11 школ",
+          "text": "Развивайте воеводу в 11 школах, открывайте абсолютную способность «Слово Перуна» и применяйте 13 чар двух кругов."
+        },
+        {
+          "title": "Панорамная диорама Острога",
+          "text": "Возводите тын и вежи от осад, куйте оружие в кузне, проводите обряды в Капище и формируйте строй дружины."
+        },
+        {
+          "title": "Акт I с озвучкой (Пролог + 5 глав)",
+          "text": "Ночной пролог «Купальский брод» с видеокатсценами, 192 озвученных реплики, моральные развилки и итоговый «Свиток деяний»."
+        },
+        {
+          "title": "Вольная карта и Ратный двор",
+          "text": "Процедурные походы с «Походом недели» и 3 классами героя, а также Вольная сеча и 10 тактических загадок старца Ведагора."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · ПК (Windows)"
+        },
+        {
+          "label": "Память",
+          "value": "От 2 ГБ ОЗУ · ~220 МБ свободного места"
+        },
+        {
+          "label": "Интернет",
+          "value": "Не требуется (100% офлайн)"
+        },
+        {
+          "label": "Разрешения Android",
+          "value": "0 разрешений"
+        },
+        {
+          "label": "Язык игры",
+          "value": "Русский (текст и озвучка)"
+        }
+      ]
+    },
+    "en": {
+      "title": "Porubezhye",
+      "fullTitle": "Porubezhye: Slavic Tactics RPG",
+      "statusLabel": "Released · Android / PC",
+      "genre": "Turn-Based Slavic Tactics · Offline",
+      "shortDesc": "A dark Slavic folklore tactics game inspired by classic illustrated tales. Rebuild the Keep, lead your warband into 8×10 hex battles, and uncover 12 omens across a 5-chapter campaign — no pay-to-win or stamina paywalls.",
+      "longDesc": [
+        "A frontier of wooden fortresses stands on the border between the living world and Nav. Icy mist creeps across the river, bringing hordes of mythological creatures: upyrs, navkas, volkolaks, swamp warlocks, and ancient princes of Nav.",
+        "Lead Voivode Doloslav's warband, fortify your Ostrog, recruit warriors and bogatyrs, and defend your homeland from Marena's eternal winter. Built for effortless one-handed portrait play with zero stamina timers, no pay-to-win, and full offline support."
+      ],
+      "tags": [
+        "8×10 Hex Tactics",
+        "Offline Campaign",
+        "No Pay-to-Win",
+        "One-Hand Play"
+      ],
+      "storesNote": "Official Velavant build via GitHub Releases · RuStore, Huawei AppGallery & VK Play releases in progress",
+      "coverAlt": "Porubezhye — dark Slavic folklore turn-based tactical RPG",
+      "features": [
+        {
+          "title": "Tactical 8×10 Hex Battles",
+          "text": "Classic turn-based 3D combat with an initiative timeline, campfires, telegraphed enemy skills, counterattacks, and the 12-omen Folklore system."
+        },
+        {
+          "title": "24 Animated 2.5D Units",
+          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with expressive combat poses and visual effects."
+        },
+        {
+          "title": "Skill Wheel & 11 Schools",
+          "text": "Customize your hero across 11 skill schools, unlock the ultimate Word of Perun, and master 13 spells across two magic circles."
+        },
+        {
+          "title": "Panoramic Ostrog Fortress",
+          "text": "Build palisades and watchtowers against sieges, forge weapons, perform rituals at the sanctuary, and command your garrison."
+        },
+        {
+          "title": "Act I Story Campaign",
+          "text": "Night prologue plus 5 chapters, 192 Russian-voiced dialogue lines, branching moral choices, and a final Chronicle of Deeds."
+        },
+        {
+          "title": "Free Map & Proving Grounds",
+          "text": "Procedural campaigns with weekly runs and 3 hero classes, plus Quick Skirmish and 10 handcrafted tactical puzzles."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (Windows)"
+        },
+        {
+          "label": "Memory & Storage",
+          "value": "2 GB RAM · ~220 MB free space"
+        },
+        {
+          "label": "Connection",
+          "value": "Not required (100% offline)"
+        },
+        {
+          "label": "Android Permissions",
+          "value": "0 permissions requested"
+        },
+        {
+          "label": "In-game Language",
+          "value": "Russian (UI & voiceover)"
+        }
+      ]
+    },
+    "flagship": true
+  },
+  {
+    "slug": "crimson-dossier",
+    "status": "released",
+    "featured": true,
+    "order": 2,
+    "packageId": "ru.velavant.crimson_dossier",
+    "version": "1.1.0",
+    "ageRating": "16+",
+    "platforms": [
+      "Android"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/crimson-dossier/cover_ru.webp",
+      "coverEn": "/assets/projects/crimson-dossier/cover_en.webp",
+      "ogImage": "/assets/projects/crimson-dossier/og.jpg",
+      "icon": "/assets/projects/crimson-dossier/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/crimson-dossier/01_room.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Багровое досье (Crimson Dossier) — осмотр Кабинета барона Вайса и поиск улик",
+            "en": "Crimson Dossier — inspecting Baron Weiss's study and searching for clues"
+          },
+          "caption": {
+            "ru": "Кабинет барона: осмотр сцены преступления и поиск скрытых улик",
+            "en": "Baron's study: inspect the crime scene and uncover hidden clues"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/02_verdict.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Багровое досье (Crimson Dossier) — доска свитков вердикта для самостоятельной дедукции",
+            "en": "Crimson Dossier — deduction verdict scroll board with fillable slots"
+          },
+          "caption": {
+            "ru": "Свиток I: восстановите хронологию ночи и соберите вердикт без угадайки",
+            "en": "Scroll I: reconstruct the night's timeline without hand-holding"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/03_confrontation.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Багровое досье (Crimson Dossier) — очная ставка с Кларой Вайс и предъявление улик",
+            "en": "Crimson Dossier — confrontation with Clara Weiss and presenting evidence"
+          },
+          "caption": {
+            "ru": "Очная ставка: ломайте алиби подозреваемых и слушайте 140 озвученных реплик",
+            "en": "Confrontation: break suspect alibis with 140 voiced lines"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/04_minigame_clock.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Багровое досье (Crimson Dossier) — тактильная мини-игра вскрытия часов в стиле гравюры",
+            "en": "Crimson Dossier — engraved brass clockwork tactile mini-game"
+          },
+          "caption": {
+            "ru": "20 тактильных мини-игр в стиле гравюры 1920-х: часы, замки, конверты, векселя",
+            "en": "20 engraved 1920s tactile mini-games: clocks, locks, envelopes, and notes"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/05_hub.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Багровое досье (Crimson Dossier) — картотека 9 дел 1928–1936 и режим «Чистый сыщик»",
+            "en": "Crimson Dossier — 1928–1936 archive of 9 cases and Pure Detective mode"
+          },
+          "caption": {
+            "ru": "Картотека из 9 дел 1928–1936 и режим «Чистый сыщик»",
+            "en": "Archive of 9 cases (1928–1936) and Pure Detective mode"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/06_board.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Багровое досье (Crimson Dossier) — Доска заговора «Алая Пломба» со связями между делами",
+            "en": "Crimson Dossier — Crimson Seal conspiracy board linking all 9 cases"
+          },
+          "caption": {
+            "ru": "Доска заговора «Алая Пломба» и финальное Мета-дело",
+            "en": "Crimson Seal conspiracy board and final Meta-Case"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~69 МБ)",
+          "en": "Download APK (Android, ~69 MB)"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
+          "en": "In Huawei AppGallery review · coming soon"
+        }
+      },
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в RuStore",
+          "en": "Preparing for RuStore release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-05",
+      "effectiveDateDisplay": {
+        "ru": "5 декабря 2026 г.",
+        "en": "December 5, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
+      "summary": {
+        "ru": "Текущая сборка детектива полностью автономна: 0 разрешений Android, без учётных записей и сторонних трекеров. Прогресс расследований и Доски заговора хранится локально на устройстве.",
+        "en": "The current release is 100% offline: 0 Android permissions, no accounts, and no third-party tracking SDKs. Case progress and Conspiracy Board saves stay on your device."
+      },
+      "permissions": {
+        "ru": [
+          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу)."
+        ],
+        "en": [
+          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access)."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс по 9 делам, заполненные свитки вердиктов, узлы Доски заговора и настройки звука хранятся исключительно локально в изолированной памяти приложения (allowBackup отключён). Данные никогда не передаются на внешние серверы и полностью удаляются при очистке данных приложения или его деинсталляции.",
+        "en": "Progress across all 9 cases, verdict scrolls, Conspiracy Board nodes, and audio settings are stored exclusively inside the app's private device storage (Android allowBackup is disabled). No data is ever sent to external servers, and all files are removed when you clear app data or uninstall the game."
+      },
+      "networkAndThirdParties": {
+        "ru": "В текущую офлайн-сборку приложения не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Игра не устанавливает сетевых соединений. Если в будущих обновлениях будут добавлены сетевые функции или рекламные SDK, данная политика будет обновлена до их публикации. Магазины приложений и площадки дистрибуции могут самостоятельно обрабатывать технические данные загрузки согласно собственным политикам конфиденциальности.",
+        "en": "The current offline build includes no ad networks, analytics SDKs, telemetry, crash reporters, or social plugins, and establishes no network connections. If future updates introduce online features or ad SDKs, this policy will be updated prior to release. App stores or distribution platforms may independently process technical download metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 16+. Приложение не собирает персональные данные и не имеет сетевых функций, поэтому не осуществляет сбор сведений о несовершеннолетних и соответствует требованиям 152-ФЗ, COPPA и GDPR.",
+        "en": "The game carries a 16+ age rating. Because the app collects zero personal data and has no network features, it never collects information from minors and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
+      }
+    },
+    "ru": {
+      "title": "Crimson Dossier",
+      "fullTitle": "Crimson Dossier — Алое досье",
+      "statusLabel": "Релиз · Android",
+      "genre": "Нуарный детектив-дедукция · Офлайн",
+      "shortDesc": "Мобильный нуар-детектив 1928–1936 гг. в духе The Case of the Golden Idol и Return of the Obra Dinn. 9 запутанных дел, 140 озвученных реплик, 20 тактильных мини-игр и Доска заговора «Алая Пломба» — 100% офлайн и без подсказок-спойлеров.",
+      "longDesc": [
+        "1928–1936 годы. За чередой закрытых убийств, поддельных векселей и таинственных исчезновений скрывается тайная сеть «Алая Пломба». В «Crimson Dossier / Алое досье» вы не кликаете готовые ответы в диалогах — вы сами осматриваете места преступлений, вскрываете тайники, сличаете протоколы и вручную собираете картину ночи в свитках вердикта.",
+        "Кампания объединяет 9 самостоятельных расследований в трёх актах, 144 нуарные иллюстрации в книжно-гравюрной эстетике, 140 озвученных реплик сыщика и подозреваемых, 20 тактильных мини-игр и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Игра работает полностью без интернета и поддерживает режим «Чистый сыщик» без наводок."
+      ],
+      "tags": [
+        "9 дел · 1928–1936",
+        "140 озвучек",
+        "20 мини-игр",
+        "100% офлайн"
+      ],
+      "storesNote": "Официальная офлайн-сборка Velavant (GitHub Releases) · На модерации в Huawei AppGallery, публикация в RuStore готовится",
+      "coverAlt": "Crimson Dossier (Алое досье) — нуарный детектив-дедукция 1928–1936",
+      "features": [
+        {
+          "title": "9 дел и Доска заговора «Алая Пломба»",
+          "text": "Три акта расследований 1928–1936 годов, связанные единой Доской заговора из 9 узлов и финальным Мета-делом с тремя концовками."
+        },
+        {
+          "title": "Честная дедукция без спойлеров",
+          "text": "В духе Golden Idol и Obra Dinn: восстанавливайте хронологию, мотивы и виновников в свитках вердикта с защитой от слепого перебора и режимом «Чистый сыщик»."
+        },
+        {
+          "title": "140 озвученных реплик и 13 тем",
+          "text": "Все 27 подозреваемых в 9 делах и сыщик говорят уникальными голосами в очных ставках и прологах под авторский нуарный саундтрек."
+        },
+        {
+          "title": "20 тактильных мини-игр",
+          "text": "Вскрывайте тайники, собирайте разорванные векселя, очищайте часы от сажи, подбирайте шифры и исследуйте конверты с виброоткликом."
+        },
+        {
+          "title": "144 нуарные гравюры и адаптивный интерфейс",
+          "text": "Эстетика стола детектива — тёмное дерево, состаренная бумага, латунь и сургуч, с поддержкой портрета, ландшафта и крупного шрифта до 200%."
+        },
+        {
+          "title": "100% офлайн и 0 разрешений",
+          "text": "Без обязательного интернета, pay-to-win и учётных записей. Весь прогресс хранится локально на устройстве."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Android 7.0+ (API 24+, arm64-v8a)"
+        },
+        {
+          "label": "Размер и память",
+          "value": "APK ~69 МБ · ~150 МБ свободного места"
+        },
+        {
+          "label": "Интернет",
+          "value": "Не требуется (100% офлайн)"
+        },
+        {
+          "label": "Разрешения Android",
+          "value": "0 разрешений"
+        },
+        {
+          "label": "Язык игры",
+          "value": "Русский (текст и 140 озвученных реплик)"
+        }
+      ]
+    },
+    "en": {
+      "title": "Crimson Dossier",
+      "fullTitle": "Crimson Dossier — Noir Deduction Mystery",
+      "statusLabel": "Released · Android",
+      "genre": "Noir Deduction Detective · Offline",
+      "shortDesc": "A 1928–1936 mobile noir deduction game inspired by The Case of the Golden Idol and Return of the Obra Dinn. 9 cases, 140 voiced lines, 20 tactile mini-games, and the Crimson Seal conspiracy board — 100% offline with zero spoiler hand-holding.",
+      "longDesc": [
+        "1928–1936. Behind a trail of locked-room murders, forged promissory notes, and disappearances lurks a clandestine network known as the Crimson Seal. In Crimson Dossier, you never pick pre-chewed dialogue answers — you inspect crime scenes, crack secret compartments, cross-check witness protocols, and assemble each verdict scroll yourself.",
+        "The full campaign spans 9 interconnected cases across three acts, 144 noir woodcut-inspired illustrations, 140 Russian-voiced lines for suspects and detective prologues, 20 tactile physical mini-games, and a Conspiracy Board leading into a 3-ending Meta-Case. Runs 100% offline with a Pure Detective no-hints mode."
+      ],
+      "tags": [
+        "9 Cases · 1928–1936",
+        "140 Voiced Lines",
+        "20 Mini-Games",
+        "100% Offline"
+      ],
+      "storesNote": "Official offline Velavant build (GitHub Releases) · In Huawei AppGallery review, RuStore release coming soon",
+      "coverAlt": "Crimson Dossier — 1928–1936 noir deduction detective game",
+      "features": [
+        {
+          "title": "9 Cases & Crimson Seal Conspiracy Board",
+          "text": "Three acts of 1928–1936 investigations tied together by a 9-node Conspiracy Board and a finale Meta-Case with three distinct endings."
+        },
+        {
+          "title": "Pure Deduction Without Spoilers",
+          "text": "Inspired by Golden Idol and Obra Dinn: reconstruct timelines, motives, and culprits on verdict scrolls with brute-force protection and Pure Detective mode."
+        },
+        {
+          "title": "140 Voiced Lines & 13 Noir Tracks",
+          "text": "All 27 suspects across 9 cases and the detective feature distinct Russian voiceover across confrontations and prologues."
+        },
+        {
+          "title": "20 Tactile Investigation Mini-Games",
+          "text": "Reassemble torn promissory notes, inspect soot-covered clocks, open sealed envelopes, and crack ciphers with subtle haptic feedback."
+        },
+        {
+          "title": "144 Noir Illustrations & Accessible UI",
+          "text": "Dark wood, aged paper, brass, and crimson wax seal art direction with full portrait/landscape layout and up to 200% font scaling."
+        },
+        {
+          "title": "100% Offline & Zero Permissions",
+          "text": "No internet required, no pay-to-win, no accounts, and zero permissions. Every save stays strictly on your device."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Android 7.0+ (API 24+, arm64-v8a)"
+        },
+        {
+          "label": "Download & Storage",
+          "value": "~69 MB APK · ~150 MB free space"
+        },
+        {
+          "label": "Connection",
+          "value": "Not required (100% offline)"
+        },
+        {
+          "label": "Android Permissions",
+          "value": "0 permissions requested"
+        },
+        {
+          "label": "In-game Language",
+          "value": "Russian (UI & 140 voiced lines)"
+        }
+      ]
+    },
+    "flagship": true
+  },
+  {
+    "slug": "chasovoy-lar",
+    "status": "released",
+    "featured": false,
+    "order": 3,
+    "packageId": "com.velavant.chasovoylar",
+    "version": "1.1.0",
+    "ageRating": "6+",
+    "platforms": [
+      "PC",
+      "Android"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/chasovoy-lar/cover_ru.webp",
+      "coverEn": "/assets/projects/chasovoy-lar/cover_en.webp",
+      "ogImage": "/assets/projects/chasovoy-lar/og.jpg",
+      "icon": "/assets/projects/chasovoy-lar/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/chasovoy-lar/01_chronometer.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — Глава I «Дорожный Хронометр»: антикварная шкатулка с эфирным кристаллом на столе мастерской",
+            "en": "Clockwork Vault — Chapter I Traveling Chronometer: antique brass-and-wood puzzle box with ether crystal"
+          },
+          "caption": {
+            "ru": "Глава I «Дорожный Хронометр»: резное дерево, латунь и эфирный кристалл",
+            "en": "Chapter I: Traveling Chronometer — carved birch, brass, and ether crystal"
+          }
+        },
+        {
+          "src": "/assets/projects/chasovoy-lar/02_monocle.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — оптический режим Янтарного Монокля, просвечивающий скрытые шестерни внутри ларца",
+            "en": "Clockwork Vault — Amber Monocle optical mode revealing hidden inner gears and pins"
+          },
+          "caption": {
+            "ru": "Янтарный Монокль: просвечивайте корпус и находите скрытые шестерни",
+            "en": "Amber Monocle: peer inside the casing to trace hidden gears and pins"
+          }
+        },
+        {
+          "src": "/assets/projects/chasovoy-lar/03_engraver.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — Глава II «Шкатулка Гравёра» с кодовыми барабанами и оптической шкалой",
+            "en": "Clockwork Vault — Chapter II Engraver's Box featuring code drums and optical dial"
+          },
+          "caption": {
+            "ru": "Глава II «Шкатулка Гравёра»: кодовые барабаны и оптическая шкала",
+            "en": "Chapter II: Engraver's Box — code drums and engraved optical scale"
+          }
+        },
+        {
+          "src": "/assets/projects/chasovoy-lar/04_astrolabe.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — Глава III «Астролябия Воронова» с поворотными кольцами и куполом",
+            "en": "Clockwork Vault — Chapter III Voronov's Astrolabe with rotating rings and domed mechanism"
+          },
+          "caption": {
+            "ru": "Глава III «Астролябия Воронова»: поворотные кольца и потайные затворы",
+            "en": "Chapter III: Voronov's Astrolabe — rotating rings and concealed shutters"
+          }
+        },
+        {
+          "src": "/assets/projects/chasovoy-lar/05_runes.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — скрытые римские руны на кольцах Астролябии в свете Янтарного Монокля",
+            "en": "Clockwork Vault — concealed Roman numerals revealed on the Astrolabe through the Amber Monocle"
+          },
+          "caption": {
+            "ru": "Скрытые руны и внутренние пути штифтов под янтарной линзой",
+            "en": "Hidden numerals and internal pin pathways revealed through the amber lens"
+          }
+        },
+        {
+          "src": "/assets/projects/chasovoy-lar/06_pendulum.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — Глава IV «Сердце Маятника»: финальный механический ларец с камертоном и резонаторами",
+            "en": "Clockwork Vault — Chapter IV Heart of the Pendulum: final puzzle box with tuning fork and resonators"
+          },
+          "caption": {
+            "ru": "Глава IV «Сердце Маятника»: финальный ларец с резонаторами и развязкой",
+            "en": "Chapter IV: Heart of the Pendulum — final resonator box and mystery finale"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~99 МБ)",
+          "en": "Download APK (Android, ~99 MB)"
+        }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге",
+          "en": "In VK Play review (PC, v1.0.0) · coming soon"
+        }
+      },
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе",
+          "en": "In Huawei AppGallery review (Android, v1.1.0) · coming soon"
+        }
+      },
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к публикации в RuStore (Android, v1.1.0)",
+          "en": "Preparing for RuStore release (Android, v1.1.0)"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-08",
+      "effectiveDateDisplay": {
+        "ru": "8 декабря 2026 г.",
+        "en": "December 8, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "VK Play",
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
+      "summary": {
+        "ru": "Текущая сборка «Часового Ларя» v1.1.0 полностью автономна: 0 системных разрешений, без учётных записей, сетевых запросов и сторонних трекеров. Весь прогресс глав и настроек хранится локально на устройстве.",
+        "en": "The current v1.1.0 release of Clockwork Vault (Chasovoy Lar) is 100% offline: 0 system permissions, no accounts, no network requests, and no third-party tracking SDKs. Chapter progress and settings are stored strictly locally on your device."
+      },
+      "permissions": {
+        "ru": [
+          "Игра не запрашивает ни одного системного разрешения (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам или личным файлам пользователя)."
+        ],
+        "en": [
+          "The game requests zero system permissions (0 permissions: no internet, location, camera, microphone, contacts, or personal file access)."
+        ]
+      },
+      "storage": {
+        "ru": "Сохранения открытых глав, Журнала писем и настроек звука/графики создаются и хранятся исключительно локально в изолированном каталоге приложения на ПК (Windows) или смартфоне (Android). Данные никогда не передаются на внешние серверы и удаляются при очистке данных или удалении игры.",
+        "en": "Unlocked chapters, Letter Journal state, and audio/graphics preferences are stored exclusively locally inside the application's private user-data directory on PC (Windows) or Android. Save files are never transmitted to external servers and are removed when clearing app data or uninstalling the game."
+      },
+      "networkAndThirdParties": {
+        "ru": "В текущую офлайн-сборку игры не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Приложение не устанавливает сетевых соединений. Если в будущих обновлениях будут добавлены сетевые функции или рекламные SDK, данная политика будет обновлена до их публикации. Магазины и лаунчеры (VK Play, RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические данные загрузки и обновлений согласно собственным политикам конфиденциальности.",
+        "en": "The current offline build contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or social plugins, and establishes no network connections. If future updates introduce online features or ad SDKs, this policy will be updated prior to release. Distribution platforms (VK Play, RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical download and update metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 6+. «Часовой Ларь» — спокойная логическая головоломка без насилия, онлайн-чатов и сетевых функций. Игра не собирает никаких персональных данных и соответствует требованиям 152-ФЗ, COPPA и GDPR в части защиты несовершеннолетних.",
+        "en": "The game carries a 6+ age rating. Clockwork Vault is a calm logic puzzle with no violence, online chat, or network features. Because it collects zero personal data, it never knowingly collects information from children and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
+      }
+    },
+    "ru": {
+      "title": "Часовой Ларь",
+      "fullTitle": "Часовой Ларь — Тактильный 3D-пазл",
+      "statusLabel": "Релиз v1.1.0 · ПК / Android",
+      "genre": "Тактильная 3D-головоломка · Офлайн",
+      "shortDesc": "Санкт-Петербург, 1899 год. В тихой мастерской пропавшего часовщика Воронова остались четыре антикварные механические шкатулки. Вращайте ларцы на 360°, тяните латунные засовы, просвечивайте скрытые шестерни Янтарным Моноклем и раскройте тайну эфирного кристалла.",
+      "longDesc": [
+        "Санкт-Петербург, 1899 год. На рабочем столе пропавшего петербургского часовщика Александра Петровича Воронова при свете керосиновой лампы стоят четыре ювелирных механических ларца. Каждый хранит запертый механизм, потайные шестерни и письмо-улику, ведущее к разгадке исчезновения мастера.",
+        "«Часовой Ларь» — камерная тактильная 3D-головоломка от первого лица, вдохновлённая классическими механическими шкатулками-диорамами. Здесь нет таймеров, навязчивых подсветок и «пиксель-хантинга»: вы сами осматриваете стыки карельской берёзы и старой латуни, тянете задвижки вдоль пазов, подбираете ключи и наводите Янтарный Монокль, чтобы увидеть скрытый механизм внутри корпуса."
+      ],
+      "tags": [
+        "4 главы-шкатулки",
+        "Янтарный Монокль",
+        "ASMR-механизмы",
+        "100% офлайн · 6+"
+      ],
+      "storesNote": "Официальный APK v1.1.0 доступен напрямую · На модерации в VK Play (ПК) и Huawei AppGallery (Android), готовится релиз в RuStore",
+      "coverAlt": "Часовой Ларь — антикварная 3D-шкатулка с латунным механизмом и эфирным кристаллом",
+      "features": [
+        {
+          "title": "4 уникальные 3D-шкатулки из Blender",
+          "text": "«Дорожный Хронометр», «Шкатулка Гравёра», «Астролябия Воронова» и «Сердце Маятника» — авторские диорамы из дерева, латуни и янтаря со своими замками, барабанами, кольцами и резонаторами."
+        },
+        {
+          "title": "Оптический Янтарный Монокль",
+          "text": "Переключайтесь в режим янтарной линзы, чтобы просвечивать стенки ларца, отслеживать пути внутренних штифтов, скрытые шестерни и гравированные римские руны."
+        },
+        {
+          "title": "Тактильное взаимодействие и ASMR-звук",
+          "text": "Плавное вращение на 360° и приближение, весомые щелчки засовов, скрип дерева, звон ключей и 28 аутентичных звуков часовой мастерской."
+        },
+        {
+          "title": "Журнал писем и бережные подсказки",
+          "text": "Открывайте иллюстрированные письма-улики с гравюрами в Журнале; при желании доступна ненавязчивая 3-ступенчатая система подсказок по кнопке «?»."
+        },
+        {
+          "title": "Честная одиночная кампания без спешки",
+          "text": "45–60 минут камерного вдумчивого прохождения, 100% офлайн, 0 системных разрешений, без таймеров энергии, pay-to-win и агрессивной монетизации."
+        },
+        {
+          "title": "Комфортная игра на ПК и подготовка Android",
+          "text": "Плавная работа на 60 FPS под Windows x64 с мышью (орбита, зум и перетаскивание деталей) и подготовленный тач-профиль под смартфоны Android."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа (ПК)",
+          "value": "Windows 10 / 11 (64-bit), Vulkan 1.1+"
+        },
+        {
+          "label": "Процессор и ОЗУ",
+          "value": "2-ядерный x86-64 от 2.0 ГГц · от 2 ГБ ОЗУ (рек. 4 ГБ)"
+        },
+        {
+          "label": "Видеокарта и диск",
+          "value": "Intel UHD / AMD Vega / NVIDIA GTX 750+ · ~300 МБ на диске"
+        },
+        {
+          "label": "Android",
+          "value": "Android 8.0+ (arm64-v8a), APK ~99 МБ, 0 разрешений"
+        },
+        {
+          "label": "Подключение",
+          "value": "Не требуется (100% офлайн)"
+        },
+        {
+          "label": "Язык игры и рейтинг",
+          "value": "Русский (интерфейс и письма) · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Clockwork Vault",
+      "fullTitle": "Clockwork Vault (Chasovoy Lar) — Tactile 3D Puzzle",
+      "statusLabel": "Release v1.1.0 · PC / Android",
+      "genre": "Tactile 3D Puzzle Box · Offline",
+      "shortDesc": "Saint Petersburg, 1899. Inside the quiet workshop of vanished watchmaker A. P. Voronov sit four intricate mechanical puzzle boxes. Orbit each diorama in 360°, slide brass latches, peer inside through the Amber Monocle, and uncover the secret of the ether crystal.",
+      "longDesc": [
+        "Saint Petersburg, 1899. Under the warm glow of a kerosene lamp in missing watchmaker Alexander Voronov's workshop rest four handcrafted mechanical puzzle boxes. Every chest conceals interlocking gears, hidden compartments, and an illustrated letter shedding light on the master's disappearance.",
+        "Clockwork Vault (Chasovoy Lar) is a chamber-scale first-person tactile 3D puzzle inspired by classic mechanical box dioramas. With no timers or hand-holding highlights, you examine carved birch and aged brass seams yourself, pull latches along physical grooves, turn keys, and engage the optical Amber Monocle to reveal concealed mechanisms within."
+      ],
+      "tags": [
+        "4 Puzzle Boxes",
+        "Amber Monocle",
+        "ASMR Clockwork",
+        "100% Offline · 6+"
+      ],
+      "storesNote": "Official Android APK v1.1.0 available directly · In VK Play (PC) and Huawei AppGallery (Android) review, RuStore coming soon",
+      "coverAlt": "Clockwork Vault — antique brass-and-wood 3D puzzle box with glowing ether crystal",
+      "features": [
+        {
+          "title": "4 Handcrafted 3D Diorama Boxes",
+          "text": "Traveling Chronometer, Engraver's Box, Voronov's Astrolabe, and Heart of the Pendulum — custom Blender PBR boxes with unique latches, code drums, rotating rings, and resonators."
+        },
+        {
+          "title": "Optical Amber Monocle",
+          "text": "Activate the amber lens to peer right through wooden panels, inspect internal gear trains, trace hidden pin paths, and uncover engraved Roman numerals."
+        },
+        {
+          "title": "Tactile Controls & ASMR Clockwork Audio",
+          "text": "Smooth 360° orbit and zoom paired with 28 crisp mechanical audio cues: brass clicks, turning tumblers, key locks, and a quiet workshop music box."
+        },
+        {
+          "title": "Illustrated Letter Journal & Gentle Hints",
+          "text": "Collect four engraved clue letters in your Journal, with an optional non-intrusive 3-step hint system whenever you want a gentle nudge."
+        },
+        {
+          "title": "Fair Standalone Campaign",
+          "text": "45–60 minutes of unhurried deduction, 100% offline, with zero system permissions, no energy timers, and no pay-to-win mechanics."
+        },
+        {
+          "title": "Smooth PC Play & Upcoming Android",
+          "text": "Stable 60 FPS on Windows x64 with precise mouse orbit, zoom, and latch dragging, plus a dedicated touch layout prepared for Android."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform (PC)",
+          "value": "Windows 10 / 11 (64-bit), Vulkan 1.1+"
+        },
+        {
+          "label": "CPU & Memory",
+          "value": "Dual-core x86-64 2.0 GHz+ · 2 GB RAM (4 GB rec.)"
+        },
+        {
+          "label": "GPU & Storage",
+          "value": "Intel UHD / AMD Vega / NVIDIA GTX 750+ · ~300 MB disk"
+        },
+        {
+          "label": "Android",
+          "value": "Android 8.0+ (arm64-v8a), ~99 MB APK, 0 permissions"
+        },
+        {
+          "label": "Connection",
+          "value": "Not required (100% offline)"
+        },
+        {
+          "label": "In-game Language & Rating",
+          "value": "Russian (UI & letters) · 6+"
+        }
+      ]
+    },
+    "flagship": false
+  },
+  {
+    "slug": "trassa-0",
+    "status": "released",
+    "featured": true,
+    "order": 4,
+    "packageId": "com.trassa0.bronekonvoi",
+    "version": "1.0.0",
+    "ageRating": "12+",
+    "platforms": [
+      "Android"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/trassa-0/cover_ru.webp",
+      "coverEn": "/assets/projects/trassa-0/cover_en.webp",
+      "ogImage": "/assets/projects/trassa-0/og.jpg",
+      "icon": "/assets/projects/trassa-0/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/trassa-0/01_battle.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Трасса-0: Бронеконвой — боевой заезд на 8 полосах с дуговым разрядом Искры и рацией 2.0",
+            "en": "Trassa-0: Armored Convoy — 8-lane highway combat with Iskra's chain lightning overdrive and live radio HUD"
+          },
+          "caption": {
+            "ru": "8 полос Трассы-0: встречка ×1.5, дуговой Шквал и живая рация",
+            "en": "8-lane dieselpunk highway: oncoming ×1.5 risk, Overdrive & live radio"
+          }
+        },
+        {
+          "src": "/assets/projects/trassa-0/02_boss.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Трасса-0: Бронеконвой — дуэль с многосегментным Титаном Плавильщик КР-4 и отрывом бронеплит",
+            "en": "Trassa-0: Armored Convoy — multi-segment Titan boss duel with destructible armor plates"
+          },
+          "caption": {
+            "ru": "Дуэли с Титанами: срыв бронеплит, фазы и тактические узлы",
+            "en": "Multi-segment Titan duels: breakable armor plates & tactical nodes"
+          }
+        },
+        {
+          "src": "/assets/projects/trassa-0/03_garage.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Трасса-0: Бронеконвой — Гараж-диорама, конструктор палубы 4×3 и сварка первой Химеры с Гайкой",
+            "en": "Trassa-0: Armored Convoy — Hangar diorama, 4×3 truck deck builder, and Welded Chimera crafting with Gaika"
+          },
+          "caption": {
+            "ru": "Палуба 4×3, Сварные Химеры, 4 Концерна и живой Гараж-диорама",
+            "en": "4×3 truck deck, Welded Chimeras, 4 Concerns & living Hangar diorama"
+          }
+        },
+        {
+          "src": "/assets/projects/trassa-0/04_jump.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Трасса-0: Бронеконвой — 2D-прыжок тягача с автовоза-трамплина над минами и лазерным телеграфом",
+            "en": "Trassa-0: Armored Convoy — airborne 2D ramp jump over mines and laser telegraphs"
+          },
+          "caption": {
+            "ru": "Автовозы-трамплины, баррикады, ловушки и бильярд обломков",
+            "en": "Ramp jumps, destructible barricades, traps & flaming wreck billiards"
+          }
+        },
+        {
+          "src": "/assets/projects/trassa-0/05_train.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Трасса-0: Бронеконвой — кинематографичный перехват Бронепоезда на рельсовых полосах",
+            "en": "Trassa-0: Armored Convoy — high-speed Armored Train interception setpiece"
+          },
+          "caption": {
+            "ru": "Сетписы-погони: перехват Бронепоезда, Клещи и Вертолёт-Охотник",
+            "en": "Setpiece chases: Armored Train raid, Pincer Bulldozer & Hunter Chopper"
+          }
+        },
+        {
+          "src": "/assets/projects/trassa-0/06_crew.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Трасса-0: Бронеконвой — экран Экипажа кабины с 5 штурманами, их пассивками, модами Шквала и квестами",
+            "en": "Trassa-0: Armored Convoy — Cabin Crew screen featuring 5 unlockable navigators with passive perks and quests"
+          },
+          "caption": {
+            "ru": "5 штурманов в кабине со своими пассивками, Шквалом и квестами",
+            "en": "5 cabin navigators with unique passives, Overdrive mods & quests"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~59 МБ)",
+          "en": "Download APK (Android, ~59 MB)"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в RuStore",
+          "en": "Preparing for RuStore release"
+        }
+      },
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Huawei AppGallery",
+          "en": "Preparing for Huawei AppGallery release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-10",
+      "effectiveDateDisplay": {
+        "ru": "10 декабря 2026 г.",
+        "en": "December 10, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 1,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
+      "summary": {
+        "ru": "Игра полностью автономна: 0 сетевых разрешений, без учётных записей, рекламы, покупок и сторонних SDK. Используется только виброотклик (VIBRATE), а 3 слота сохранений хранятся локально на устройстве.",
+        "en": "The game is 100% offline with zero network permissions, accounts, ads, IAP, or third-party SDKs. Only standard haptic feedback (VIBRATE) is used, and all 3 save slots stay locally on your device."
+      },
+      "permissions": {
+        "ru": [
+          "android.permission.VIBRATE — используется исключительно для тактильного виброотклика тарана, стрельбы и сварки (интенсивность настраивается и полностью отключается в настройках игры).",
+          "Доступ к интернету (INTERNET), геолокации, камере, микрофону, контактам и внешним файлам не запрашивается."
+        ],
+        "en": [
+          "android.permission.VIBRATE — used solely for tactile haptic feedback during ramming, gunfire, and welding (adjustable and fully toggleable in game settings).",
+          "No internet (INTERNET), location, camera, microphone, contacts, or external storage permissions are requested."
+        ]
+      },
+      "storage": {
+        "ru": "Три независимых слота сохранений, резервные копии прогресса, настройки доступности и снимки чемпионских билдов хранятся исключительно в изолированной локальной памяти приложения на устройстве (Application.persistentDataPath). Данные никогда не отправляются на внешние серверы и удаляются при очистке данных приложения или деинсталляции.",
+        "en": "Three independent save slots, local backup snapshots, accessibility preferences, and champion build ghosts are stored exclusively inside the application's private sandboxed device storage (Application.persistentDataPath). No data is ever transmitted to external servers and all files are removed when you clear app data or uninstall the game."
+      },
+      "networkAndThirdParties": {
+        "ru": "В сборку игры не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или серверные сервисы. Приложение не устанавливает сетевых соединений. Магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические метаданные загрузки и обновлений согласно собственным политикам конфиденциальности.",
+        "en": "The build contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or backend services, and never opens network connections. App stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical download and update metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 12+. Поскольку приложение не собирает никаких персональных данных и не имеет сетевых функций, оно не осуществляет сбор сведений о детях и соответствует требованиям 152-ФЗ, COPPA и GDPR в части защиты несовершеннолетних.",
+        "en": "The game carries a 12+ age rating. Because the app collects zero personal data and has no network features, it never knowingly collects information from children and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
+      }
+    },
+    "ru": {
+      "title": "Трасса-0",
+      "fullTitle": "Трасса-0: Бронеконвой",
+      "statusLabel": "Релиз · Android (APK)",
+      "genre": "Дизельпанк road-shooter · Конструктор 4×3 · Офлайн",
+      "shortDesc": "Контактный дизельпанк road-shooter для одной руки. Соберите бронетягач на палубе 4×3, сварите 12 секретных Химер, рвитесь по встречке ×1.5 и сокрушите многосегментных Титанов — 60 FPS, русская озвучка и 0 доната.",
+      "longDesc": [
+        "Трасса-0 закрыта по приказу Правления. Последний бронеконвой с живым Янтарным Стержнем идёт на прорыв через промышленные ущелья, шлаковые печи, мосты и секретные кордоны. Управляйте тягачом одной рукой в портретном формате: маневрируйте по 8 полосам, выходите на встречку за ×1.5 добычи, сшибайте обломки в бильярд и перелетайте минные поля с автовозов-трамплинов.",
+        "Между рейсами перестраивайте кузов на тактической палубе 4×3: комбинируйте 6 асимметричных шасси, 28 модулей, 12 Сварных Химер, 4 Инженерных Концерна, 10 Контрабандных Прототипов и 5 штурманов экипажа. Кампания с озвученной рацией и комиксами, Система Немезиды и 6 эндгейм-режимов (Градус Безумия 1–20, Свалка-Спринт, Контракты-Пазлы, Босс-Раш, Дуэль с Призраком и Рейс Дня с кодами T0-XXXX) работают 100% офлайн."
+      ],
+      "tags": [
+        "Конструктор 4×3",
+        "Дизельпанк-экшен",
+        "Одной рукой · 60 FPS",
+        "100% офлайн"
+      ],
+      "storesNote": "Официальная подписанная сборка Velavant (v1.0.0, APK 59 МБ) с GitHub Releases · Готовится к выходу в RuStore и Huawei AppGallery",
+      "coverAlt": "Трасса-0: Бронеконвой — дизельпанк road-shooter с конструктором бронетягача 4×3",
+      "features": [
+        {
+          "title": "Конструктор палубы 4×3 и 12 Сварных Химер",
+          "text": "6 асимметричных шасси, 28 модулей с физикой центра тяжести и Огневыми Цепями, 12 свариваемых гибридов-Химер, 4 Инженерных Концерна (2/4/6), 10 Контрабандных Прототипов и эволюции стволов прямо в бою."
+        },
+        {
+          "title": "Живая 8-полосная трасса и контактная физика",
+          "text": "Бильярд горящих обломков, прыжки с автовозов-трамплинов, сдирание абордажников об отбойник, дозаправка борт-в-борт, 5 типов прицепов, взрываемые опоры эстакад и кинематографичные погони с Бронепоездом."
+        },
+        {
+          "title": "Многосегментные Титаны и 7+ секторов",
+          "text": "Боссы с отрываемой по фазам бронёй, тактическими узлами, фланговыми контр-таранами и уникальными дуэльными механиками под 3-слойный адаптивный дизельпанк-OST и Пиратское Радио."
+        },
+        {
+          "title": "5 штурманов, Рация 2.0 и Немезида",
+          "text": "Нанимайте штурманов с уникальными пассивками, модами Шквала и квестами, слушайте 108 озвученных реплик по рации и мстите рейдеру-Немезиде, вернувшемуся с копией вашей лучшей пушки."
+        },
+        {
+          "title": "6 эндгейм-режимов и оффлайн-коды T0-XXXX",
+          "text": "Градус Безумия (1–20), 5-минутный рогалик-драфт «Свалка-Спринт», 18 Контрактов-Пазлов, Босс-Раш, Стрельбище, Дуэль с Призраком своего билда, Рейс Дня и Музей Трофеев с Джукбоксом."
+        },
+        {
+          "title": "60 FPS, доступность и честный офлайн",
+          "text": "Удобное управление одной рукой (Правша/Левша), 3 палитры дальтоников, масштаб шрифта до 130%, 3 слота сохранений, 0 рекламы, 0 доната и 0 сетевых разрешений."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Android 8.0+ (API 26+, arm64-v8a / armeabi-v7a)"
+        },
+        {
+          "label": "Память",
+          "value": "От 2 ГБ ОЗУ · ~59 МБ APK (~120 МБ места)"
+        },
+        {
+          "label": "Интернет",
+          "value": "Не требуется (100% офлайн)"
+        },
+        {
+          "label": "Разрешения Android",
+          "value": "Только VIBRATE (отключаемый виброотклик), 0 сетевых"
+        },
+        {
+          "label": "Язык игры",
+          "value": "Русский (интерфейс и 108 голосовых реплик)"
+        }
+      ]
+    },
+    "en": {
+      "title": "Trassa-0",
+      "fullTitle": "Trassa-0: Armored Convoy",
+      "statusLabel": "Released · Android (APK)",
+      "genre": "Dieselpunk Road-Shooter · 4×3 Deck Builder · Offline",
+      "shortDesc": "One-handed dieselpunk road-shooter & armored truck builder. Engineer your rig on a 4×3 deck, weld 12 secret Chimeras, ride oncoming traffic for ×1.5 loot, and dismantle multi-segment Titans — 60 FPS, zero IAP, 100% offline.",
+      "longDesc": [
+        "Highway Zero is sealed by the Directorate. The last armored convoy carrying a live Amber Core breaks through industrial canyons, smelter furnaces, bridges, and barricades. Drive one-handed in portrait view across 8 lanes: risk oncoming lanes for ×1.5 scrap, play flaming wreck billiards, and launch off carrier ramps over mines and boss lasers.",
+        "Between runs, rebuild your truck on a tactical 4×3 deck combining 6 asymmetric chassis, 28 modules, 12 Welded Chimeras, 4 Engineering Concerns, 10 Contraband Prototypes, and 5 cabin navigators. Features a voiced story campaign with comic panels, a Nemesis vendetta system, and 6 endgame modes (Madness 1–20, Scrap Sprint, 18 Puzzle Contracts, Boss Rush, Ghost Duel, and Daily Run with T0-XXXX offline build codes)."
+      ],
+      "tags": [
+        "4×3 Rig Builder",
+        "Dieselpunk Action",
+        "One-Hand · 60 FPS",
+        "100% Offline"
+      ],
+      "storesNote": "Official signed Velavant build (v1.0.0, 59 MB APK) via GitHub Releases · Preparing for RuStore & Huawei AppGallery",
+      "coverAlt": "Trassa-0: Armored Convoy — dieselpunk road-shooter with 4×3 armored rig builder",
+      "features": [
+        {
+          "title": "4×3 Deck Builder & 12 Welded Chimeras",
+          "text": "6 asymmetric chassis, 28 modules with Center-of-Gravity drift & Fire Chains, 12 hybrid Welded Chimeras, 4 Engineering Concerns (2/4/6), 10 Contraband Prototypes, and mid-run weapon evolutions."
+        },
+        {
+          "title": "Living 8-Lane Highway & Contact Physics",
+          "text": "Flaming wreck billiards, 2D airborne ramp jumps, scraping harpoon boarders off guardrails, side-by-side tanker refueling, 5 trailers, destructible traps, and Armored Train chase setpieces."
+        },
+        {
+          "title": "Multi-Segment Titans & 7+ Sectors",
+          "text": "Boss duels with breakable phase armor, tactical weak nodes, and counter-ramming mechanics backed by a 3-layer adaptive dieselpunk OST and switchable Pirate Radio stations."
+        },
+        {
+          "title": "5 Navigators, Live Radio & Nemesis",
+          "text": "Recruit cabin navigators with unique passives, Overdrive mods, and quests, hear 108 Russian-voiced radio lines, and hunt down Nemesis raiders wielding copies of your top weapon."
+        },
+        {
+          "title": "6 Endgame Modes & T0-XXXX Codes",
+          "text": "Madness Heat (1–20), 5-minute Scrap Sprint draft roguelite, 18 Puzzle Contracts, Boss Rush, Shooting Range, Champion Ghost Duel, deterministic Daily Runs, Trophy Museum & Jukebox."
+        },
+        {
+          "title": "60 FPS, Accessibility & True Offline",
+          "text": "One-hand ergonomics (Left/Right presets), 3 colorblind palettes, up to 130% UI font scaling, 3 save slots, zero ads, zero IAP, and zero network permissions."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Android 8.0+ (API 26+, arm64-v8a / armeabi-v7a)"
+        },
+        {
+          "label": "Memory & Storage",
+          "value": "2 GB RAM · ~59 MB APK (~120 MB free space)"
+        },
+        {
+          "label": "Connection",
+          "value": "Not required (100% offline)"
+        },
+        {
+          "label": "Android Permissions",
+          "value": "VIBRATE only (toggleable haptics), 0 network perms"
+        },
+        {
+          "label": "In-game Language",
+          "value": "Russian (UI & 108 voiced radio lines)"
+        }
+      ]
+    },
+    "flagship": false
+  },
+  {
+    "slug": "proba-999",
+    "status": "released",
+    "featured": true,
+    "order": 5,
+    "packageId": "com.proba999.game",
+    "version": "1.2.0",
+    "ageRating": "16+",
+    "platforms": [
+      "Android",
+      "PC"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/proba-999/cover_ru.webp",
+      "coverEn": "/assets/projects/proba-999/cover_en.webp",
+      "ogImage": "/assets/projects/proba-999/og.jpg",
+      "icon": "/assets/projects/proba-999/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/proba-999/01_workbench.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Проба 999 — верстак мастера подделок с весами и выбором сердечника в 1995 году",
+            "en": "Proba 999 — 1995 underground forger's workbench with scales and metal core selection"
+          },
+          "caption": {
+            "ru": "Верстак под зелёной лампой: подбор сердечника и точный вес",
+            "en": "Workbench under the green lamp: metal core & weight balance"
+          }
+        },
+        {
+          "src": "/assets/projects/proba-999/02_magnet_duel.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Проба 999 — дуэль проверки поддельного слитка 585 магнитом",
+            "en": "Proba 999 — tense magnet inspection duel over a forged 585 gold bar"
+          },
+          "caption": {
+            "ru": "Дуэль проверок: весы, магнит, кислота, напильник и УФ",
+            "en": "Inspection duels: scales, magnet, acid, file, and UV lamp"
+          }
+        },
+        {
+          "src": "/assets/projects/proba-999/03_watch_craft.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Проба 999 — ручная сборка и клеймение швейцарских часов в Акте 2",
+            "en": "Proba 999 — crafting and stamping counterfeit Swiss watches in Act 2"
+          },
+          "caption": {
+            "ru": "Акт 2 «Скупка у вокзала»: швейцарские часы и точечный воск",
+            "en": "Act 2 Station Pawnshop: luxury watches and selective wax coating"
+          }
+        },
+        {
+          "src": "/assets/projects/proba-999/04_boss_arkady.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Проба 999 — финальная схватка с боссом Аркадием за царский портсигар с клеймом 999",
+            "en": "Proba 999 — final boss showdown with Arkady over a 999-stamped imperial relic"
+          },
+          "caption": {
+            "ru": "Клеймо «999» ради ×3 выручки и скрытая проверка босса",
+            "en": "Risk the 999 stamp for ×3 payout and survive hidden boss checks"
+          }
+        },
+        {
+          "src": "/assets/projects/proba-999/05_trick_shop.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Проба 999 — лавка подпольных уловок с 8 инструментами и расходниками",
+            "en": "Proba 999 — underground trick shop with 8 tools and consumables"
+          },
+          "caption": {
+            "ru": "Лавка уловок: диммер лампы, анти-УФ лак и дым папиросы",
+            "en": "Trick shop: lamp dimmer, anti-UV lacquer, and smoke screens"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~43 МБ)",
+          "en": "Download APK (Android, ~43 MB)"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в RuStore",
+          "en": "Preparing for RuStore release"
+        }
+      },
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Huawei AppGallery",
+          "en": "Preparing for Huawei AppGallery release"
+        }
+      },
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "soon",
+        "label": {
+          "ru": "Планируется на ПК в VK Play",
+          "en": "Planned for PC on VK Play"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-10",
+      "effectiveDateDisplay": {
+        "ru": "10 декабря 2026 г.",
+        "en": "December 10, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 1,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "VK Play",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store"
+      ],
+      "summary": {
+        "ru": "Игра полностью автономна: без доступа в интернет, без учётных записей, рекламы и сторонних SDK. Используется только системный виброотклик (VIBRATE), а сохранения хранятся локально на устройстве.",
+        "en": "The game is 100% offline with zero network access, accounts, ads, or third-party SDKs. Only standard haptic feedback (VIBRATE) is requested, and saves stay locally on your device."
+      },
+      "permissions": {
+        "ru": [
+          "android.permission.VIBRATE — используется исключительно для тактильного виброотклика инструментов на верстаке (можно отключить в настройках игры).",
+          "Доступ к интернету (INTERNET), геолокации, камере, микрофону, контактам и внешним файлам не запрашивается."
+        ],
+        "en": [
+          "android.permission.VIBRATE — used solely for tactile haptic feedback during workbench crafting (can be disabled in game settings).",
+          "No internet (INTERNET), location, camera, microphone, contacts, or external storage permissions are requested."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс кампании, рекорды и аудио-настройки сохраняются исключительно в изолированной локальной памяти приложения на устройстве (user://settings.json и каталог user://saves/). Облачное резервное копирование Android отключено (allowBackup=false); данные никогда не отправляются на внешние серверы.",
+        "en": "Campaign progress, records, and audio preferences are stored solely inside the application's private sandboxed device storage (user://settings.json and user://saves/). Android cloud backup is disabled (allowBackup=false); no data is ever transmitted externally."
+      },
+      "networkAndThirdParties": {
+        "ru": "В текущую офлайн-сборку не встроены рекламные сети, аналитические SDK, телеметрия или краш-репортеры; сетевые соединения не устанавливаются. Если в будущих версиях появятся сетевые функции, политика будет обновлена до их публикации. Магазины приложений (RuStore, Huawei AppGallery, VK Play и др.) обрабатывают технические метаданные загрузки по собственным политикам.",
+        "en": "The current offline release integrates no ad networks, analytics SDKs, telemetry, or crash reporters and performs zero network requests. If online features are added in future releases, this policy will be updated prior to publication. App stores (RuStore, Huawei AppGallery, VK Play, etc.) handle technical download metadata under their own policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 16+ (нуарная криминальная тематика 1995 года без графического насилия). Приложение не собирает персональные данные пользователей любого возраста и соответствует требованиям 152-ФЗ, COPPA и GDPR.",
+        "en": "The game carries a 16+ age rating (1995 noir crime theme without graphic violence). The app collects zero personal data from users of any age and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Проба 999",
+      "fullTitle": "Проба 999 — Симулятор мастера подделок 1995",
+      "statusLabel": "Релиз v1.2.0 · Android",
+      "genre": "Тактильный нуар-симулятор · Офлайн",
+      "shortDesc": "Постсоветский нуар-симулятор подпольного мастера в ломбарде 1995 года: собирайте подделки из компромиссных материалов, бейте клеймо «999» ради ×3 выручки и выживите в дуэли проверок.",
+      "longDesc": [
+        "Приволжск, осень 1995 года. За зелёным сукном под жёлтой лампой вы изготавливаете поддельные банковские слитки, царские червонцы, золотые печатки, швейцарские часы и антикварные реликвии для 10 колоритных покупателей и боссов.",
+        "Идеального рецепта не существует: свинец держит вес, но мнётся на напильнике; сталь звенит, но тянется к магниту; воск спасает от кислоты, но плавится зажигалкой и светится в УФ. Кампания охватывает 3 акта (15 дней, 45 заказов, 3 концовки) с 8 подпольными уловками и 47 ASMR-звуками — полностью офлайн."
+      ],
+      "tags": [
+        "Крафт руками",
+        "Дуэль проверок",
+        "3 акта · 1995",
+        "100% офлайн"
+      ],
+      "storesNote": "Официальный APK v1.2.0 с живой озвучкой 102 реплик доступен напрямую (GitHub Releases) · Публикация в RuStore, Huawei AppGallery и VK Play готовится",
+      "coverAlt": "Проба 999 — нуарный стол скупщика 1995 года с зелёной лампой, весами и золотым портсигаром",
+      "features": [
+        {
+          "title": "Физический конфликт материалов",
+          "text": "Выбирайте сердечник (латунь, свинец, сталь, бронза), сыпьте дробь на живых чашечных весах, наносите позолоту, точечный воск по 3 зонам, обжигайте горелкой и бейте клеймо «Б/П», «585» или «999»."
+        },
+        {
+          "title": "9 проверок и 4 перехвата",
+          "text": "Весы, кислота, магнит, лупа, напильник, звон, УФ-фонарик, зажигалка и нюх. Рисковое клеймо «999» (до ×3 выручки) запускает скрытую проверку, которую можно сбить «Диммером лампы», «Подменой гирьки» или «Дымом папиросы»."
+        },
+        {
+          "title": "Кампания из 3 актов и 10 персонажей",
+          "text": "Пройдите путь от «Подвала у рынка» через «Скупку у вокзала» до «Закрытого аукциона авторитетов» (15 дней, 45 заказов, 3 босса и 3 концовки)."
+        },
+        {
+          "title": "Лавка уловок и 47 ASMR-звуков",
+          "text": "8 постоянных и расходных предметов (кварцевый песок, серная мазь, лак «Анти-УФ», конверт в ОБЭП) и сочный тактильный звук каждого инструмента."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформы",
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · ПК (план VK Play)"
+        },
+        {
+          "label": "Интернет",
+          "value": "Не требуется (100% офлайн)"
+        },
+        {
+          "label": "Разрешения Android",
+          "value": "1 разрешение (только виброотклик VIBRATE)"
+        },
+        {
+          "label": "Язык и возраст",
+          "value": "Русский · 16+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Proba 999",
+      "fullTitle": "Proba 999 — 1995 Underground Forger Simulator",
+      "statusLabel": "Release v1.2.0 · Android",
+      "genre": "Tactile Noir Crafting Sim · Offline",
+      "shortDesc": "A post-Soviet 1995 pawnshop noir simulator: forge gold bars, coins, and luxury watches from compromised materials, risk the 999 hallmark for ×3 payout, and survive tense inspection duels.",
+      "longDesc": [
+        "Privolzhsk, autumn 1995. Under a green desk lamp, you hand-craft counterfeit gold bars, imperial coins, signet rings, Swiss watches, and antique relics for 10 eccentric buyers and underworld bosses.",
+        "Every material is a trade-off: lead matches weight but fails the file; steel rings true but betrays you to the magnet; wax blocks acid yet melts under flame and glows in UV light. Features a 3-act campaign (15 days, 45 orders, 3 endings), 8 shop tricks, and 47 ASMR sounds — 100% offline."
+      ],
+      "tags": [
+        "Hands-On Crafting",
+        "Inspection Duels",
+        "3 Acts · 1995 Noir",
+        "100% Offline"
+      ],
+      "storesNote": "Official APK v1.2.0 with 102 Russian-voiced lines available directly (GitHub Releases) · RuStore, Huawei AppGallery & VK Play releases coming soon",
+      "coverAlt": "Proba 999 — 1995 noir pawnshop desk with green banker's lamp, brass scales, and gold case",
+      "features": [
+        {
+          "title": "Material Trade-Offs & Hands-On Craft",
+          "text": "Pick a metal core (brass, lead, steel, bronze), balance shot on live scales, swipe gold plating, apply zoned wax, scorch with a torch, and strike a hallmark (Unmarked, 585, or 999)."
+        },
+        {
+          "title": "9 Inspection Tests & 4 Counter-Tricks",
+          "text": "Scales, acid, magnet, loupe, file, ring test, UV lamp, lighter, and scent. Stamping 999 multiplies payouts up to ×3 but triggers a hidden boss check you must disrupt with lamp dimmers, switched weights, or smoke."
+        },
+        {
+          "title": "3-Act Campaign & 10 Characters",
+          "text": "Climb from the Market Basement to the Station Pawnshop and the Underground Boss Auction across 15 days, 45 orders, 3 bosses, and 3 endings."
+        },
+        {
+          "title": "Trick Shop & 47 ASMR Sounds",
+          "text": "Unlock 8 tools and consumables including anti-UV lacquer, sulfur paste, quartz grit, and bribes, backed by tactile tool audio."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platforms",
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (planned VK Play)"
+        },
+        {
+          "label": "Connection",
+          "value": "Not required (100% offline)"
+        },
+        {
+          "label": "Android Permissions",
+          "value": "1 permission (VIBRATE haptics only)"
+        },
+        {
+          "label": "Language & Rating",
+          "value": "Russian · 16+"
+        }
+      ]
+    },
+    "flagship": false
+  },
+  {
+    "slug": "shlyuz-7",
+    "status": "released",
+    "featured": true,
+    "order": 6,
+    "packageId": "ru.kravtsov.shlyuz7",
+    "version": "1.1.0",
+    "ageRating": "12+",
+    "platforms": [
+      "Android",
+      "PC"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/shlyuz-7/cover_ru.webp",
+      "coverEn": "/assets/projects/shlyuz-7/cover_en.webp",
+      "ogImage": "/assets/projects/shlyuz-7/og.jpg",
+      "icon": "/assets/projects/shlyuz-7/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/shlyuz-7/01_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Ночной шлюз-7 — главное меню со схемой станции Орбита-7 и осциллографом",
+            "en": "Night Airlock-7 — main menu with Orbita-7 station schematic and oscilloscope"
+          },
+          "caption": {
+            "ru": "Терминал СКД-84: старт ночной вахты на «Орбите-7»",
+            "en": "SKD-84 Terminal: starting the night watch aboard Orbita-7"
+          }
+        },
+        {
+          "src": "/assets/projects/shlyuz-7/02_deck7_shift.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Ночной шлюз-7 — пульт диспетчера Палубы-7 с дымом, тумблерами шины и клапаном стравливания",
+            "en": "Night Airlock-7 — Deck-7 dispatcher console with smoke hazard, power bus switches, and vent cover"
+          },
+          "caption": {
+            "ru": "Шина питания, Failsafe/Fail-secure двери и аварийный клапан",
+            "en": "Power bus jumpers, Failsafe/Fail-secure doors & emergency vent"
+          }
+        },
+        {
+          "src": "/assets/projects/shlyuz-7/03_evac_shift8.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Ночной шлюз-7 — Смена 8 на 9-отсечной схеме эвакуационного узла Шлюз-7Б",
+            "en": "Night Airlock-7 — Shift 8 on the 9-room Airlock-7B evacuation deck schematic"
+          },
+          "caption": {
+            "ru": "Смена 8: перегрев реактора и эвакуация через Шлюз-7Б",
+            "en": "Shift 8: reactor overheat and Airlock-7B capsule evacuation"
+          }
+        },
+        {
+          "src": "/assets/projects/shlyuz-7/04_acpu_report.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Ночной шлюз-7 — Акт приёмки вахты на перфоленте АЦПУ-84 в янтарной ЭЛТ-теме",
+            "en": "Night Airlock-7 — Shift report on ACPU-84 fanfold paper in amber CRT theme"
+          },
+          "caption": {
+            "ru": "Акт приёмки вахты АЦПУ-84 и 3 темы ЭЛТ-люминофора",
+            "en": "ACPU-84 shift report printouts and 3 CRT phosphor themes"
+          }
+        },
+        {
+          "src": "/assets/projects/shlyuz-7/05_endings_archive.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Ночной шлюз-7 — Архив Орбиты-7 с древом 5 финалов и медалями",
+            "en": "Night Airlock-7 — Orbita-7 Archive showing the 5-ending branching tree"
+          },
+          "caption": {
+            "ru": "Архив: древо 5 финалов, 24 медали и 15 записок экипажа",
+            "en": "Archive: 5-ending tree, 24 medals, and 15 crew logs"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~56 МБ)",
+          "en": "Download APK (Android, ~56 MB)"
+        }
+      },
+      {
+        "id": "pc-direct",
+        "type": "apk",
+        "available": true,
+        "primary": false,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip",
+        "label": {
+          "ru": "Скачать для ПК (Windows, ~67 МБ)",
+          "en": "Download PC (Windows, ~67 MB)"
+        }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в VK Play (ПК)",
+          "en": "Preparing for VK Play release (PC)"
+        }
+      },
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в RuStore (Android)",
+          "en": "Preparing for RuStore release (Android)"
+        }
+      },
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Huawei AppGallery",
+          "en": "Preparing for Huawei AppGallery release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-10",
+      "effectiveDateDisplay": {
+        "ru": "10 декабря 2026 г.",
+        "en": "December 10, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 1,
+      "storesTargeted": [
+        "VK Play",
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store"
+      ],
+      "summary": {
+        "ru": "Полный офлайн без рекламы, таймеров энергии, доната и сетевых запросов. Используется только виброотклик устройства (VIBRATE), а сейвы и архив хранятся локально.",
+        "en": "100% offline with zero ads, stamina timers, microtransactions, or network requests. Uses only device haptics (VIBRATE), with all saves and archive progress stored locally."
+      },
+      "permissions": {
+        "ru": [
+          "android.permission.VIBRATE — используется только для 9 профилей тактильного виброотклика тумблеров и сигналов тревоги пульта (отключается в настройках).",
+          "Сетевой доступ (INTERNET), камера, микрофон, геолокация, контакты и внешнее хранилище не запрашиваются."
+        ],
+        "en": [
+          "android.permission.VIBRATE — used solely for the 9 tactile switch and alarm haptic profiles (can be disabled in settings).",
+          "No internet (INTERNET), camera, microphone, location, contacts, or external storage permissions are requested."
+        ]
+      },
+      "storage": {
+        "ru": "Слоты кампании (slot_1..3 с резервными копиями .bak), мета-профиль Архива (meta_profile.json с контрольной суммой целостности) и настройки ЭЛТ-темы хранятся локально в изолированном каталоге user://saves/. Облачный бэкап Android отключён (allowBackup=false); данные никуда не передаются.",
+        "en": "Campaign slots (slot_1..3 with .bak backups), the Archive meta-profile (meta_profile.json with integrity checksum), and CRT settings are stored locally inside the private user://saves/ directory. Android cloud backup is disabled (allowBackup=false); zero data leaves the device."
+      },
+      "networkAndThirdParties": {
+        "ru": "В игру не встроены рекламные сети, аналитические SDK, телеметрия или сторонние сетевые модули. Приложение не обращается к интернету. Площадки дистрибуции (VK Play, RuStore, Huawei AppGallery и др.) обрабатывают технические сведения о загрузке согласно собственным политикам.",
+        "en": "No advertising networks, analytics SDKs, telemetry, or third-party networking modules are included. The game never connects to the internet. Distribution stores (VK Play, RuStore, Huawei AppGallery, etc.) process download metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг — 12+ (научно-фантастический триллер о техногенной аварии на схеме ЭЛТ без графического насилия). Приложение не собирает персональные данные и полностью соответствует 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating: 12+ (retro sci-fi crisis thriller rendered on schematic CRT monitors without graphic violence). Zero personal data is collected, complying with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Ночной шлюз-7",
+      "fullTitle": "Ночной шлюз-7 — Тактический триллер диспетчера 1986",
+      "statusLabel": "Релиз v1.1.0 · Android / ПК",
+      "genre": "Ретро-футуристичный тактический триллер · Офлайн",
+      "shortDesc": "Асимметричный тактический триллер диспетчера орбитальной станции 1986 года: управляйте шиной питания, гермодверями и рацией за ЭЛТ-пультом без оружия, где спасение одного отсека бьёт по соседнему экипажу.",
+      "longDesc": [
+        "Ноябрь 1986 года, орбитальная станция «Орбита-7». Вы — ночной диспетчер пульта СКД-84. Оружия нет: в вашем распоряжении лишь 4–5 перемычек шины питания на 6+ цепей, клапаны стравливания воздуха, отзыв ключ-карт и радиоэфир с автопаузой.",
+        "Внутренние двери без тока уходят в Failsafe (распахиваются), внешние шлюзы — в Fail-secure (клинит), а сканер видит лишь число меток и ID карты, но не лица людей. В игре — 8 ночных смен, 12 судеб экипажа, 5 финалов, «Бесконечная вахта», 6 сценариев «Чёрные ящики», Архив и 334 озвученные реплики на русском."
+      ],
+      "tags": [
+        "ЭЛТ-пульт 1986",
+        "334 озвуч. реплики",
+        "8 смен · 5 финалов",
+        "100% офлайн"
+      ],
+      "storesNote": "Официальные сборки Android (APK) и ПК (Windows ZIP) v1.1.0 с эмоциональной озвучкой 334 реплик доступны напрямую · Публикация в VK Play, RuStore и Huawei AppGallery готовится",
+      "coverAlt": "Ночной шлюз-7 — ЭЛТ-терминал диспетчера орбитальной станции Орбита-7 с перемычками питания",
+      "features": [
+        {
+          "title": "Тактика ЭЛТ-пульта СКД-84",
+          "text": "Жёсткий дефицит перемычек, асимметрия гермодверей (Failsafe / Fail-secure), задымление, утечки O₂, перегрузки конденсатора и крышка аварийного стравливания."
+        },
+        {
+          "title": "Разоблачение без радара лиц",
+          "text": "Сканер показывает лишь число живых меток и номер карты — подмену пропуска и саботаж приходится вычислять по табелю, журналу СКД и 334 озвученным репликам рации."
+        },
+        {
+          "title": "8 ночных смен и 5 финалов",
+          "text": "Сквозная история 12 членов экипажа на трёх палубах, перфоленты АЦПУ-84 после каждой вахты и ветвящееся древо концовок."
+        },
+        {
+          "title": "Эндгейм и тонкая настройка",
+          "text": "«Бесконечная вахта», 6 испытаний «Чёрный ящик», Архив (24 медали, 15 записок), 3 темы ЭЛТ-люминофора, шрифт 115% и 9 профилей виброотклика."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформы",
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · ПК (Windows / VK Play)"
+        },
+        {
+          "label": "Интернет",
+          "value": "Не требуется (100% офлайн)"
+        },
+        {
+          "label": "Разрешения Android",
+          "value": "1 разрешение (только виброотклик VIBRATE)"
+        },
+        {
+          "label": "Язык и возраст",
+          "value": "Русский (текст и 334 реплики озвучки) · 12+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Night Airlock-7",
+      "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7) — 1986 Dispatcher Thriller",
+      "statusLabel": "Release v1.1.0 · Android / PC",
+      "genre": "Retro-Futuristic Tactical Thriller · Offline",
+      "shortDesc": "An asymmetric 1986 orbital station dispatcher thriller: manage scarce power bus jumpers, Failsafe/Fail-secure bulkheads, and radio comms from an unarmed CRT console where saving one deck endangers another.",
+      "longDesc": [
+        "November 1986, orbital station Orbita-7. Sitting at the SKD-84 night shift console without weapons, you juggle 4–5 power jumpers across 6+ circuits, airlock vent valves, keycard revocations, and auto-paused radio calls.",
+        "Internal doors fail open (Failsafe) without power while exterior airlocks jam shut (Fail-secure), and sensors report only life-sign counts and badge IDs — never faces. Features 8 story shifts, 12 crew fates, 5 endings, Endless Watch, 6 Black Box scenarios, and 334 Russian-voiced radio lines."
+      ],
+      "tags": [
+        "1986 CRT Console",
+        "334 Voiced Lines",
+        "8 Shifts · 5 Endings",
+        "100% Offline"
+      ],
+      "storesNote": "Official Android (APK) and PC (Windows ZIP) v1.1.0 builds with 334 emotionally voiced lines available directly · VK Play, RuStore & Huawei AppGallery releases coming soon",
+      "coverAlt": "Night Airlock-7 — retro green phosphor orbital station dispatcher console with power bus jumpers",
+      "features": [
+        {
+          "title": "SKD-84 CRT Console Tactics",
+          "text": "Tight power bus limits, asymmetric Failsafe/Fail-secure doors, smoke, O₂ leaks, capacitor overloads, and a guarded emergency venting cover."
+        },
+        {
+          "title": "Deduction Without Face Radars",
+          "text": "Cross-check life-sign counts, keycard logs, crew manifests, and 334 voiced radio transmissions to catch spoofed badges and sabotage."
+        },
+        {
+          "title": "8-Shift Campaign & 5 Endings",
+          "text": "Follow 12 crew members across three station decks with ACPU-84 fanfold shift reports and a branching 5-ending archive tree."
+        },
+        {
+          "title": "Endgame & Accessibility",
+          "text": "Endless Watch mode, 6 Black Box challenges, 24 medals, 15 notes, 3 CRT phosphor themes, 115% large font mode, and 9 haptic profiles."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platforms",
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (Windows / VK Play)"
+        },
+        {
+          "label": "Connection",
+          "value": "Not required (100% offline)"
+        },
+        {
+          "label": "Android Permissions",
+          "value": "1 permission (VIBRATE haptics only)"
+        },
+        {
+          "label": "Language & Rating",
+          "value": "Russian (UI & 334 voiced lines) · 12+"
+        }
+      ]
+    },
+    "flagship": false
+  },
+  {
+    "slug": "rune-blast",
+    "status": "released",
+    "featured": true,
+    "order": 7,
+    "packageId": "web.velavant.rune_blast",
+    "version": "0.5.0",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/rune-blast/cover_ru.webp",
+      "coverEn": "/assets/projects/rune-blast/cover_en.webp",
+      "ogImage": "/assets/projects/rune-blast/og.jpg",
+      "icon": "/assets/projects/rune-blast/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/rune-blast/01_hammer_strike.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Рунная Доска 8×8 — комбо-удар самоцветными рунами и заряд Молота Перуна",
+            "en": "Rune Board 8×8 — rune gem combo line clear and Perun's Hammer charge"
+          },
+          "caption": {
+            "ru": "Сжигание линий, комбо ×3 и заряд «Молота Перуна» 3×3",
+            "en": "Line clears, ×3 combo multiplier, and 3×3 Perun's Hammer"
+          }
+        },
+        {
+          "src": "/assets/projects/rune-blast/02_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Рунная Доска 8×8 — главное меню на резной дубовой доске",
+            "en": "Rune Board 8×8 — main menu on a carved oak board"
+          },
+          "caption": {
+            "ru": "Классика и «Приключение дня» на резной дубовой доске",
+            "en": "Classic endless mode and Daily Adventure on carved oak"
+          }
+        },
+        {
+          "src": "/assets/projects/rune-blast/03_themes.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Рунная Доска 8×8 — выбор из 6 тем оформления доски без paywall",
+            "en": "Rune Board 8×8 — 6 unlockable board themes with no paywalls"
+          },
+          "caption": {
+            "ru": "6 тем доски (Резной дуб, Зимний терем, Малахит и др.)",
+            "en": "6 board themes unlocked purely through gameplay milestones"
+          }
+        },
+        {
+          "src": "/assets/projects/rune-blast/04_achievements.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Рунная Доска 8×8 — экран 8 игровых достижений",
+            "en": "Rune Board 8×8 — 8 gameplay achievements screen"
+          },
+          "caption": {
+            "ru": "8 достижений и суточные серии на 3 языках (RU / EN / TR)",
+            "en": "8 achievements and daily streaks in RU, EN & TR"
+          }
+        }
+      ]
+    },
+    "stores": [],
+    "storeBadges": [
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
+        }
+      },
+      {
+        "id": "telegram",
+        "store": "telegram",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится для Telegram Mini Apps",
+          "en": "Preparing for Telegram Mini Apps"
+        }
+      },
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится для VK / ОК Игр",
+          "en": "Preparing for VK / OK Games"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-10",
+      "effectiveDateDisplay": {
+        "ru": "10 декабря 2026 г.",
+        "en": "December 10, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "Yandex Games",
+        "Telegram Mini Apps",
+        "VK / OK Games"
+      ],
+      "summary": {
+        "ru": "HTML5-игра без собственного бэкенда и трекеров Velavant. Прогресс хранится локально в браузере (localStorage) и синхронизируется исключительно через официальный SDK выбранной площадки (Яндекс Игры, VK Bridge или Telegram WebApp). В сборках Яндекс Игр и VK доступна реклама площадки; в Telegram Mini Apps реклама отсутствует.",
+        "en": "An HTML5 web game with no Velavant backend or analytics trackers. Progress is saved locally in your browser (localStorage) and optionally synced via the official host platform SDK (Yandex Games, VK Bridge, or Telegram WebApp). Platform ads appear only in Yandex/VK builds; the Telegram Mini App build is ad-free."
+      },
+      "permissions": {
+        "ru": [
+          "Игра запускается в песочнице веб-браузера / WebView и не запрашивает системных разрешений устройства (камера, микрофон, геолокация, контакты, файлы — 0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside a standard web browser / WebView sandbox and requests zero device permissions (no camera, microphone, location, contacts, or file access)."
+        ]
+      },
+      "storage": {
+        "ru": "Рекорд, открытые темы доски, достижения и серия «Приключения дня» сохраняются локально в браузере под ключом localStorage rune_blast_save_v1, а при запуске на платформе дублируются в облачное хранилище соответствующего SDK под ключом rb_save (YaGames Player Data / VK Storage / Telegram CloudStorage). Внутренний диагностический буфер ошибок хранится только в ОЗУ вкладки и маскирует токены авторизации.",
+        "en": "High scores, unlocked themes, achievements, and Daily Adventure streaks are stored locally in browser localStorage (rune_blast_save_v1) and synced to the host platform's cloud storage under rb_save (YaGames Player Data, VK Storage, or Telegram CloudStorage). An in-memory diagnostic ring buffer never leaves the tab and masks auth tokens."
+      },
+      "networkAndThirdParties": {
+        "ru": "Студия Velavant не размещает собственных серверов, сторонних трекеров (Google Analytics, AppMetrica и др.) и не продаёт данные. В каждую сборку на этапе компиляции включается ровно один официальный SDK площадки: Яндекс Игры (YaGames — облачный сейв, лидерборд rune_blast_best, полноэкранная и rewarded-реклама), VK / ОК (@vkontakte/vk-bridge — хранилище, лидерборд, нативная реклама, виброотклик) либо Telegram Mini Apps (Telegram.WebApp — CloudStorage, язык интерфейса, виброотклик, без рекламы). Обработка данных внутри этих SDK регулируется политиками Яндекса, VK и Telegram.",
+        "en": "Velavant operates no game servers and embeds no third-party analytics trackers (such as Google Analytics or AppMetrica). Each platform build compiles strictly one official host SDK: Yandex Games (YaGames for cloud save, rune_blast_best leaderboard, interstitial & rewarded ads), VK / OK (@vkontakte/vk-bridge for storage, leaderboard, native ads & haptics), or Telegram Mini Apps (Telegram.WebApp for CloudStorage, language & haptics with no ads). Data processed by host SDKs is governed by Yandex, VK, and Telegram privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг — 6+ (семейная логическая головоломка без насилия; в версиях Яндекс Игр и VK показывается реклама площадки). Velavant не собирает персональные данные детей и соблюдает требования 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating: 6+ (family-friendly logic puzzle with no violence; Yandex Games and VK builds display host platform ads). Velavant collects no personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Рунная Доска 8×8",
+      "fullTitle": "Рунная Доска 8×8 — Тактильная рунная головоломка",
+      "statusLabel": "Скоро · Web HTML5",
+      "genre": "Тактильная головоломка 8×8 · HTML5",
+      "shortDesc": "Тактильная HTML5-головоломка 8×8 на резной дубовой доске: укладывайте самоцветные руны без поворота, сжигайте линии с древесно-каменным ASMR и заряжайте удар «Молота Перуна» 3×3.",
+      "longDesc": [
+        "На дубовой доске в кованой бронзовой оправе вы размещаете по 3 рунные фигуры из полированного янтаря, малахита, лазурита, граната и аметиста. Смещённый touch-offset не даёт пальцу закрыть фигуру на смартфоне, а собранные ряды и столбцы раскалываются с искрами и гусельной пентатоникой.",
+        "Серии комбо заряжают «Молот Перуна» — спасительный удар по зоне 3×3. Внутри два режима (Классика с лидербордом и суточное «Приключение дня» D1–D7), 6 открываемых тем доски и 8 достижений на русском, английском и турецком языках."
+      ],
+      "tags": [
+        "Головоломка 8×8",
+        "Молот Перуна 3×3",
+        "Приключение дня",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Веб-сборки v0.5.0 готовы к выкладке в Яндекс Игры, Telegram Mini Apps и VK / ОК",
+      "coverAlt": "Рунная Доска 8×8 — резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
+      "features": [
+        {
+          "title": "Тактильная укладка 8×8 и touch-offset",
+          "text": "Честный спавнер троек без тупиков, подсветка замыкаемых линий, комбо-множитель до ×5.0 и удобный сдвиг фигуры над пальцем для игры одной рукой."
+        },
+        {
+          "title": "«Молот Перуна» 3×3",
+          "text": "Заряжайте кованый молот сериями линий и пробивайте любую зону 3×3 в критический момент забега."
+        },
+        {
+          "title": "Классика и «Приключение дня» (D1–D7)",
+          "text": "Бесконечный режим на рекорд плюс суточные испытания с единым сидом и авторскими раскладами на сбор янтаря."
+        },
+        {
+          "title": "6 тем доски и 8 достижений без paywall",
+          "text": "«Резной дуб», «Берестяной свет», «Обсидиан кузни», «Зимний терем», «Малахит» и «Золото Порубежья» открываются за игровые успехи."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (браузер смартфона 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "Яндекс Игры · Telegram Mini Apps · VK / ОК Игры"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~50 КБ (мгновенный старт без скачивания)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Rune Board 8×8",
+      "fullTitle": "Rune Board 8×8 — Tactile Wood & Gem Puzzle",
+      "statusLabel": "Coming Soon · Web HTML5",
+      "genre": "Tactile 8×8 Block Puzzle · HTML5",
+      "shortDesc": "A tactile 8×8 puzzle on a carved oak board: place gemstone rune pieces without rotation, clear lines with wood-and-stone ASMR, and charge the 3×3 Perun's Hammer smash.",
+      "longDesc": [
+        "Arrange sets of three rune shapes carved from amber, malachite, lapis, garnet, and amethyst across a bronze-trimmed oak grid. Mobile touch-offset keeps your finger from hiding the piece, while cleared rows and columns shatter with golden sparks and pentatonic chimes.",
+        "Combo streaks charge Perun's Hammer to smash any 3×3 area in tight spots. Includes Classic Endless mode with leaderboards, Daily Adventure (D1–D7 seeded puzzles), 6 unlockable board themes, and 8 achievements in RU, EN, and TR."
+      ],
+      "tags": [
+        "8×8 Block Puzzle",
+        "3×3 Hammer Smash",
+        "Daily Adventure",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Release v0.5.0 web builds are prepared for Yandex Games, Telegram Mini Apps, and VK / OK",
+      "coverAlt": "Rune Board 8×8 — carved oak puzzle board with gemstone runes and Perun's Hammer strike",
+      "features": [
+        {
+          "title": "Tactile 8×8 Grid & Touch-Offset",
+          "text": "Fair deadlock-aware piece spawning, line-clear previews, combo multipliers up to ×5.0, and one-handed mobile drag offset."
+        },
+        {
+          "title": "3×3 Perun's Hammer",
+          "text": "Charge the forged hammer through combo clears to shatter any 3×3 cluster when the board gets tight."
+        },
+        {
+          "title": "Classic & Daily Adventure (D1–D7)",
+          "text": "Chase high scores in Endless mode or solve seeded daily amber-collection layouts to build a streak."
+        },
+        {
+          "title": "6 Themes & 8 Achievements",
+          "text": "Unlock Carved Oak, Birch Light, Forge Obsidian, Winter Terem, Malachite, and Frontier Gold purely through play."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9 browsers)"
+        },
+        {
+          "label": "Distribution",
+          "value": "Yandex Games · Telegram Mini Apps · VK / OK Games"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~50 KB (instant browser launch)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    },
+    "flagship": false
+  },
+  {
+    "slug": "gear-bastion",
+    "status": "released",
+    "featured": true,
+    "order": 8,
+    "packageId": "web.velavant.gear_bastion",
+    "version": "0.5.1",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/gear-bastion/cover_ru.webp",
+      "coverEn": "/assets/projects/gear-bastion/cover_en.webp",
+      "ogImage": "/assets/projects/gear-bastion/og.jpg",
+      "icon": "/assets/projects/gear-bastion/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/gear-bastion/01_showcase.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шестерни и Волны — общий вид арены бастиона и верстака сцепления шестерён 5×5",
+            "en": "Gear Bastion — overview of the turret battle arena and 5×5 gear transmission workbench"
+          },
+          "caption": {
+            "ru": "Бой турелей на стене и живая цепь шестерён на верстаке 5×5",
+            "en": "Wall turret combat and live 5×5 gear transmission grid"
+          }
+        },
+        {
+          "src": "/assets/projects/gear-bastion/02_arena.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шестерни и Волны — оборона стены четырьмя архетипами турелей от волн роботов",
+            "en": "Gear Bastion — defending the bastion wall with four turret archetypes against bot swarms"
+          },
+          "caption": {
+            "ru": "4 архетипа турелей: Гвоздемёт, Пиломёт, Тесла и Крио-сопло",
+            "en": "4 turret archetypes: Nailgun, Sawblade, Tesla Coil & Cryo Nozzle"
+          }
+        },
+        {
+          "src": "/assets/projects/gear-bastion/03_workbench.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шестерни и Волны — сборка механической передачи от центрального Мотора до турелей до 4 звёзд",
+            "en": "Gear Bastion — wiring brass, steel, and overdrive gears from the central motor to merged turrets"
+          },
+          "caption": {
+            "ru": "Верстак 5×5: сцепление шестерён RPM/DMG/Crit и мерж до ★★★★",
+            "en": "5×5 Workbench: RPM/DMG/Crit gear chains and merging up to ★★★★"
+          }
+        }
+      ]
+    },
+    "stores": [],
+    "storeBadges": [
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
+        }
+      },
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Планируется в VK / ОК Играх",
+          "en": "Planned for VK / OK Games"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-10",
+      "effectiveDateDisplay": {
+        "ru": "10 декабря 2026 г.",
+        "en": "December 10, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": true,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "Yandex Games",
+        "VK / OK Games"
+      ],
+      "summary": {
+        "ru": "HTML5-игра без собственного сервера и трекеров Velavant. Сохранения хранятся локально в браузере (localStorage) и синхронизируются через официальный Yandex Games SDK v2, который также обеспечивает таблицу рекордов, рекламу площадки и опциональные покупки за Яны.",
+        "en": "An HTML5 web game with no Velavant backend or external trackers. Progress is stored locally in browser localStorage and synced via the official Yandex Games SDK v2, which also powers leaderboards, platform ads, and optional in-app purchases."
+      },
+      "permissions": {
+        "ru": [
+          "Игра работает в стандартной песочнице веб-браузера и не запрашивает системных разрешений устройства (камера, микрофон, геолокация, контакты, файлы — 0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside a standard web browser sandbox and requests zero device permissions (no camera, microphone, location, contacts, or file access)."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс Мастерской, рекорды волн, ежедневные награды и настройки сохраняются локально в браузере (ключ localStorage gb_save_v2) и при авторизации на площадке дублируются в облачное хранилище игрока YaGames (gbSave). Внутренний буфер диагностики очищает параметры URL и остаётся в памяти вкладки.",
+        "en": "Workshop upgrades, wave records, daily rewards, and settings are saved locally in browser localStorage (gb_save_v2) and synced to YaGames player cloud storage (gbSave) when signed into the platform. The in-memory diagnostics buffer strips URL queries and never transmits personal data."
+      },
+      "networkAndThirdParties": {
+        "ru": "Студия Velavant не имеет собственного бэкенда и не подключает сторонние аналитические трекеры. В сборку встроен официальный YaGames SDK v2 площадки Яндекс Игры: облачное сохранение (getPlayer), таблица рекордов (bastion_high_score), реклама (Rewarded, Interstitial с интервалом ≥ 90 с и Sticky-баннер) и опциональные внутриигровые покупки (no_ads, starter_pack, crystals_100), обрабатываемые исключительно платёжным шлюзом Яндекса. Все данные внутри SDK обрабатываются в соответствии с политикой конфиденциальности Яндекса.",
+        "en": "Velavant operates no servers and integrates no third-party analytics trackers. The build embeds the official Yandex Games YaGames SDK v2 for cloud saves (getPlayer), leaderboard (bastion_high_score), platform advertising (Rewarded, Interstitial with ≥ 90s cooldown, and Sticky banner), and optional in-app purchases (no_ads, starter_pack, crystals_100) handled exclusively by Yandex billing. All SDK data processing is governed by Yandex's privacy policy."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг — 6+ (мультяшная стратегия обороны против роботов без крови и жестокости; содержит рекламу площадки и опциональные покупки через платёжный шлюз Яндекс Игр). Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating: 6+ (stylized robot-defense strategy with no gore; contains platform ads and optional Yandex Games billing purchases). Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Шестерни и Волны",
+      "fullTitle": "Шестерни и Волны — Дизельпанк автобаттлер-рогалик",
+      "statusLabel": "Скоро · Web HTML5",
+      "genre": "2D Дизельпанк-автобаттлер · HTML5",
+      "shortDesc": "2D дизельпанк-рогалик, где вы собираете живую цепь из вращающихся латунных и стальных шестерён на верстаке 5×5, сливаете турели до ★★★★ и отражаете 20 волн хлам-ботов и боссов.",
+      "longDesc": [
+        "Между волнами на клёпаном верстаке 5×5 вы выстраиваете механическую передачу от центрального Приводного Мотора через латунные (скорость RPM), стальные (урон DMG) и овердрайв-шестерни (крит ×2.2) к четырём архетипам турелей: Гвоздемёту, Пиломёту, Тесла-катушке и Крио-соплу.",
+        "Объединяйте одинаковые модули в тиры вплоть до ★★★★, выбирайте один из 12 боевых перков между волнами, прокачивайте 6 постоянных улучшений в Мастерской за кристаллы и защитите бастион в 20 волнах кампании с 4 боссами и в Бесконечном режиме 21+."
+      ],
+      "tags": [
+        "Цепь шестерён 5×5",
+        "Мерж до ★★★★",
+        "20 волн · 4 босса",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Веб-сборка v0.5.1 готова к выкладке в Яндекс Игры и VK / ОК",
+      "coverAlt": "Шестерни и Волны — арена турелей против роботов и верстак 5×5 с вращающимися шестернями",
+      "features": [
+        {
+          "title": "Физическая сцепка шестерён 5×5",
+          "text": "Вращение передаётся от центрального Мотора по графу сцепления — латунные, стальные и овердрайв-шестерни реально разгоняют и усиливают соседние турели."
+        },
+        {
+          "title": "4 архетипа турелей и мерж до ★★★★",
+          "text": "Гвоздемёт, пробивной Пиломёт, цепная Тесла-катушка и замедляющее Крио-сопло с тактикой расстановки и возвратом 70% золота при утилизации."
+        },
+        {
+          "title": "20 волн, 4 босса и Бесконечный режим",
+          "text": "Сразитесь с Тараном «Крушитель», Маткой «Улей», Крио-Джаггернаутом и Титаном «Оверлорд», а затем покоряйте волны 21+ на рекорд."
+        },
+        {
+          "title": "Перки, Мастерская и скорость 2×",
+          "text": "12 боевых перков в забеге, 6 постоянных апгрейдов в Мастерской, ежедневные награды (Д1–Д7), ускорение боя 1×/2× и поддержка RU/EN/TR."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (мобильный 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "Яндекс Игры · VK / ОК Игры (в плане)"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~164 КБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Gear Bastion",
+      "fullTitle": "Gear Bastion — Dieselpunk Gear-Chain Autobattler",
+      "statusLabel": "Coming Soon · Web HTML5",
+      "genre": "2D Dieselpunk Autobattler · HTML5",
+      "shortDesc": "A 2D dieselpunk roguelite where you wire spinning brass and steel gear chains on a 5×5 workbench, merge turrets up to ★★★★, and hold back 20 waves of scrap-bots and bosses.",
+      "longDesc": [
+        "Between waves on a riveted 5×5 workbench, build a mechanical transmission from the central Drive Motor through brass (RPM), steel (DMG), and overdrive (×2.2 crit) gears into four turret archetypes: Nailgun, Sawblade, Tesla Coil, and Cryo Nozzle.",
+        "Merge matching modules up to ★★★★, draft from 12 run perks between waves, invest crystals into 6 permanent Workshop upgrades, and survive a 20-wave campaign with 4 bosses plus Endless Wave 21+."
+      ],
+      "tags": [
+        "5×5 Gear Chains",
+        "Merge to ★★★★",
+        "20 Waves · 4 Bosses",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Release v0.5.1 web build is prepared for Yandex Games and VK / OK",
+      "coverAlt": "Gear Bastion — dieselpunk turret arena fighting robots alongside a 5×5 gear grid",
+      "features": [
+        {
+          "title": "Live 5×5 Gear Transmission",
+          "text": "Torque propagates from the central Motor through meshed gears — brass, steel, and overdrive cogs directly boost adjacent turret fire rate, damage, and crits."
+        },
+        {
+          "title": "4 Turret Archetypes & ★★★★ Merging",
+          "text": "Combine Nailgun, piercing Sawblade, chaining Tesla Coil, and slowing Cryo Nozzle with 70% gold salvage flexibility."
+        },
+        {
+          "title": "20 Waves, 4 Bosses & Endless Mode",
+          "text": "Face Crusher Ram, Hive Mother, Cryo-Juggernaut, and Titan Overlord, then push Endless waves 21+ for the leaderboard."
+        },
+        {
+          "title": "Perks, Workshop & 2× Speed",
+          "text": "12 in-run perks, 6 permanent Workshop upgrades, D1–D7 daily login rewards, 1×/2× battle speed, and RU/EN/TR localization."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "Yandex Games · VK / OK Games (planned)"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~164 KB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    },
+    "flagship": false
+  },
+  {
+    "slug": "subterra",
+    "status": "in_dev",
+    "featured": false,
+    "order": 9,
+    "packageId": "com.subterra.game",
+    "version": "0.5.0 (RC)",
+    "ageRating": "16+",
+    "platforms": [
+      "Android",
+      "PC"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/subterra/cover_ru.webp",
+      "coverEn": "/assets/projects/subterra/cover_en.webp",
+      "inset": "/assets/projects/subterra/inset.webp",
+      "ogImage": "/assets/projects/subterra/og.jpg",
+      "icon": "/assets/projects/subterra/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/subterra/01_expedition.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — вылазка в подземный сектор с узким конусом фонаря и видимой акустикой",
+            "en": "Subterra — underground raid with narrow flashlight cone and visible acoustics"
+          },
+          "caption": {
+            "ru": "Вылазка в темноту: конус фонаря и «видимая акустика»",
+            "en": "Expedition in the dark: flashlight cone and visible acoustics"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/02_shelter.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — многоуровневая 2D-диорама подземного шелтера",
+            "en": "Subterra — multi-level 2D diorama of the underground shelter"
+          },
+          "caption": {
+            "ru": "Многоуровневый шелтер: отсеки, жилая полка и хроника",
+            "en": "Multi-level shelter diorama and living quarters"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/03_boss.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — схватка с боссом биома Топляком в затопленном отсеке",
+            "en": "Subterra — biome boss encounter in a flooded sector"
+          },
+          "caption": {
+            "ru": "Опасности глубин: схватка с боссом биома",
+            "en": "Deep sector hazards: biome boss encounter"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/04_anomaly.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — крио-аномалия и ледяной шторм в подземном тоннеле",
+            "en": "Subterra — cryo whiteout anomaly inside an underground tunnel"
+          },
+          "caption": {
+            "ru": "Аномальные сдвиги: крио-буря и затопления",
+            "en": "Anomalous sector shifts: cryo storms and surges"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/05_loadout.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — экран сборов в вылазку и именного вооружения отряда",
+            "en": "Subterra — squad loadout screen with named weapons"
+          },
+          "caption": {
+            "ru": "Снаряжение артели и именное оружие перед выходом",
+            "en": "Squad loadout and named weapons before deployment"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Subterra.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~71 МБ)",
+          "en": "Download APK (Android, ~71 MB)"
+        }
+      },
+      {
+        "id": "pc-direct",
+        "type": "apk",
+        "available": true,
+        "primary": false,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Subterra-Windows.zip",
+        "label": {
+          "ru": "Скачать для ПК (Windows, ~70 МБ)",
+          "en": "Download PC (Windows, ~70 MB)"
+        }
+      },
+      {
+        "id": "rustore",
+        "type": "rustore",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "rustore",
+        "store": "rustore",
+        "tone": "soon",
+        "label": {
+          "ru": "Скоро в RuStore",
+          "en": "Coming soon on RuStore"
+        }
+      },
+      {
+        "id": "appgallery",
+        "store": "appgallery",
+        "tone": "soon",
+        "label": {
+          "ru": "Скоро в Huawei AppGallery",
+          "en": "Coming soon on AppGallery"
+        }
+      },
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "soon",
+        "label": {
+          "ru": "Скоро в VK Play (ПК)",
+          "en": "Coming soon on VK Play (PC)"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-05",
+      "effectiveDateDisplay": {
+        "ru": "5 декабря 2026 г.",
+        "en": "December 5, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
+      "summary": {
+        "ru": "Проект находится в активной разработке. В автономном режиме данные хранятся локально; сетевой кооперативный режим использует минимальный технический обмен для синхронизации сессии.",
+        "en": "Currently in active development. Standalone mode stores progress locally on device; optional online play uses minimal technical session sync."
+      },
+      "permissions": {
+        "ru": [
+          "Автономный режим не требует пользовательских разрешений (камера, микрофон, геолокация, контакты и файлы устройства не запрашиваются).",
+          "Опциональный сетевой кооперативный режим использует только базовый сетевой доступ ОС для синхронизации игровой сессии."
+        ],
+        "en": [
+          "Standalone mode requires no sensitive user permissions (camera, microphone, location, contacts, and personal files are never requested).",
+          "Optional online co-op mode uses only standard OS network connectivity required to synchronize the active game session."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс шелтера, хроники вылазок и настройки хранятся локально в защищённом каталоге приложения на устройстве пользователя и удаляются при деинсталляции приложения. Если к публичному релизу добавятся облачные сохранения или кооперативные профили, данный раздел будет обновлён до их запуска.",
+        "en": "Shelter progress, expedition chronicles, and settings are stored locally in the application's private device storage and are removed upon uninstallation. If cloud saves or co-op profiles are introduced prior to public release, this policy will be updated beforehand."
+      },
+      "networkAndThirdParties": {
+        "ru": "На текущем этапе разработки в проект не встроены рекламные сети и коммерческие брокеры данных. При использовании опционального сетевого режима передаются только минимальные технические пакеты состояния игровой сессии. Если к публичному релизу будут добавлены рекламные или монетизационные SDK, данный раздел будет обновлён заранее. Установка через магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) регулируется политиками соответствующих площадок.",
+        "en": "At the current stage of development, no advertising networks or commercial data brokers are integrated into the project. Optional online sessions exchange only minimal technical game-state packets. If advertising or monetization SDKs are introduced prior to public release, this section will be updated beforehand. Downloads through app stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) are governed by each store's own privacy policy."
+      },
+      "children": {
+        "ru": "Целевой возрастной рейтинг проекта — 16+. Студия не собирает осознанно персональные данные детей до 13/16 лет. Если вы считаете, что ребёнок направил нам персональные сведения по электронной почте, свяжитесь с support@velavant.ru для их немедленного удаления.",
+        "en": "The target age rating is 16+. Velavant does not knowingly collect personal data from children under 13/16. If you believe a child has shared personal information via support email, contact support@velavant.ru for immediate removal."
+      }
+    },
+    "ru": {
+      "title": "Subterra",
+      "fullTitle": "Subterra — Подземный Extraction-выживач",
+      "statusLabel": "Релиз-кандидат · RC v0.5.0",
+      "genre": "2D Extraction-выживач · Бункер и вылазки",
+      "shortDesc": "Сессионный подземный выживач в 2D-разрезе с прорывом к Ядру «Прометей-0». Управляйте отрядом в многоуровневом шелтере, выходите в темноту с узким конусом фонаря и «видимой акустикой», рискуя добычей ради спасения сектора.",
+      "longDesc": [
+        "Subterra соединяет уютную, но напряжённую жизнь в многоуровневом подземном шелтере с тактическими вылазками в 2D-разрезе к загадочному Ядру «Прометей-0».",
+        "За пределами гермодверей нет всевидящего радара: вы полагаетесь на узкий луч фонаря, хрупкий заряд батареи и «видимую акустику» — звуковые волны, которые предупреждают о шагах в темноте, но не раскрывают, кто именно ждёт за переборкой. Чем глубже спуск и ценнее добыча, тем выше ставка на эвакуацию к ревущему лифту."
+      ],
+      "tags": [
+        "Шелтер + вылазки",
+        "Свет и акустика",
+        "Автономный режим"
+      ],
+      "storesNote": "Официальные сборки Android (APK) и ПК (Windows ZIP) доступны напрямую; публикация в RuStore, AppGallery и VK Play — на очереди",
+      "coverAlt": "Subterra — подземный 2D Extraction-выживач",
+      "insetAlt": "Subterra — кадр вылазки в подземном бункере с конусом фонаря и видимой акустикой",
+      "features": [
+        {
+          "title": "Живой 2D-шелтер",
+          "text": "Развивайте отсеки, снаряжайте артель, храните хроники прошлых вылазок и готовьтесь к новым сдвигам аномалий."
+        },
+        {
+          "title": "Конус фонаря и «видимая акустика»",
+          "text": "Тьма скрывает тоннели, а каждый выстрел, шаг или скрежет расходится звуковой волной — слышно направление, но не силуэт угрозы."
+        },
+        {
+          "title": "Риск и эвакуация",
+          "text": "Вызывайте ревущий грузовой лифт, удерживайте периметр под натиском и решайте: рискнуть ради редкого ядра или уйти живым."
+        },
+        {
+          "title": "Сдвиги секторов и боссы биомов",
+          "text": "Затопления, паровые прорывы, крио-бури и уникальные хозяева глубин меняют привычные маршруты от вахты к вахте."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Статус",
+          "value": "Релиз-кандидат v0.5.0 (RC)"
+        },
+        {
+          "label": "Целевые платформы",
+          "value": "Android (landscape) · ПК (Windows)"
+        },
+        {
+          "label": "Режимы",
+          "value": "Одиночный автономный режим (кооператив в планах)"
+        },
+        {
+          "label": "Монетизация",
+          "value": "Без pay-to-win и агрессивного доната"
+        }
+      ]
+    },
+    "en": {
+      "title": "Subterra",
+      "fullTitle": "Subterra — 2D Underground Extraction Survival",
+      "statusLabel": "Release Candidate · RC v0.5.0",
+      "genre": "2D Extraction Survival · Shelter & Raids",
+      "shortDesc": "A session-based underground 2D extraction survival game focused on breaking through to the Prometheus-0 Core. Manage a multi-level bunker and venture into the dark with a narrow flashlight cone and visible acoustics.",
+      "longDesc": [
+        "Subterra blends atmospheric multi-level shelter management with tense 2D cross-section extraction raids pushing toward the mysterious Prometheus-0 Core.",
+        "Beyond the blast doors there is no omniscient minimap: you rely on a narrow flashlight beam, limited battery charge, and visible acoustics — sound ripples warning of movement in the dark without revealing what waits behind the bulkhead."
+      ],
+      "tags": [
+        "Shelter + Expeditions",
+        "Light & Acoustics",
+        "Standalone Mode"
+      ],
+      "storesNote": "Official Android (APK) and PC (Windows ZIP) builds are available directly; RuStore, AppGallery, and VK Play releases are queued",
+      "coverAlt": "Subterra — 2D underground extraction survival game",
+      "insetAlt": "Subterra — underground expedition frame with flashlight cone and visible acoustics",
+      "features": [
+        {
+          "title": "Living 2D Shelter",
+          "text": "Upgrade bunker decks, equip your crew, track expedition chronicles, and prepare for incoming anomaly shifts."
+        },
+        {
+          "title": "Flashlight Cone & Visible Acoustics",
+          "text": "Darkness hides every corridor while footsteps and gunfire ripple as acoustic cues — tension without cheat-like wallhacks."
+        },
+        {
+          "title": "High-Stakes Extraction",
+          "text": "Call the roaring cargo elevator, hold the perimeter, and decide whether to push deeper or extract with what you found."
+        },
+        {
+          "title": "Sector Shifts & Biome Bosses",
+          "text": "Flood surges, steam ruptures, cryo whiteouts, and deep-sector bosses reshape routes across runs."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Status",
+          "value": "Release Candidate v0.5.0 (RC)"
+        },
+        {
+          "label": "Target Platforms",
+          "value": "Android (landscape) · PC (Windows)"
+        },
+        {
+          "label": "Play Modes",
+          "value": "Single-player standalone mode (co-op planned)"
+        },
+        {
+          "label": "Fair Play",
+          "value": "No pay-to-win, no intrusive monetization"
+        }
+      ]
+    },
+    "flagship": false
+  }
+]

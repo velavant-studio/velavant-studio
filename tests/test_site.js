@@ -1,0 +1,680 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const os = require("node:os");
+const path = require("node:path");
+
+const {
+  escapeHtml,
+  sanitizeUrl,
+  assertNoForbiddenBrand,
+  readJsonFile,
+  readImageDimensions
+} = require("../scripts/utils");
+const { buildSite } = require("../scripts/build");
+const { validateDist } = require("../scripts/validate");
+const { createStaticServer } = require("../scripts/serve");
+const { hasActiveDownloads, getPlatformKeys, getStatusClass } = require("../src/templates/pages");
+
+const ROOT_DIR = path.resolve(__dirname, "..");
+
+function httpGet(port, reqPath) {
+  return new Promise((resolve, reject) => {
+    const req = http.get(
+      { hostname: "127.0.0.1", port, path: reqPath },
+      (res) => {
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => {
+          body += chunk;
+        });
+        res.on("end", () => {
+          resolve({ status: res.statusCode, headers: res.headers, body });
+        });
+      }
+    );
+    req.on("error", reject);
+  });
+}
+
+async function runTests() {
+  const tests = [];
+  const test = (name, fn) => tests.push({ name, fn });
+
+  test("escapeHtml neutralizes HTML and quote payloads", () => {
+    assert.equal(
+      escapeHtml(`<script>alert("x")</script> & 'ok'`),
+      "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#39;ok&#39;"
+    );
+    assert.equal(escapeHtml(null), "");
+    assert.equal(escapeHtml(undefined), "");
+  });
+
+  test("sanitizeUrl allows safe schemes and blocks unsafe vectors", () => {
+    assert.equal(sanitizeUrl("https://velavant.ru/privacy/"), "https://velavant.ru/privacy/");
+    assert.equal(sanitizeUrl("mailto:support@velavant.ru"), "mailto:support@velavant.ru");
+    assert.equal(sanitizeUrl("/projects/porubezhye/"), "/projects/porubezhye/");
+    assert.equal(sanitizeUrl("#releases"), "#releases");
+    assert.equal(sanitizeUrl("javascript:alert(1)"), "");
+    assert.equal(sanitizeUrl("data:text/html,<script>alert(1)</script>"), "");
+    assert.equal(sanitizeUrl("http://insecure.example"), "");
+    assert.equal(sanitizeUrl("//evil.example/a.js"), "");
+  });
+
+  test("assertNoForbiddenBrand rejects configured forbidden brand patterns", () => {
+    const patterns = ["external-brand", "сторонний бренд"];
+    assert.throws(() => assertNoForbiddenBrand("Project external-brand demo", "test", patterns), /Brand isolation/);
+    assert.throws(() => assertNoForbiddenBrand("Сторонний бренд Плюс", "test", patterns), /Brand isolation/);
+    assert.doesNotThrow(() => assertNoForbiddenBrand("Velavant Porubezhye Subterra", "test", patterns));
+
+    const prevEnv = process.env.VELAVANT_FORBIDDEN_BRANDS;
+    try {
+      process.env.VELAVANT_FORBIDDEN_BRANDS = "blocked-partner, закрытый-проект";
+      assert.throws(() => assertNoForbiddenBrand("blocked-partner release", "env-test"), /Brand isolation/);
+      assert.throws(() => assertNoForbiddenBrand("Закрытый-проект v1", "env-test"), /Brand isolation/);
+      assert.doesNotThrow(() => assertNoForbiddenBrand("Velavant Studio", "env-test"));
+    } finally {
+      if (prevEnv === undefined) {
+        delete process.env.VELAVANT_FORBIDDEN_BRANDS;
+      } else {
+        process.env.VELAVANT_FORBIDDEN_BRANDS = prevEnv;
+      }
+    }
+  });
+
+  test("readImageDimensions detects PNG, JPEG, and WebP sizes", () => {
+    const pngDims = readImageDimensions(path.join(ROOT_DIR, "assets", "brand", "velavant_logo_512.png"));
+    assert.deepEqual(pngDims, { width: 512, height: 512 });
+
+    const ogDims = readImageDimensions(path.join(ROOT_DIR, "assets", "brand", "velavant_og_1200x630.jpg"));
+    assert.deepEqual(ogDims, { width: 1200, height: 630 });
+
+    const porOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "porubezhye", "og.jpg"));
+    assert.deepEqual(porOg, { width: 1200, height: 630 });
+
+    const subOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "subterra", "og.jpg"));
+    assert.deepEqual(subOg, { width: 1200, height: 630 });
+
+    const cdOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "crimson-dossier", "og.jpg"));
+    assert.deepEqual(cdOg, { width: 1200, height: 630 });
+
+    const clOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "chasovoy-lar", "og.jpg"));
+    assert.deepEqual(clOg, { width: 1200, height: 630 });
+
+    const clCoverRu = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "chasovoy-lar", "cover_ru.webp"));
+    assert.deepEqual(clCoverRu, { width: 1024, height: 500 });
+
+    const clCoverEn = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "chasovoy-lar", "cover_en.webp"));
+    assert.deepEqual(clCoverEn, { width: 1024, height: 500 });
+
+    const clIcon = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "chasovoy-lar", "icon.webp"));
+    assert.deepEqual(clIcon, { width: 256, height: 256 });
+
+    for (const shotName of [
+      "01_chronometer.webp",
+      "02_monocle.webp",
+      "03_engraver.webp",
+      "04_astrolabe.webp",
+      "05_runes.webp",
+      "06_pendulum.webp"
+    ]) {
+      const dims = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "chasovoy-lar", shotName));
+      assert.deepEqual(dims, { width: 1280, height: 720 }, `Unexpected dims for ${shotName}`);
+    }
+
+    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "subterra"]) {
+      const projOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "og.jpg"));
+      assert.deepEqual(projOg, { width: 1200, height: 630 }, `Unexpected OG dims for ${catalogSlug}`);
+      const projCoverRu = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "cover_ru.webp"));
+      assert.deepEqual(projCoverRu, { width: 1024, height: 500 }, `Unexpected RU cover dims for ${catalogSlug}`);
+      const projCoverEn = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "cover_en.webp"));
+      assert.deepEqual(projCoverEn, { width: 1024, height: 500 }, `Unexpected EN cover dims for ${catalogSlug}`);
+      const projIcon = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "icon.webp"));
+      assert.deepEqual(projIcon, { width: 256, height: 256 }, `Unexpected icon dims for ${catalogSlug}`);
+    }
+
+    const webpDims = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "porubezhye", "icon.webp"));
+    assert.ok(webpDims && webpDims.width > 0 && webpDims.height > 0, "Expected valid WebP dimensions");
+  });
+
+  test("buildSite + validateDist pass cleanly in isolated temp dir", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-studio-test-"));
+    try {
+      const built = buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
+      assert.ok(built.routesCount >= 32, `Expected >= 32 routes, got ${built.routesCount}`);
+      assert.equal(fs.readFileSync(path.join(tmpDir, "CNAME"), "utf8").trim(), "velavant.ru");
+
+      const homeHtml = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
+      assert.ok(homeHtml.includes("velavant_og_1200x630.jpg"), "Home should use 1200x630 OG image");
+      assert.ok(homeHtml.includes('property="og:image:width" content="1200"'));
+      assert.ok(homeHtml.includes('property="og:image:height" content="630"'));
+
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir });
+      assert.equal(report.ok, true, `Validation errors: ${report.errors.join("; ")}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("buildSite escapes XSS payloads injected in project data", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-xss-test-"));
+    try {
+      const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
+      const projects = readJsonFile(path.join(ROOT_DIR, "data", "projects.json"));
+      const mutated = JSON.parse(JSON.stringify(projects));
+      mutated[0].ru.shortDesc = `Safe <script>alert("xss")</script> description`;
+      mutated[0].stores.push({
+        id: "evil",
+        type: `"><script>alert(2)</script>`,
+        available: true,
+        primary: false,
+        url: "javascript:alert(1)",
+        sublabel: { ru: `<b>sub</b>`, en: `<b>sub</b>` },
+        label: { ru: "Evil", en: "Evil" }
+      });
+      mutated[0].stores.push({
+        id: "safe-url-xss-sub",
+        type: `" onclick="alert(3)`,
+        available: true,
+        primary: false,
+        url: "https://example.com/store",
+        sublabel: { ru: `<script>alert(4)</script>`, en: `<script>alert(4)</script>` },
+        label: { ru: "Store", en: "Store" }
+      });
+      mutated[0].storeBadges = [
+        {
+          id: "xss-badge",
+          store: `" onmouseover="alert(5)`,
+          tone: "review",
+          label: { ru: `<img src=x onerror="alert(1)">`, en: `<img src=x onerror="alert(1)">` }
+        }
+      ];
+
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: mutated });
+      const html = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
+      assert.ok(!html.includes(`<script>alert("xss")</script>`), "Raw script tag leaked into HTML");
+      assert.ok(html.includes(`&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;`));
+      assert.ok(!html.includes("javascript:alert(1)"), "Unsafe javascript: URL leaked into HTML");
+      assert.ok(!html.includes(`onclick="alert(3)`), "Unsafe store type leaked into HTML attribute");
+      assert.ok(!html.includes(`<script>alert(4)</script>`), "Unescaped store sublabel leaked into HTML");
+      assert.ok(html.includes(`&lt;script&gt;alert(4)&lt;/script&gt;`));
+      assert.ok(!html.includes(`onmouseover="alert(5)`), "Unsafe store badge type leaked into HTML attribute");
+      assert.ok(!html.includes(`<img src=x onerror="alert(1)">`), "Unescaped storeBadge payload leaked into HTML");
+      assert.ok(html.includes(`&lt;img src=x onerror=&quot;alert(1)&quot;&gt;`));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("validateDist catches broken internal links and forbidden brand mentions", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-neg-test-"));
+    try {
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
+      const indexFile = path.join(tmpDir, "index.html");
+      const original = fs.readFileSync(indexFile, "utf8");
+
+      fs.writeFileSync(
+        indexFile,
+        original.replace("</body>", `<a href="/does-not-exist/">Broken</a><p>ExternalBrand Demo</p></body>`),
+        "utf8"
+      );
+
+      const report = validateDist({
+        rootDir: ROOT_DIR,
+        distDir: tmpDir,
+        forbiddenPatterns: ["ExternalBrand"]
+      });
+      assert.equal(report.ok, false);
+      assert.ok(report.errors.some((e) => e.includes("/does-not-exist/")));
+      assert.ok(report.errors.some((e) => e.includes("Brand isolation")));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("buildSite skips orphan project asset folders and validateDist catches them", () => {
+    const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-orphan-test-"));
+    try {
+      const tmpAssets = path.join(tmpBase, "assets");
+      const tmpDist = path.join(tmpBase, "dist");
+      fs.cpSync(path.join(ROOT_DIR, "assets"), tmpAssets, { recursive: true });
+      const orphanSrc = path.join(tmpAssets, "projects", "archived-sample");
+      fs.mkdirSync(orphanSrc, { recursive: true });
+      fs.writeFileSync(path.join(orphanSrc, "cover.webp"), "stub");
+
+      buildSite({ rootDir: ROOT_DIR, assetsDir: tmpAssets, distDir: tmpDist });
+      assert.equal(
+        fs.existsSync(path.join(tmpDist, "assets", "projects", "archived-sample")),
+        false,
+        "buildSite must not copy project asset folders absent from data/projects.json"
+      );
+
+      const injectedOrphan = path.join(tmpDist, "assets", "projects", "archived-sample");
+      fs.mkdirSync(injectedOrphan, { recursive: true });
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDist });
+      assert.equal(report.ok, false);
+      assert.ok(report.errors.some((e) => e.includes("Orphan project assets directory")));
+    } finally {
+      fs.rmSync(tmpBase, { recursive: true, force: true });
+    }
+  });
+
+  test("validateDist catches missing EN section and placeholder text on legal pages", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-legal-neg-test-"));
+    try {
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
+      const termsFile = path.join(tmpDir, "terms", "index.html");
+      const original = fs.readFileSync(termsFile, "utf8");
+      fs.writeFileSync(
+        termsFile,
+        original.replace(/lang="en"/gi, 'lang="xx"').replace("</body>", "<p>Lorem ipsum TODO: fill</p></body>"),
+        "utf8"
+      );
+
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir });
+      assert.equal(report.ok, false);
+      assert.ok(report.errors.some((e) => e.includes("both RU and EN")));
+      assert.ok(report.errors.some((e) => e.includes("Placeholder text")));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("data-driven privacy template auto-generates valid RU+EN policy for new projects", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-newproj-test-"));
+    try {
+      const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
+      const projects = readJsonFile(path.join(ROOT_DIR, "data", "projects.json"));
+      const extended = JSON.parse(JSON.stringify(projects));
+      const base = JSON.parse(JSON.stringify(projects[0]));
+      base.slug = "iron-horizon";
+      base.order = 3;
+      base.packageId = "ru.velavant.ironhorizon";
+      base.ru.title = "Железный горизонт";
+      base.ru.fullTitle = "Железный горизонт";
+      base.en.title = "Iron Horizon";
+      base.en.fullTitle = "Iron Horizon";
+      base.privacy = {
+        collectsData: false,
+        offlineOnly: true,
+        hasAccounts: false,
+        hasAds: false,
+        hasIap: false,
+        hasThirdPartySdk: false,
+        permissionsCount: 0,
+        summary: {
+          ru: "Тестовая автономная игра без сбора данных.",
+          en: "Test offline title with zero data collection."
+        }
+      };
+      extended.push(base);
+
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: extended });
+      const privHtml = fs.readFileSync(path.join(tmpDir, "privacy", "iron-horizon", "index.html"), "utf8");
+      assert.ok(privHtml.includes("ru.velavant.ironhorizon"));
+      assert.ok(privHtml.includes('lang="ru"') && privHtml.includes('lang="en"'));
+      assert.ok(privHtml.includes("152-ФЗ") && privHtml.includes("GDPR"));
+
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: extended });
+      assert.equal(report.ok, true, `Auto-generated project validation failed: ${report.errors.join("; ")}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("store buttons render branded icons and auto-hide superseded status badges", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-stores-test-"));
+    try {
+      const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
+      const projects = readJsonFile(path.join(ROOT_DIR, "data", "projects.json"));
+      const mutated = JSON.parse(JSON.stringify(projects));
+      const por = mutated.find((p) => p.slug === "porubezhye");
+      for (const st of por.stores) {
+        if (st.id === "appgallery") {
+          st.available = true;
+          st.url = "https://appgallery.huawei.com/app/C123456789";
+        }
+        if (st.id === "rustore") {
+          st.available = true;
+          st.type = "   "; // whitespace type must fall back to id
+          st.url = "https://www.rustore.ru/catalog/app/ru.porubezhye.game";
+        }
+        if (st.id === "vkplay") {
+          st.available = true;
+          st.url = "https://vkplay.ru/play/game/porubezhye-demo/";
+        }
+      }
+      // Custom store outside whitelist with different id/badge id but matching type/store
+      por.stores.push({
+        id: "custom-itch-btn",
+        type: " ItchIO ",
+        available: true,
+        primary: false,
+        url: "https://velavant.itch.io/porubezhye",
+        label: { ru: "itch.io", en: "itch.io" }
+      });
+      por.storeBadges.push({
+        id: "custom-itch-badge",
+        store: "itchio",
+        tone: "soon",
+        label: { ru: "Скоро на itch.io", en: "Coming soon to itch.io" }
+      });
+
+      // Crimson Dossier edge cases: available=true with empty/unsafe URL and available=false with valid URL must NOT hide badges or render buttons
+      const cd = mutated.find((p) => p.slug === "crimson-dossier");
+      for (const st of cd.stores) {
+        if (st.id === "appgallery") {
+          st.available = true;
+          st.url = "";
+        }
+        if (st.id === "rustore") {
+          st.available = false;
+          st.url = "https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier";
+        }
+      }
+      cd.stores.push({
+        id: "appgallery-unsafe",
+        type: "appgallery",
+        available: true,
+        primary: false,
+        url: "javascript:alert(1)",
+        label: { ru: "Unsafe", en: "Unsafe" }
+      });
+
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: mutated });
+      const homeRu = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
+      const homeEn = fs.readFileSync(path.join(tmpDir, "en", "index.html"), "utf8");
+      const porRu = fs.readFileSync(path.join(tmpDir, "projects", "porubezhye", "index.html"), "utf8");
+      const porEn = fs.readFileSync(path.join(tmpDir, "en", "projects", "porubezhye", "index.html"), "utf8");
+      const cdRu = fs.readFileSync(path.join(tmpDir, "projects", "crimson-dossier", "index.html"), "utf8");
+
+      assert.ok(porRu.includes("btn-store-appgallery") && porRu.includes("https://appgallery.huawei.com/app/C123456789"));
+      assert.ok(porRu.includes("btn-store-rustore") && porRu.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
+      assert.ok(porRu.includes("btn-store-vkplay") && porRu.includes("https://vkplay.ru/play/game/porubezhye-demo/"));
+      assert.ok(porRu.includes("Доступно в") && porRu.includes("Huawei AppGallery"));
+      assert.ok(porRu.includes("<svg class=\"btn-icon\""), "Branded store button should render SVG icon");
+      assert.ok(porEn.includes("Explore it on") && porEn.includes("Download on") && porEn.includes("Play on PC"));
+      assert.ok(homeRu.includes("btn-store-appgallery") && homeEn.includes("Explore it on"));
+
+      assert.ok(!porRu.includes("На модерации в RuStore"), "Active RuStore link should hide RuStore review badge");
+      assert.ok(!porRu.includes("На модерации в Huawei AppGallery"), "Active AppGallery link should hide AppGallery review badge");
+      assert.ok(!porRu.includes("На модерации в VK Play"), "Active VK Play link should hide VK Play review badge");
+      assert.ok(!porRu.includes("Скоро на itch.io"), "Custom store type should auto-hide matching badge");
+      assert.ok(!porEn.includes("In RuStore review") && !porEn.includes("In Huawei AppGallery review") && !porEn.includes("In VK Play review"));
+
+      assert.ok(cdRu.includes("На модерации в Huawei AppGallery · скоро в сторе"), "Empty/unsafe URL must keep AppGallery review badge");
+      assert.ok(cdRu.includes("Готовится к релизу в RuStore"), "available:false with valid URL must keep RuStore soon badge");
+      assert.ok(cdRu.includes("store-badge-icon"), "Status badge should render store SVG icon");
+      const soonBadges = cdRu.match(/<span class="store-status-badge store-status-soon[^"]*"[^>]*>[\s\S]*?<\/span><\/span>/g) || [];
+      assert.ok(soonBadges.length > 0 && soonBadges.every((b) => !b.includes("store-status-dot")), "Soon badges with store icons should not render review status dot");
+      assert.ok(!cdRu.includes("btn-store-appgallery") && !cdRu.includes("btn-store-rustore"), "Inactive or invalid store slots must not render buttons");
+
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: mutated });
+      assert.equal(report.ok, true, `Activated store validation errors: ${report.errors.join("; ")}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("serve.js serves built routes, 404 page, and blocks path traversal", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-srv-test-"));
+    const server = createStaticServer(tmpDir);
+    try {
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
+      await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+      const { port } = server.address();
+
+      const homeRu = await httpGet(port, "/");
+      assert.equal(homeRu.status, 200);
+      assert.ok(homeRu.body.includes("Порубежье"));
+      assert.ok(homeRu.body.includes("Crimson Dossier"));
+      assert.ok(homeRu.body.includes("Часовой Ларь"));
+      assert.ok(homeRu.body.includes("Subterra"));
+      assert.ok(homeRu.body.includes("На модерации в RuStore · скоро в сторе"));
+      assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
+      assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе"));
+      assert.ok(homeRu.body.includes("На модерации в VK Play (ПК) · скоро в каталоге"));
+      assert.ok(homeRu.body.includes("На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге"));
+      assert.ok(homeRu.body.includes("Готовится к релизу в RuStore"));
+      assert.ok(homeRu.body.includes("catalog-media-link"), "Catalog cards should link covers to project pages");
+      assert.ok(homeRu.body.includes('id="flagshipsStack"') && homeRu.body.includes('id="catalogAvailableGrid"') && homeRu.body.includes('id="comingSoonGrid"'), "Home should render Variant A flagship + 2-column catalog + coming-soon grids");
+      assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter buttons");
+      assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="flagship"'), "Porubezhye should be a flagship card");
+      assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="flagship"'), "Crimson Dossier should be a flagship card");
+      assert.ok(homeRu.body.includes('data-game-card="subterra" data-bucket="catalog"') && homeRu.body.includes("status-rc"), "Subterra RC should be in Available Now catalog with RC status badge");
+      assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip"));
+      assert.ok(homeRu.body.includes("Трасса-0"));
+      assert.ok(!homeRu.body.includes("rustore.ru/catalog/app/ru.porubezhye.game"), "Outdated direct RuStore link should be removed");
+      assert.ok(!homeRu.body.includes("btn-store-appgallery"), "Inactive AppGallery button should stay hidden until URL is set");
+
+      const homeEn = await httpGet(port, "/en/");
+      assert.equal(homeEn.status, 200);
+      assert.ok(homeEn.body.includes("Porubezhye"));
+      assert.ok(homeEn.body.includes("Crimson Dossier"));
+      assert.ok(homeEn.body.includes("Clockwork Vault"));
+      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 9 of 9"), "EN home should render platform filter with EN status text");
+      assert.ok(homeEn.body.includes("/assets/projects/subterra/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
+      assert.ok(homeEn.body.includes("In RuStore review · coming soon"));
+      assert.ok(homeEn.body.includes("In Huawei AppGallery review · coming soon"));
+      assert.ok(homeEn.body.includes("In Huawei AppGallery review (Android, v1.1.0) · coming soon"));
+      assert.ok(homeEn.body.includes("In VK Play review (PC) · coming soon"));
+      assert.ok(homeEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
+      assert.ok(homeEn.body.includes("Preparing for RuStore release"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~173 MB)"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~69 MB)"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~43 MB)"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~56 MB)"));
+
+      const proj = await httpGet(port, "/projects/porubezhye/");
+      assert.equal(proj.status, 200);
+      assert.ok(proj.body.includes("Колесо умений"));
+      assert.ok(proj.body.includes("На модерации в RuStore · скоро в сторе"));
+      assert.ok(proj.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
+      assert.ok(proj.body.includes("Porubezhye.apk"));
+
+      const cdProj = await httpGet(port, "/projects/crimson-dossier/");
+      assert.equal(cdProj.status, 200);
+      assert.ok(cdProj.body.includes("Алая Пломба"));
+      assert.ok(cdProj.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
+      assert.ok(cdProj.body.includes("Готовится к релизу в RuStore"));
+      assert.ok(cdProj.body.includes("CrimsonDossier.apk"));
+      assert.ok(cdProj.body.includes("ru.velavant.crimson_dossier"));
+
+      const cdPriv = await httpGet(port, "/privacy/crimson-dossier/");
+      assert.equal(cdPriv.status, 200);
+      assert.ok(cdPriv.body.includes('lang="ru"') && cdPriv.body.includes('lang="en"'));
+      assert.ok(cdPriv.body.includes("ru.velavant.crimson_dossier") && cdPriv.body.includes("152-ФЗ") && cdPriv.body.includes("GDPR"));
+
+      const clProj = await httpGet(port, "/projects/chasovoy-lar/");
+      assert.equal(clProj.status, 200);
+      assert.ok(clProj.body.includes("Янтарный Монокль"));
+      assert.ok(clProj.body.includes("gallery-grid-landscape"));
+      assert.ok(clProj.body.includes("com.velavant.chasovoylar"));
+      assert.ok(clProj.body.includes("На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге"));
+      assert.ok(clProj.body.includes("На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе"));
+      assert.ok(!clProj.body.includes("btn-store-vkplay") && !clProj.body.includes("btn-store-rustore") && !clProj.body.includes("btn-store-appgallery"), "Inactive store slots must not render store buttons");
+      assert.ok(!clProj.body.includes('href=""'), "Page must not contain empty href attributes");
+
+      const clProjEn = await httpGet(port, "/en/projects/chasovoy-lar/");
+      assert.equal(clProjEn.status, 200);
+      assert.ok(clProjEn.body.includes("Clockwork Vault"));
+      assert.ok(clProjEn.body.includes("Amber Monocle"));
+      assert.ok(clProjEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
+      assert.ok(clProjEn.body.includes("In Huawei AppGallery review (Android, v1.1.0) · coming soon"));
+
+      const clPriv = await httpGet(port, "/privacy/chasovoy-lar/");
+      assert.equal(clPriv.status, 200);
+      assert.ok(clPriv.body.includes('lang="ru"') && clPriv.body.includes('lang="en"'));
+      assert.ok(clPriv.body.includes("com.velavant.chasovoylar") && clPriv.body.includes("152-ФЗ") && clPriv.body.includes("GDPR"));
+      assert.ok(clPriv.body.includes("VK Play") && clPriv.body.includes("6+") && clPriv.body.includes("0 разрешений"));
+      assert.ok(clPriv.body.includes("обновлена до их публикации") && clPriv.body.includes("updated prior to release"));
+
+      const privIndex = await httpGet(port, "/privacy/");
+      assert.equal(privIndex.status, 200);
+      assert.ok(privIndex.body.includes("/privacy/chasovoy-lar/"));
+      assert.ok(privIndex.body.includes("/privacy/trassa-0/"));
+      assert.ok(privIndex.body.includes("/privacy/proba-999/"));
+      assert.ok(privIndex.body.includes("/privacy/shlyuz-7/"));
+      assert.ok(privIndex.body.includes("/privacy/rune-blast/"));
+      assert.ok(privIndex.body.includes("/privacy/gear-bastion/"));
+
+      // Catalog projects: RU/EN detail pages + honest RU/EN privacy policies + sitemap + badges
+      for (const check of [
+        {
+          slug: "trassa-0",
+          ruWord: "Трасса-0",
+          enWord: "Trassa-0",
+          pkg: "com.trassa0.bronekonvoi",
+          privCheck: "VIBRATE",
+          modeCheck: "1 разр. (без сети)",
+          badgeStore: "rustore",
+          hasAdsOrSdk: false
+        },
+        {
+          slug: "proba-999",
+          ruWord: "Проба 999",
+          enWord: "Proba 999",
+          pkg: "com.proba999.game",
+          privCheck: "VIBRATE",
+          modeCheck: "1 разр. (без сети)",
+          badgeStore: "rustore",
+          hasAdsOrSdk: false
+        },
+        {
+          slug: "shlyuz-7",
+          ruWord: "Ночной шлюз-7",
+          enWord: "Night Airlock-7",
+          pkg: "ru.kravtsov.shlyuz7",
+          privCheck: "VIBRATE",
+          modeCheck: "1 разр. (без сети)",
+          badgeStore: "vkplay",
+          hasAdsOrSdk: false
+        },
+        {
+          slug: "rune-blast",
+          ruWord: "Рунная Доска 8×8",
+          enWord: "Rune Board 8×8",
+          pkg: "web.velavant.rune_blast",
+          privCheck: "YaGames",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "telegram",
+          hasAdsOrSdk: true
+        },
+        {
+          slug: "gear-bastion",
+          ruWord: "Шестерни и Волны",
+          enWord: "Gear Bastion",
+          pkg: "web.velavant.gear_bastion",
+          privCheck: "bastion_high_score",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "yandex",
+          hasAdsOrSdk: true
+        }
+      ]) {
+        const pRu = await httpGet(port, `/projects/${check.slug}/`);
+        assert.equal(pRu.status, 200, `Expected 200 for /projects/${check.slug}/`);
+        assert.ok(pRu.body.includes(check.ruWord), `Missing RU title on /projects/${check.slug}/`);
+        assert.ok(!pRu.body.includes('href=""'), `Empty href on /projects/${check.slug}/`);
+        assert.ok(pRu.body.includes(`store-badge-${check.badgeStore}`), `Missing ${check.badgeStore} badge class on ${check.slug}`);
+        const pEn = await httpGet(port, `/en/projects/${check.slug}/`);
+        assert.equal(pEn.status, 200, `Expected 200 for /en/projects/${check.slug}/`);
+        assert.ok(pEn.body.includes(check.enWord), `Missing EN title on /en/projects/${check.slug}/`);
+        const pPriv = await httpGet(port, `/privacy/${check.slug}/`);
+        assert.equal(pPriv.status, 200, `Expected 200 for /privacy/${check.slug}/`);
+        assert.ok(pPriv.body.includes('lang="ru"') && pPriv.body.includes('lang="en"'));
+        assert.ok(pPriv.body.includes(check.pkg) && pPriv.body.includes("152-ФЗ") && pPriv.body.includes("GDPR"));
+        assert.ok(pPriv.body.includes(check.privCheck), `Missing privacy disclosure ${check.privCheck} on /privacy/${check.slug}/`);
+        assert.ok(pPriv.body.includes(check.modeCheck), `Missing mode summary ${check.modeCheck} on /privacy/${check.slug}/`);
+        assert.ok(!pPriv.body.includes("`"), `Raw markdown backtick leaked into /privacy/${check.slug}/`);
+        assert.ok(!pPriv.body.includes("sensitive permissions requested"), `VIBRATE/normal perms must not be labeled sensitive on /privacy/${check.slug}/`);
+        if (check.hasAdsOrSdk) {
+          assert.ok(!pPriv.body.includes("рекламный ID): <strong>не собираются</strong>"), `Contradictory ad ID denial on /privacy/${check.slug}/`);
+          assert.ok(!pPriv.body.includes("advertising ID): <strong>not collected</strong>"), `Contradictory EN ad ID denial on /privacy/${check.slug}/`);
+        }
+      }
+
+      const sitemapXml = fs.readFileSync(path.join(tmpDir, "sitemap.xml"), "utf8");
+      assert.ok(sitemapXml.includes("https://velavant.ru/projects/chasovoy-lar/"));
+      assert.ok(sitemapXml.includes("https://velavant.ru/en/projects/chasovoy-lar/"));
+      assert.ok(sitemapXml.includes("https://velavant.ru/privacy/chasovoy-lar/"));
+      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion"]) {
+        assert.ok(sitemapXml.includes(`https://velavant.ru/projects/${catalogSlug}/`), `Missing ${catalogSlug} RU route in sitemap.xml`);
+        assert.ok(sitemapXml.includes(`https://velavant.ru/en/projects/${catalogSlug}/`), `Missing ${catalogSlug} EN route in sitemap.xml`);
+        assert.ok(sitemapXml.includes(`https://velavant.ru/privacy/${catalogSlug}/`), `Missing ${catalogSlug} privacy route in sitemap.xml`);
+      }
+
+      const priv = await httpGet(port, "/privacy/porubezhye/");
+      assert.equal(priv.status, 200);
+      assert.ok(priv.body.includes('lang="ru"') && priv.body.includes('lang="en"'));
+      assert.ok(priv.body.includes("ru.porubezhye.game") && priv.body.includes("152-ФЗ"));
+
+      const terms = await httpGet(port, "/terms/");
+      assert.equal(terms.status, 200);
+      assert.ok(terms.body.includes('lang="ru"') && terms.body.includes('lang="en"'));
+
+      const support = await httpGet(port, "/support/");
+      assert.equal(support.status, 200);
+      assert.ok(support.body.includes("faq-item") && support.body.includes("support@velavant.ru"));
+
+      const press = await httpGet(port, "/press/");
+      assert.equal(press.status, 200);
+      assert.ok(press.body.includes("velavant_logo_1024.png") && press.body.includes("Deep Indigo"));
+      assert.ok(press.body.includes("status-pill status-rc"), "Press page should show status-rc for Subterra RC");
+
+      const subProj = await httpGet(port, "/projects/subterra/");
+      assert.equal(subProj.status, 200);
+      assert.ok(subProj.body.includes("/#releases\" aria-current=\"page\"") && subProj.body.includes("/assets/projects/subterra/cover_ru.webp"), "Subterra detail page should highlight Available Now nav and use new cover");
+
+      const missing = await httpGet(port, "/no-such-route/");
+      assert.equal(missing.status, 404);
+      assert.ok(missing.body.includes("404"));
+
+      const traversal = await httpGet(port, "/..%2f.gitignore");
+      assert.equal(traversal.status, 403);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("availability and status helpers classify released, RC, and coming-soon projects consistently", () => {
+    assert.equal(hasActiveDownloads({ stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), true);
+    assert.equal(hasActiveDownloads({ stores: [{ available: true, url: "javascript:alert(1)" }] }), false);
+    assert.equal(hasActiveDownloads({ stores: [{ available: false, url: "https://velavant.ru/a.apk" }] }), false);
+    assert.equal(getStatusClass({ status: "released", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), "status-released");
+    assert.equal(getStatusClass({ status: "in_dev", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), "status-rc");
+    assert.equal(getStatusClass({ status: "released", stores: [] }), "status-indev");
+    assert.deepEqual(getPlatformKeys({ platforms: ["Android", "PC", "Web (HTML5)"] }), ["android", "pc", "web"]);
+  });
+
+  test("real project dist/ passes validateDist", () => {
+    buildSite({ rootDir: ROOT_DIR });
+    const report = validateDist({ rootDir: ROOT_DIR });
+    assert.equal(report.ok, true, `Real dist errors: ${report.errors.join("; ")}`);
+  });
+
+  let passed = 0;
+  for (const t of tests) {
+    try {
+      await t.fn();
+      passed += 1;
+      console.log(`PASS: ${t.name}`);
+    } catch (err) {
+      console.error(`FAIL: ${t.name}`);
+      console.error(err);
+      process.exitCode = 1;
+    }
+  }
+  console.log(`\nTests summary: ${passed}/${tests.length} passed.`);
+}
+
+runTests();

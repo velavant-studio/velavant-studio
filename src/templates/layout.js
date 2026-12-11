@@ -1,0 +1,164 @@
+"use strict";
+
+const { escapeHtml, sanitizeUrl, prefixPath } = require("../../scripts/utils");
+
+function renderLayout({
+  site,
+  lang,
+  title,
+  description,
+  canonicalPath,
+  altRuPath,
+  altEnPath,
+  ogImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt,
+  activeNav,
+  bodyHtml
+}) {
+  const t = site.i18n[lang] || site.i18n.ru;
+  const homeUrl = prefixPath(lang, "/");
+  const releasesUrl = `${homeUrl}#releases`;
+  const inDevUrl = `${homeUrl}#in-dev`;
+  const studioUrl = `${homeUrl}#studio`;
+  const supportUrl = prefixPath(lang, "/support/");
+  const pressUrl = prefixPath(lang, "/press/");
+  const privacyUrl = "/privacy/";
+
+  const safeCanonical = `${site.baseUrl}${sanitizeUrl(canonicalPath) || "/"}`;
+  const safeAltRu = altRuPath ? `${site.baseUrl}${sanitizeUrl(altRuPath)}` : "";
+  const safeAltEn = altEnPath ? `${site.baseUrl}${sanitizeUrl(altEnPath)}` : "";
+  const safeOgImage = `${site.baseUrl}${sanitizeUrl(ogImage || site.brandAssets.ogImage || site.brandAssets.logo512)}`;
+  const safeOgAlt = ogImageAlt || title;
+  const ogSizeTags = [
+    ogImageWidth ? `<meta property="og:image:width" content="${escapeHtml(String(ogImageWidth))}">` : "",
+    ogImageHeight ? `<meta property="og:image:height" content="${escapeHtml(String(ogImageHeight))}">` : "",
+    `<meta property="og:image:alt" content="${escapeHtml(safeOgAlt)}">`
+  ]
+    .filter(Boolean)
+    .join("\n  ");
+  const safeMark = sanitizeUrl(site.brandAssets.mark);
+
+  const navItems = [
+    { id: "games", href: releasesUrl, label: t.nav.games },
+    { id: "indev", href: inDevUrl, label: t.nav.inDev },
+    { id: "studio", href: studioUrl, label: t.nav.studio },
+    { id: "support", href: supportUrl, label: t.nav.support },
+    { id: "press", href: pressUrl, label: t.nav.press },
+    { id: "privacy", href: privacyUrl, label: t.nav.privacy }
+  ];
+
+  const renderNavLinks = () =>
+    navItems
+      .map((item) => {
+        const current = activeNav === item.id ? ' aria-current="page"' : "";
+        return `<a href="${escapeHtml(sanitizeUrl(item.href))}"${current}>${escapeHtml(item.label)}</a>`;
+      })
+      .join("\n        ");
+
+  const ruHref = sanitizeUrl(altRuPath || "/");
+  const enHref = sanitizeUrl(altEnPath || "/en/");
+  const isRuActive = lang === "ru";
+  const isEnActive = lang === "en";
+
+  const hreflangTags = [
+    safeAltRu ? `<link rel="alternate" hreflang="ru" href="${escapeHtml(safeAltRu)}">` : "",
+    safeAltEn ? `<link rel="alternate" hreflang="en" href="${escapeHtml(safeAltEn)}">` : "",
+    safeAltRu ? `<link rel="alternate" hreflang="x-default" href="${escapeHtml(safeAltRu)}">` : ""
+  ]
+    .filter(Boolean)
+    .join("\n  ");
+
+  return `<!DOCTYPE html>
+<html lang="${escapeHtml(t.htmlLang)}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090B12">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <link rel="canonical" href="${escapeHtml(safeCanonical)}">
+  ${hreflangTags}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escapeHtml(site.brand)}">
+  <meta property="og:locale" content="${escapeHtml(t.locale)}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${escapeHtml(safeCanonical)}">
+  <meta property="og:image" content="${escapeHtml(safeOgImage)}">
+  ${ogSizeTags}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(safeOgImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(safeOgAlt)}">
+  <link rel="icon" type="image/png" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
+  <link rel="apple-touch-icon" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">${escapeHtml(t.skipToContent)}</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="${escapeHtml(homeUrl)}" aria-label="${escapeHtml(t.aria.homeLink)}">
+        <span class="brand-mark-wrap">
+          <img src="${escapeHtml(safeMark)}" alt="${escapeHtml(site.brand)}" width="38" height="38">
+        </span>
+        <span class="brand-wordmark">${escapeHtml(site.brand.toUpperCase())}</span>
+      </a>
+
+      <nav class="nav-links" aria-label="${escapeHtml(t.aria.mainNav)}">
+        ${renderNavLinks()}
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="${escapeHtml(t.aria.langSwitch)}">
+          <a class="lang-btn${isRuActive ? " is-active" : ""}" href="${escapeHtml(ruHref)}"${isRuActive ? ' aria-current="page"' : ""}>RU</a>
+          <a class="lang-btn${isEnActive ? " is-active" : ""}" href="${escapeHtml(enHref)}"${isEnActive ? ' aria-current="page"' : ""}>EN</a>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="${escapeHtml(t.aria.openMenu)}" data-open-label="${escapeHtml(t.aria.openMenu)}" data-close-label="${escapeHtml(t.aria.closeMenu)}" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="${escapeHtml(t.aria.mainNav)}">
+      <div class="container mobile-nav-list">
+        ${renderNavLinks()}
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+${bodyHtml}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© ${escapeHtml(site.copyrightYear)} ${escapeHtml(site.brand)} · ${escapeHtml(site.domain)} · ${escapeHtml(t.footer.note)}</div>
+      <div class="footer-links">
+        <a href="${escapeHtml(releasesUrl)}">${escapeHtml(t.nav.games)}</a>
+        <a href="${escapeHtml(supportUrl)}">${escapeHtml(t.nav.support)}</a>
+        <a href="${escapeHtml(privacyUrl)}">${escapeHtml(t.nav.privacy)}</a>
+        <a href="/terms/">${escapeHtml(t.nav.terms || "Terms")}</a>
+        <a href="${escapeHtml(pressUrl)}">${escapeHtml(t.nav.press)}</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+module.exports = { renderLayout };
