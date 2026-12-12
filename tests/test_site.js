@@ -67,7 +67,7 @@ async function runTests() {
     const patterns = ["external-brand", "сторонний бренд"];
     assert.throws(() => assertNoForbiddenBrand("Project external-brand demo", "test", patterns), /Brand isolation/);
     assert.throws(() => assertNoForbiddenBrand("Сторонний бренд Плюс", "test", patterns), /Brand isolation/);
-    assert.doesNotThrow(() => assertNoForbiddenBrand("Velavant Porubezhye Subterra", "test", patterns));
+    assert.doesNotThrow(() => assertNoForbiddenBrand("Velavant Porubezhye Clockwork Vault", "test", patterns));
 
     const prevEnv = process.env.VELAVANT_FORBIDDEN_BRANDS;
     try {
@@ -93,9 +93,6 @@ async function runTests() {
 
     const porOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "porubezhye", "og.jpg"));
     assert.deepEqual(porOg, { width: 1200, height: 630 });
-
-    const subOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "subterra", "og.jpg"));
-    assert.deepEqual(subOg, { width: 1200, height: 630 });
 
     const cdOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "crimson-dossier", "og.jpg"));
     assert.deepEqual(cdOg, { width: 1200, height: 630 });
@@ -124,7 +121,7 @@ async function runTests() {
       assert.deepEqual(dims, { width: 1280, height: 720 }, `Unexpected dims for ${shotName}`);
     }
 
-    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "subterra"]) {
+    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion"]) {
       const projOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "og.jpg"));
       assert.deepEqual(projOg, { width: 1200, height: 630 }, `Unexpected OG dims for ${catalogSlug}`);
       const projCoverRu = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "cover_ru.webp"));
@@ -431,7 +428,7 @@ async function runTests() {
       assert.ok(homeRu.body.includes("Порубежье"));
       assert.ok(homeRu.body.includes("Crimson Dossier"));
       assert.ok(homeRu.body.includes("Часовой Ларь"));
-      assert.ok(homeRu.body.includes("Subterra"));
+      assert.ok(!homeRu.body.includes('data-game-card="subterra"'), "Subterra should stay hidden while in rework");
       assert.ok(homeRu.body.includes("btn-store-rustore"), "Live Porubezhye RuStore button should render on home page");
       assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
       assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе"));
@@ -443,7 +440,6 @@ async function runTests() {
       assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter buttons");
       assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="flagship"'), "Porubezhye should be a flagship card");
       assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="flagship"'), "Crimson Dossier should be a flagship card");
-      assert.ok(homeRu.body.includes('data-game-card="subterra" data-bucket="catalog"') && homeRu.body.includes("status-rc"), "Subterra RC should be in Available Now catalog with RC status badge");
       assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
@@ -461,8 +457,8 @@ async function runTests() {
       assert.ok(homeEn.body.includes("Porubezhye"));
       assert.ok(homeEn.body.includes("Crimson Dossier"));
       assert.ok(homeEn.body.includes("Clockwork Vault"));
-      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 9 of 9"), "EN home should render platform filter with EN status text");
-      assert.ok(homeEn.body.includes("/assets/projects/subterra/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
+      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 8 of 8"), "EN home should render platform filter with EN status text");
+      assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("In Huawei AppGallery review · coming soon"));
       assert.ok(homeEn.body.includes("In Huawei AppGallery review (Android, v1.1.0) · coming soon"));
@@ -611,6 +607,7 @@ async function runTests() {
         assert.ok(sitemapXml.includes(`https://velavant.ru/en/projects/${catalogSlug}/`), `Missing ${catalogSlug} EN route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/privacy/${catalogSlug}/`), `Missing ${catalogSlug} privacy route in sitemap.xml`);
       }
+      assert.ok(!sitemapXml.includes("subterra"), "Removed project Subterra must not appear in sitemap.xml");
 
       const priv = await httpGet(port, "/privacy/porubezhye/");
       assert.equal(priv.status, 200);
@@ -628,11 +625,10 @@ async function runTests() {
       const press = await httpGet(port, "/press/");
       assert.equal(press.status, 200);
       assert.ok(press.body.includes("velavant_logo_1024.png") && press.body.includes("Deep Indigo"));
-      assert.ok(press.body.includes("status-pill status-rc"), "Press page should show status-rc for Subterra RC");
+      assert.ok(!press.body.includes("Subterra"), "Press page should not list Subterra while in rework");
 
       const subProj = await httpGet(port, "/projects/subterra/");
-      assert.equal(subProj.status, 200);
-      assert.ok(subProj.body.includes("/#releases\" aria-current=\"page\"") && subProj.body.includes("/assets/projects/subterra/cover_ru.webp"), "Subterra detail page should highlight Available Now nav and use new cover");
+      assert.equal(subProj.status, 404);
 
       const missing = await httpGet(port, "/no-such-route/");
       assert.equal(missing.status, 404);

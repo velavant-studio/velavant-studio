@@ -1266,7 +1266,7 @@ button {
   margin: 0;
 }
 
-/* ---------- In Development Card (Subterra) ---------- */
+/* ---------- In Development Card ---------- */
 .dev-card {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
