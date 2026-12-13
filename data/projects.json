@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.0.2",
+    "version": "1.0.6",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -99,8 +99,8 @@
         "primary": true,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~173 МБ)",
-          "en": "Download APK (Android, ~173 MB)"
+          "ru": "Скачать APK (Android, ~141 МБ)",
+          "en": "Download APK (Android, ~141 MB)"
         }
       },
       {
