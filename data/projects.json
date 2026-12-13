@@ -693,7 +693,7 @@
     "featured": false,
     "order": 3,
     "packageId": "com.velavant.chasovoylar",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "ageRating": "6+",
     "platforms": [
       "PC",
@@ -861,8 +861,8 @@
         "store": "rustore",
         "tone": "soon",
         "label": {
-          "ru": "Готовится к публикации в RuStore (Android, v1.1.0)",
-          "en": "Preparing for RuStore release (Android, v1.1.0)"
+          "ru": "Готовится к публикации в RuStore (Android, v1.2.0)",
+          "en": "Preparing for RuStore release (Android, v1.2.0)"
         }
       }
     ],
@@ -888,8 +888,8 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Текущая сборка «Часового Ларя» v1.1.0 полностью автономна: 0 системных разрешений, без учётных записей, сетевых запросов и сторонних трекеров. Весь прогресс глав и настроек хранится локально на устройстве.",
-        "en": "The current v1.1.0 release of Clockwork Vault (Chasovoy Lar) is 100% offline: 0 system permissions, no accounts, no network requests, and no third-party tracking SDKs. Chapter progress and settings are stored strictly locally on your device."
+        "ru": "Текущая сборка «Часового Ларя» v1.2.0 полностью автономна: 0 системных разрешений, без учётных записей, сетевых запросов и сторонних трекеров. Весь прогресс глав и настроек хранится локально на устройстве.",
+        "en": "The current v1.2.0 release of Clockwork Vault (Chasovoy Lar) is 100% offline: 0 system permissions, no accounts, no network requests, and no third-party tracking SDKs. Chapter progress and settings are stored strictly locally on your device."
       },
       "permissions": {
         "ru": [
@@ -915,7 +915,7 @@
     "ru": {
       "title": "Часовой Ларь",
       "fullTitle": "Часовой Ларь — Тактильный 3D-пазл",
-      "statusLabel": "Релиз v1.1.0 · ПК / Android",
+      "statusLabel": "Релиз v1.2.0 · ПК / Android",
       "genre": "Тактильная 3D-головоломка · Офлайн",
       "shortDesc": "Санкт-Петербург, 1899 год. В тихой мастерской пропавшего часовщика Воронова остались четыре антикварные механические шкатулки. Вращайте ларцы на 360°, тяните латунные засовы, просвечивайте скрытые шестерни Янтарным Моноклем и раскройте тайну эфирного кристалла.",
       "longDesc": [
@@ -928,7 +928,7 @@
         "ASMR-механизмы",
         "100% офлайн · 6+"
       ],
-      "storesNote": "Официальный APK v1.1.0 доступен напрямую · На модерации в VK Play (ПК) и Huawei AppGallery (Android), готовится релиз в RuStore",
+      "storesNote": "Официальный APK v1.2.0 доступен напрямую · На модерации в VK Play (ПК) и Huawei AppGallery (Android), готовится релиз в RuStore",
       "coverAlt": "Часовой Ларь — антикварная 3D-шкатулка с латунным механизмом и эфирным кристаллом",
       "features": [
         {
@@ -986,7 +986,7 @@
     "en": {
       "title": "Clockwork Vault",
       "fullTitle": "Clockwork Vault (Chasovoy Lar) — Tactile 3D Puzzle",
-      "statusLabel": "Release v1.1.0 · PC / Android",
+      "statusLabel": "Release v1.2.0 · PC / Android",
       "genre": "Tactile 3D Puzzle Box · Offline",
       "shortDesc": "Saint Petersburg, 1899. Inside the quiet workshop of vanished watchmaker A. P. Voronov sit four intricate mechanical puzzle boxes. Orbit each diorama in 360°, slide brass latches, peer inside through the Amber Monocle, and uncover the secret of the ether crystal.",
       "longDesc": [
@@ -999,7 +999,7 @@
         "ASMR Clockwork",
         "100% Offline · 6+"
       ],
-      "storesNote": "Official Android APK v1.1.0 available directly · In VK Play (PC) and Huawei AppGallery (Android) review, RuStore coming soon",
+      "storesNote": "Official Android APK v1.2.0 available directly · In VK Play (PC) and Huawei AppGallery (Android) review, RuStore coming soon",
       "coverAlt": "Clockwork Vault — antique brass-and-wood 3D puzzle box with glowing ether crystal",
       "features": [
         {
