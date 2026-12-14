@@ -358,7 +358,7 @@
     "featured": true,
     "order": 2,
     "packageId": "ru.velavant.crimson_dossier",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "ageRating": "16+",
     "platforms": [
       "Android"
@@ -554,7 +554,7 @@
     "ru": {
       "title": "Crimson Dossier",
       "fullTitle": "Crimson Dossier — Алое досье",
-      "statusLabel": "Релиз · Android",
+      "statusLabel": "Релиз v1.1.1 · Android",
       "genre": "Нуарный детектив-дедукция · Офлайн",
       "shortDesc": "Мобильный нуар-детектив 1928–1936 гг. в духе The Case of the Golden Idol и Return of the Obra Dinn. 9 запутанных дел, 140 озвученных реплик, 20 тактильных мини-игр и Доска заговора «Алая Пломба» — 100% офлайн и без подсказок-спойлеров.",
       "longDesc": [
@@ -567,7 +567,7 @@
         "20 мини-игр",
         "100% офлайн"
       ],
-      "storesNote": "Официальная офлайн-сборка Velavant (GitHub Releases) · На модерации в Huawei AppGallery, публикация в RuStore готовится",
+      "storesNote": "Официальная офлайн-сборка v1.1.1 Velavant (GitHub Releases) · На модерации в Huawei AppGallery, публикация в RuStore готовится",
       "coverAlt": "Crimson Dossier (Алое досье) — нуарный детектив-дедукция 1928–1936",
       "features": [
         {
@@ -621,7 +621,7 @@
     "en": {
       "title": "Crimson Dossier",
       "fullTitle": "Crimson Dossier — Noir Deduction Mystery",
-      "statusLabel": "Released · Android",
+      "statusLabel": "Release v1.1.1 · Android",
       "genre": "Noir Deduction Detective · Offline",
       "shortDesc": "A 1928–1936 mobile noir deduction game inspired by The Case of the Golden Idol and Return of the Obra Dinn. 9 cases, 140 voiced lines, 20 tactile mini-games, and the Crimson Seal conspiracy board — 100% offline with zero spoiler hand-holding.",
       "longDesc": [
@@ -634,7 +634,7 @@
         "20 Mini-Games",
         "100% Offline"
       ],
-      "storesNote": "Official offline Velavant build (GitHub Releases) · In Huawei AppGallery review, RuStore release coming soon",
+      "storesNote": "Official offline Velavant v1.1.1 build (GitHub Releases) · In Huawei AppGallery review, RuStore release coming soon",
       "coverAlt": "Crimson Dossier — 1928–1936 noir deduction detective game",
       "features": [
         {
@@ -1399,7 +1399,7 @@
     "featured": true,
     "order": 5,
     "packageId": "com.proba999.game",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "ageRating": "16+",
     "platforms": [
       "Android",
@@ -1636,7 +1636,7 @@
     "ru": {
       "title": "Проба 999",
       "fullTitle": "Проба 999 — Симулятор мастера подделок 1995",
-      "statusLabel": "Релиз v1.3.0 · Android / ПК",
+      "statusLabel": "Релиз v1.3.1 · Android / ПК",
       "genre": "Тактильный нуар-симулятор · Офлайн",
       "shortDesc": "Постсоветский нуар-симулятор подпольного мастера в ломбарде 1995 года: собирайте подделки из компромиссных материалов, бейте клеймо «999» ради ×3 выручки и выживите в дуэли проверок.",
       "longDesc": [
@@ -1649,7 +1649,7 @@
         "3 акта · 1995",
         "100% офлайн"
       ],
-      "storesNote": "Официальные сборки v1.3.0 (Android APK и ПК Windows) доступны на itch.io и напрямую · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
+      "storesNote": "Официальные сборки v1.3.1 (Android APK и ПК Windows) доступны напрямую; также на itch.io · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
       "coverAlt": "Проба 999 — нуарный стол скупщика 1995 года с зелёной лампой, весами и золотым портсигаром",
       "features": [
         {
@@ -1691,7 +1691,7 @@
     "en": {
       "title": "Proba 999",
       "fullTitle": "Proba 999 — 1995 Underground Forger Simulator",
-      "statusLabel": "Release v1.3.0 · Android / PC",
+      "statusLabel": "Release v1.3.1 · Android / PC",
       "genre": "Tactile Noir Crafting Sim · Offline",
       "shortDesc": "A post-Soviet 1995 pawnshop noir simulator: forge gold bars, coins, and luxury watches from compromised materials, risk the 999 hallmark for ×3 payout, and survive tense inspection duels.",
       "longDesc": [
@@ -1704,7 +1704,7 @@
         "3 Acts · 1995 Noir",
         "100% Offline"
       ],
-      "storesNote": "Official v1.3.0 builds (Android APK & Windows PC) available on itch.io and direct download · In Huawei AppGallery & VK Play review, RuStore release coming soon",
+      "storesNote": "Official v1.3.1 builds (Android APK & Windows PC) via direct download; also on itch.io · In Huawei AppGallery & VK Play review, RuStore release coming soon",
       "coverAlt": "Proba 999 — 1995 noir pawnshop desk with green banker's lamp, brass scales, and gold case",
       "features": [
         {
@@ -2103,7 +2103,7 @@
     "featured": true,
     "order": 7,
     "packageId": "web.velavant.rune_blast",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2253,7 +2253,7 @@
         "Приключение дня",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-сборки v0.5.0 готовы к выкладке в Яндекс Игры, Telegram Mini Apps и VK / ОК",
+      "storesNote": "Веб-сборки v0.5.1 готовы к выкладке в Яндекс Игры, Telegram Mini Apps и VK / ОК",
       "coverAlt": "Рунная Доска 8×8 — резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
       "features": [
         {
@@ -2284,7 +2284,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~50 КБ (мгновенный старт без скачивания)"
+          "value": "~60 КБ (мгновенный старт без скачивания)"
         },
         {
           "label": "Языки и возраст",
@@ -2308,7 +2308,7 @@
         "Daily Adventure",
         "RU / EN / TR"
       ],
-      "storesNote": "Release v0.5.0 web builds are prepared for Yandex Games, Telegram Mini Apps, and VK / OK",
+      "storesNote": "Release v0.5.1 web builds are prepared for Yandex Games, Telegram Mini Apps, and VK / OK",
       "coverAlt": "Rune Board 8×8 — carved oak puzzle board with gemstone runes and Perun's Hammer strike",
       "features": [
         {
@@ -2339,7 +2339,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~50 KB (instant browser launch)"
+          "value": "~60 KB (instant browser launch)"
         },
         {
           "label": "Languages & Rating",
@@ -2355,7 +2355,7 @@
     "featured": true,
     "order": 8,
     "packageId": "web.velavant.gear_bastion",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2492,7 +2492,7 @@
         "20 волн · 4 босса",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-сборка v0.6.0 на модерации в CrazyGames · черновик в Playgama и релиз в Яндекс Играх готовятся",
+      "storesNote": "Веб-сборка v0.6.0 на модерации в CrazyGames, патч v0.6.1 с обучением готов · черновик в Playgama и релиз в Яндекс Играх готовятся",
       "coverAlt": "Шестерни и Волны — арена турелей против роботов и верстак 5×5 с вращающимися шестернями",
       "features": [
         {
@@ -2519,11 +2519,11 @@
         },
         {
           "label": "Площадки",
-          "value": "Яндекс Игры · VK / ОК Игры (в плане)"
+          "value": "CrazyGames · Playgama · Яндекс Игры · VK / ОК Игры"
         },
         {
           "label": "Вес сборки",
-          "value": "~173 КБ (мгновенный старт в браузере)"
+          "value": "~179 КБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -2547,7 +2547,7 @@
         "20 Waves · 4 Bosses",
         "RU / EN / TR"
       ],
-      "storesNote": "Release v0.6.0 web build is in CrazyGames review · Playgama draft & Yandex Games release in progress",
+      "storesNote": "Web build v0.6.0 is in CrazyGames review, v0.6.1 onboarding update ready · Playgama draft & Yandex Games release in progress",
       "coverAlt": "Gear Bastion — dieselpunk turret arena fighting robots alongside a 5×5 gear grid",
       "features": [
         {
@@ -2574,11 +2574,11 @@
         },
         {
           "label": "Distribution",
-          "value": "Yandex Games · VK / OK Games (planned)"
+          "value": "CrazyGames · Playgama · Yandex Games · VK / OK Games"
         },
         {
           "label": "Bundle Size",
-          "value": "~173 KB (instant browser play)"
+          "value": "~179 KB (instant browser play)"
         },
         {
           "label": "Languages & Rating",
