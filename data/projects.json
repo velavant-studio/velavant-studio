@@ -1194,10 +1194,10 @@
       {
         "id": "appgallery",
         "store": "appgallery",
-        "tone": "soon",
+        "tone": "review",
         "label": {
-          "ru": "Готовится к релизу в Huawei AppGallery",
-          "en": "Preparing for Huawei AppGallery release"
+          "ru": "На модерации в Huawei AppGallery",
+          "en": "In Huawei AppGallery review"
         }
       }
     ],
@@ -1264,7 +1264,7 @@
         "Одной рукой · 60 FPS",
         "100% офлайн"
       ],
-      "storesNote": "Официальная подписанная сборка Velavant (v1.3.0, APK 59 МБ) с GitHub Releases · Готовится к выходу в RuStore и Huawei AppGallery",
+      "storesNote": "Официальная подписанная сборка Velavant (v1.3.0, APK 59 МБ) с GitHub Releases · На модерации в Huawei AppGallery, черновик готов в RuStore",
       "coverAlt": "Трасса-0: Бронеконвой — дизельпанк road-shooter с конструктором бронетягача 4×3",
       "features": [
         {
@@ -1331,7 +1331,7 @@
         "One-Hand · 60 FPS",
         "100% Offline"
       ],
-      "storesNote": "Official signed Velavant build (v1.3.0, 59 MB APK) via GitHub Releases · Preparing for RuStore & Huawei AppGallery",
+      "storesNote": "Official signed Velavant build (v1.3.0, 59 MB APK) via GitHub Releases · In Huawei AppGallery review, RuStore draft ready",
       "coverAlt": "Trassa-0: Armored Convoy — dieselpunk road-shooter with 4×3 armored rig builder",
       "features": [
         {
