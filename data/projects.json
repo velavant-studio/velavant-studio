@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -1062,7 +1062,7 @@
     "featured": true,
     "order": 4,
     "packageId": "com.trassa0.bronekonvoi",
-    "version": "1.0.0",
+    "version": "1.2.2",
     "ageRating": "12+",
     "platforms": [
       "Android"
@@ -1260,7 +1260,7 @@
     "ru": {
       "title": "Трасса-0",
       "fullTitle": "Трасса-0: Бронеконвой",
-      "statusLabel": "Релиз · Android (APK)",
+      "statusLabel": "Релиз v1.2.2 · Android (APK)",
       "genre": "Дизельпанк road-shooter · Конструктор 4×3 · Офлайн",
       "shortDesc": "Контактный дизельпанк road-shooter для одной руки. Соберите бронетягач на палубе 4×3, сварите 12 секретных Химер, рвитесь по встречке ×1.5 и сокрушите многосегментных Титанов — 60 FPS, русская озвучка и 0 доната.",
       "longDesc": [
@@ -1273,7 +1273,7 @@
         "Одной рукой · 60 FPS",
         "100% офлайн"
       ],
-      "storesNote": "Официальная подписанная сборка Velavant (v1.0.0, APK 59 МБ) с GitHub Releases · Готовится к выходу в RuStore и Huawei AppGallery",
+      "storesNote": "Официальная подписанная сборка Velavant (v1.2.2, APK 59 МБ) с GitHub Releases · Готовится к выходу в RuStore и Huawei AppGallery",
       "coverAlt": "Трасса-0: Бронеконвой — дизельпанк road-shooter с конструктором бронетягача 4×3",
       "features": [
         {
@@ -1327,7 +1327,7 @@
     "en": {
       "title": "Trassa-0",
       "fullTitle": "Trassa-0: Armored Convoy",
-      "statusLabel": "Released · Android (APK)",
+      "statusLabel": "Release v1.2.2 · Android (APK)",
       "genre": "Dieselpunk Road-Shooter · 4×3 Deck Builder · Offline",
       "shortDesc": "One-handed dieselpunk road-shooter & armored truck builder. Engineer your rig on a 4×3 deck, weld 12 secret Chimeras, ride oncoming traffic for ×1.5 loot, and dismantle multi-segment Titans — 60 FPS, zero IAP, 100% offline.",
       "longDesc": [
@@ -1340,7 +1340,7 @@
         "One-Hand · 60 FPS",
         "100% Offline"
       ],
-      "storesNote": "Official signed Velavant build (v1.0.0, 59 MB APK) via GitHub Releases · Preparing for RuStore & Huawei AppGallery",
+      "storesNote": "Official signed Velavant build (v1.2.2, 59 MB APK) via GitHub Releases · Preparing for RuStore & Huawei AppGallery",
       "coverAlt": "Trassa-0: Armored Convoy — dieselpunk road-shooter with 4×3 armored rig builder",
       "features": [
         {
@@ -1399,7 +1399,7 @@
     "featured": true,
     "order": 5,
     "packageId": "com.proba999.game",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "ageRating": "16+",
     "platforms": [
       "Android",
@@ -1427,24 +1427,24 @@
           "src": "/assets/projects/proba-999/02_magnet_duel.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Проба 999 — дуэль проверки поддельного слитка 585 магнитом",
-            "en": "Proba 999 — tense magnet inspection duel over a forged 585 gold bar"
+            "ru": "Проба 999 — дуэль проверки старого червонца 585 под ювелирной лупой с перехватом Диммер",
+            "en": "Proba 999 — tense loupe inspection duel over a forged 585 gold coin with the Dimmer trick"
           },
           "caption": {
-            "ru": "Дуэль проверок: весы, магнит, кислота, напильник и УФ",
-            "en": "Inspection duels: scales, magnet, acid, file, and UV lamp"
+            "ru": "Дуэль проверок: лупа, кислота, весы и шулерские перехваты",
+            "en": "Inspection duels: loupe, acid, scales, and sneaky sleight-of-hand tricks"
           }
         },
         {
           "src": "/assets/projects/proba-999/03_watch_craft.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Проба 999 — ручная сборка и клеймение швейцарских часов в Акте 2",
-            "en": "Proba 999 — crafting and stamping counterfeit Swiss watches in Act 2"
+            "ru": "Проба 999 — ручная сборка, патина горелкой и клеймение швейцарских часов в Акте 2",
+            "en": "Proba 999 — crafting, torch patina, and stamping counterfeit Swiss watches in Act 2"
           },
           "caption": {
-            "ru": "Акт 2 «Скупка у вокзала»: швейцарские часы и точечный воск",
-            "en": "Act 2 Station Pawnshop: luxury watches and selective wax coating"
+            "ru": "Акт 2 «Скупка у вокзала»: швейцарские часы, бронза и патина",
+            "en": "Act 2 Station Pawnshop: luxury watches, bronze cores, and torch patina"
           }
         },
         {
