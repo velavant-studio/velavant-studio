@@ -465,7 +465,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("In VK Play review (PC) · coming soon"));
       assert.ok(homeEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
       assert.ok(homeEn.body.includes("Preparing for RuStore release"));
-      assert.ok(homeEn.body.includes("Download APK (Android, ~173 MB)"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~140 MB)"));
       assert.ok(homeEn.body.includes("Download APK (Android, ~69 MB)"));
       assert.ok(homeEn.body.includes("Download APK (Android, ~43 MB)"));
       assert.ok(homeEn.body.includes("Download APK (Android, ~56 MB)"));

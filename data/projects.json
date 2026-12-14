@@ -1544,19 +1544,19 @@
       {
         "id": "appgallery",
         "store": "appgallery",
-        "tone": "soon",
+        "tone": "review",
         "label": {
-          "ru": "Готовится к релизу в Huawei AppGallery",
-          "en": "Preparing for Huawei AppGallery release"
+          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
+          "en": "In Huawei AppGallery review · coming soon"
         }
       },
       {
         "id": "vkplay",
         "store": "vkplay",
-        "tone": "soon",
+        "tone": "review",
         "label": {
-          "ru": "Планируется на ПК в VK Play",
-          "en": "Planned for PC on VK Play"
+          "ru": "На модерации в VK Play · скоро на ПК",
+          "en": "In VK Play review · coming soon on PC"
         }
       }
     ],
@@ -1872,10 +1872,10 @@
       {
         "id": "vkplay",
         "store": "vkplay",
-        "tone": "soon",
+        "tone": "review",
         "label": {
-          "ru": "Готовится к релизу в VK Play (ПК)",
-          "en": "Preparing for VK Play release (PC)"
+          "ru": "На модерации в VK Play · скоро на ПК",
+          "en": "In VK Play review · coming soon on PC"
         }
       },
       {
@@ -1890,10 +1890,10 @@
       {
         "id": "appgallery",
         "store": "appgallery",
-        "tone": "soon",
+        "tone": "review",
         "label": {
-          "ru": "Готовится к релизу в Huawei AppGallery",
-          "en": "Preparing for Huawei AppGallery release"
+          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
+          "en": "In Huawei AppGallery review · coming soon"
         }
       }
     ],
