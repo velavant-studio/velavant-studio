@@ -1755,27 +1755,15 @@
       "icon": "/assets/projects/shlyuz-7/icon.webp",
       "screenshots": [
         {
-          "src": "/assets/projects/shlyuz-7/01_menu.webp",
-          "aspect": "portrait",
-          "alt": {
-            "ru": "Ночной шлюз-7 — главное меню со схемой станции Орбита-7 и осциллографом",
-            "en": "Night Airlock-7 — main menu with Orbita-7 station schematic and oscilloscope"
-          },
-          "caption": {
-            "ru": "Терминал СКД-84: старт ночной вахты на «Орбите-7»",
-            "en": "SKD-84 Terminal: starting the night watch aboard Orbita-7"
-          }
-        },
-        {
           "src": "/assets/projects/shlyuz-7/02_deck7_shift.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Ночной шлюз-7 — пульт диспетчера Палубы-7 с дымом, тумблерами шины и клапаном стравливания",
-            "en": "Night Airlock-7 — Deck-7 dispatcher console with smoke hazard, power bus switches, and vent cover"
+            "ru": "Ночной шлюз-7 — пульт диспетчера Палубы-7 с кризисом эфира, тумблерами шины и клапаном стравливания",
+            "en": "Night Airlock-7 — Deck-7 dispatcher console during a radio crisis with power bus switches and vent cover"
           },
           "caption": {
-            "ru": "Шина питания, Failsafe/Fail-secure двери и аварийный клапан",
-            "en": "Power bus jumpers, Failsafe/Fail-secure doors & emergency vent"
+            "ru": "Эфир на Палубе-7: шина питания, замки и аварийный клапан",
+            "en": "Deck-7 live radio crisis: power bus jumpers, locks, and emergency vent"
           }
         },
         {
@@ -1812,6 +1800,18 @@
           "caption": {
             "ru": "Архив: древо 5 финалов, 24 медали и 15 записок экипажа",
             "en": "Archive: 5-ending tree, 24 medals, and 15 crew logs"
+          }
+        },
+        {
+          "src": "/assets/projects/shlyuz-7/01_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Ночной шлюз-7 — главное меню со схемой станции Орбита-7 и осциллографом",
+            "en": "Night Airlock-7 — main menu with Orbita-7 station schematic and oscilloscope"
+          },
+          "caption": {
+            "ru": "Терминал СКД-84: старт ночной вахты на «Орбите-7»",
+            "en": "SKD-84 Terminal: starting the night watch aboard Orbita-7"
           }
         }
       ]
@@ -2514,7 +2514,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~179 КБ (мгновенный старт в браузере)"
+          "value": "~1,2 МБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -2569,7 +2569,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~179 KB (instant browser play)"
+          "value": "~1.2 MB (instant browser play)"
         },
         {
           "label": "Languages & Rating",
@@ -2578,5 +2578,515 @@
       ]
     },
     "flagship": false
+  },
+  {
+    "slug": "vyshe-borta",
+    "status": "released",
+    "featured": true,
+    "flagship": false,
+    "order": 9,
+    "packageId": "web.velavant.vyshe_borta",
+    "version": "1.0.1",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/vyshe-borta/cover_ru.webp",
+      "coverEn": "/assets/projects/vyshe-borta/cover_en.webp",
+      "ogImage": "/assets/projects/vyshe-borta/og.jpg",
+      "icon": "/assets/projects/vyshe-borta/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/vyshe-borta/01_driving.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Выше борта: горный пикап везёт высокую башню грузов под цветными стропами по серпантину",
+            "en": "Over the Brim: yellow mountain pickup hauling a tall strapped cargo tower along a coastal cliff road"
+          },
+          "caption": {
+            "ru": "Горный серпантин: живая физика башни и множитель «Выше борта»",
+            "en": "Coastal mountain climb: live cargo tower physics and height multiplier"
+          }
+        },
+        {
+          "src": "/assets/projects/vyshe-borta/02_loading.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Выше борта: погрузка контрактов на прибрежном перроне и крепление стропами",
+            "en": "Over the Brim: stacking cargo contracts on the coastal pier and tying ratchet straps"
+          },
+          "caption": {
+            "ru": "Погрузка на перроне: 14 типов грузов и 2–4 цветные стропы",
+            "en": "Pier loading: 14 cargo archetypes and 2–4 color-coded straps"
+          }
+        },
+        {
+          "src": "/assets/projects/vyshe-borta/03_knife.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Выше борта: тактический режим Ножа в замедлении для сброса одной стропы",
+            "en": "Over the Brim: tactical slow-motion Knife mode cutting a single strap to save the truck"
+          },
+          "caption": {
+            "ru": "Тактический Нож 0.25×: срежь одну стропу, чтобы спасти кузов",
+            "en": "0.25× Slow-Mo Knife: cut one strap mid-roll to save the main haul"
+          }
+        },
+        {
+          "src": "/assets/projects/vyshe-borta/04_shop.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Выше борта: Лавка механика между рейсами с усиленными рессорами, ковриком и ремонтом",
+            "en": "Over the Brim: between-run Mechanic Shop with extra straps, suspension, and fuel upgrades"
+          },
+          "caption": {
+            "ru": "Лавка механика: 9 апгрейдов смены, дозаправка и полевой ремонт",
+            "en": "Mechanic Shop: 9 run upgrades, fuel refills, and suspension repair"
+          }
+        },
+        {
+          "src": "/assets/projects/vyshe-borta/05_garage.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Выше борта: Гараж с 4 пикапами и постоянными перками за Штампы",
+            "en": "Over the Brim: Meta Garage featuring 4 unlockable pickups and permanent perks"
+          },
+          "caption": {
+            "ru": "Гараж и перки: 4 пикапа с разной длиной кузова и устойчивостью",
+            "en": "Garage & Perks: 4 unique pickups with distinct bed width and handling"
+          }
+        },
+        {
+          "src": "/assets/projects/vyshe-borta/06_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Выше борта: главное меню на фоне жёлтого пикапа и приморских холмов",
+            "en": "Over the Brim: main menu with the vintage yellow pickup overlooking coastal hills"
+          },
+          "caption": {
+            "ru": "Главное меню сборки v1.0.1 для мобильного и ПК-браузера",
+            "en": "v1.0.1 main menu tailored for mobile 9:16 and desktop 16:9 play"
+          }
+        }
+      ]
+    },
+    "stores": [],
+    "storeBadges": [
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх и Playgama",
+          "en": "Preparing for Yandex Games & Playgama release"
+        }
+      },
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к публикации в VK / ОК Играх",
+          "en": "Preparing for VK / OK Games release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-14",
+      "effectiveDateDisplay": {
+        "ru": "14 декабря 2026 г.",
+        "en": "December 14, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "Yandex Games",
+        "Playgama",
+        "VK / OK Games"
+      ],
+      "summary": {
+        "ru": "HTML5-игра без собственного сервера и трекеров Velavant. Прогресс гаража и рекорды хранятся локально в браузере (localStorage), а при запуске на веб-площадке, предоставляющей официальный SDK (Яндекс Игры, Playgama или VK Bridge), синхронизируются с облаком игрока и используют рекламу площадки.",
+        "en": "An HTML5 web game with no Velavant backend or external trackers. Garage progress and high scores are stored locally in browser localStorage; when launched on a web portal exposing its official SDK (Yandex Games, Playgama, or VK Bridge), the build also uses portal cloud saves and ads."
+      },
+      "permissions": {
+        "ru": [
+          "Игра запускается в стандартной песочнице веб-браузера и не запрашивает системных разрешений устройства (камера, микрофон, геолокация, контакты, файлы: 0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside the standard web browser sandbox and requests zero device permissions (no camera, microphone, location, contacts, or file access)."
+        ]
+      },
+      "storage": {
+        "ru": "Открытые пикапы, перки, Штампы, рекорды и настройки звука/языка сохраняются локально в браузере под ключом localStorage vb_save_v1 и при запуске на площадке дублируются в её облачное хранилище игрока. Внутренние логи диагностики не передаются на внешние серверы.",
+        "en": "Unlocked pickups, perks, Stamps, best scores, and audio/language settings are saved locally in browser localStorage under key vb_save_v1 and mirrored to the host platform's cloud player storage when available. No diagnostics leave the browser."
+      },
+      "networkAndThirdParties": {
+        "ru": "Студия Velavant не содержит собственного сервера и не встраивает сторонние аналитические счётчики. В релизные сборки подключается только официальный SDK выбранной площадки (YaGames SDK, Playgama Bridge или VK Bridge) для облачных сохранений и рекламы площадки (добровольная реклама с вознаграждением и межстраничные паузы между рейсами). Внутриигровых покупок нет. Обработка данных внутри SDK регулируется политикой конфиденциальности соответствующей площадки.",
+        "en": "Velavant operates no backend servers and embeds no third-party analytics trackers. Release builds integrate only the official SDK of the target web portal (YaGames SDK, Playgama Bridge, or VK Bridge) for cloud saves and platform advertising (optional rewarded video and between-run interstitials). There are no in-app purchases. Any SDK data processing is governed by the respective platform's privacy policy."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг 6+: солнечная физическая аркада перевозки без насилия и жестокости, с рекламой площадки без платных покупок. Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating 6+: colorful 2D cargo physics arcade with no violence and no in-app purchases, containing host platform ads. Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Выше борта",
+      "fullTitle": "Выше борта — 2D физическая аркада перевозки и роглайт-упаковки",
+      "statusLabel": "Скоро · Web HTML5",
+      "genre": "2D физическая аркада · Роглайт · HTML5",
+      "shortDesc": "Сложи в кузов пикапа трёхметровую башню из мандаринов, амфор, бочек и гусей, стяни её стропами и удержи равновесие на горном серпантине, срезая лишний груз Ножом в слоу-мо.",
+      "longDesc": [
+        "На солнечном приморском перроне у вас есть жёлтый пикап, 14 живых грузов и 2–4 цветные стропы. Чем выше башня над бортом, тем выше множитель выручки, но на крутых подъёмах, шатких мостках и ветреном виадуке масса реально раскачивает подвеску, а соседние грузы дают бонусы или конфликтуют.",
+        "В критическую секунду включите тактический Нож в замедлении 0.25× и перережьте одну стропу, сбросив верхний балласт ради спасения кузова. Пройдите смену из 6 рейсов от Утра до Сумерек, улучшайте пикап в Лавке механика и открывайте 4 машины с постоянными перками в Гараже."
+      ],
+      "tags": [
+        "2D-физика башни",
+        "Стропы и Нож 0.25×",
+        "14 грузов · 4 пикапа",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Сборка v1.0.1 (~1,14 МБ) готова к публикации в Яндекс Играх, Playgama и VK / ОК Играх",
+      "coverAlt": "Выше борта — жёлтый горный пикап с высокой башней грузов на прибрежном серпантине",
+      "features": [
+        {
+          "title": "Живая 2D-физика без авто-стабилизации",
+          "text": "Каждый ящик мандаринов, бочка вина, свадебный торт и клетка с гусями честно давят на рессоры и раскачивают кузов на кочках."
+        },
+        {
+          "title": "Тактический Нож 0.25× и цветные стропы",
+          "text": "Стягивайте башню 2–4 стропами перед стартом, а при угрозе переворота замедляйте время и отсекайте лишний верх одним тапом."
+        },
+        {
+          "title": "Синергии соседства и смена из 6 рейсов",
+          "text": "14 архетипов грузов, развилки маршрутов от Утра и Грозы до Заката с фарами, плюс 9 улучшений в Лавке механика между рейсами."
+        },
+        {
+          "title": "4 пикапа и Гараж без пэйволлов",
+          "text": "Открывайте Горный Багги, Фермерский Тягач и Магистральный Борт за единую валюту Штампов. Адаптив 9:16 и 16:9 на RU/EN/TR."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (мобильный 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "Яндекс Игры · Playgama · VK / ОК Игры"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~1,14 МБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Over the Brim",
+      "fullTitle": "Over the Brim — 2D Physics Cargo Stacking Roguelite",
+      "statusLabel": "Coming Soon · Web HTML5",
+      "genre": "2D Physics Arcade · Roguelite · HTML5",
+      "shortDesc": "Stack a towering load of mandarins, wine barrels, amphorae, and geese in a coastal pickup, tie it down with straps, and slice off dead weight in 0.25× slow-mo when the mountain pass fights back.",
+      "longDesc": [
+        "At a sun-drenched coastal pier, load 14 quirky cargo contracts into your open pickup bed and secure the pile with 2–4 color-coded straps. Stacking higher multiplies your payout, while hills, rickety bridges, crosswinds, and cargo synergies push your suspension to the limit.",
+        "When the tower starts tipping, trigger the 0.25× Slow-Mo Knife to cut a single strap and jettison the top ballast before rolling over. Complete a 6-run shift from Morning to Dusk, upgrade at the Mechanic Shop, and unlock 4 pickups with permanent Garage perks."
+      ],
+      "tags": [
+        "2D Tower Physics",
+        "Straps & 0.25× Knife",
+        "14 Cargoes · 4 Pickups",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Web build v1.0.1 (~1.14 MB) ready for Yandex Games, Playgama, and VK / OK Games release",
+      "coverAlt": "Over the Brim — vintage yellow pickup hauling a towering strapped cargo pile up a coastal cliff road",
+      "features": [
+        {
+          "title": "Honest 2D Cargo Physics",
+          "text": "Every crate of mandarins, wine barrel, wedding cake, and geese cage genuinely shifts your center of mass across hills and bridges."
+        },
+        {
+          "title": "0.25× Slow-Mo Knife & Ratchet Straps",
+          "text": "Bind your stack with 2–4 straps before departure, then slow time mid-tilt and slice one strap to save the rest of your haul."
+        },
+        {
+          "title": "Cargo Synergies & 6-Run Shifts",
+          "text": "14 cargo types with neighbor bonuses and hazards, branching routes from Morning storms to Sunset headlights, and 9 Mechanic Shop upgrades."
+        },
+        {
+          "title": "4 Pickups & Fair Progression",
+          "text": "Unlock Mountain Buggy, Farm Hauler, and Highway Flatbed using single Stamp progression. Full 9:16 mobile & 16:9 desktop play in RU/EN/TR."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "Yandex Games · Playgama · VK / OK Games"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~1.14 MB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "shred-yard",
+    "status": "released",
+    "featured": true,
+    "flagship": false,
+    "order": 10,
+    "packageId": "web.velavant.shred_yard",
+    "version": "1.3.0",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/shred-yard/cover_ru.webp",
+      "coverEn": "/assets/projects/shred-yard/cover_en.webp",
+      "ogImage": "/assets/projects/shred-yard/og.jpg",
+      "icon": "/assets/projects/shred-yard/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/shred-yard/01_boss_goliath.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шредер-Магнат: босс Голиаф-МкV в зубастых валах, индикатор клина и 6 веток модернизации цеха",
+            "en": "Shred Yard: Goliath-MkV boss between twin toothed rollers, jam gauge, and 6 workshop upgrade branches"
+          },
+          "caption": {
+            "ru": "Тир 5 и босс «Голиаф-МкV»: клин валов, Реверс и 6 веток цеха",
+            "en": "Tier 5 Boss Goliath-MkV: roller jam, Reverse burst, and 6 upgrade branches"
+          }
+        },
+        {
+          "src": "/assets/projects/shred-yard/02_grinding.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шредер-Магнат: активное дробление лома с искрами, авто-плавкой стружки в тигле и отливкой слитков",
+            "en": "Shred Yard: active metal shredding with sparks, molten crucible smelting, and ingot payouts"
+          },
+          "caption": {
+            "ru": "Живой хруст металла: сноп искр, авто-тигель и жар ×1.6",
+            "en": "Tactile metal crunch: flying sparks, auto-crucible smelting, and Heat ×1.6"
+          }
+        },
+        {
+          "src": "/assets/projects/shred-yard/03_contracts.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шредер-Магнат: Журнал смены с ежедневными контрактами за Чертежи для престижа «Новый цех»",
+            "en": "Shred Yard: Shift Journal showing daily contracts awarding Blueprints for New Workshop prestige"
+          },
+          "caption": {
+            "ru": "Журнал смены: контракты дня и Чертежи для «Нового цеха»",
+            "en": "Shift Journal: daily contracts and Blueprints for New Workshop prestige"
+          }
+        },
+        {
+          "src": "/assets/projects/shred-yard/04_menu.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Шредер-Магнат: стартовый экран цеха v1.3.0 с вращающимися валами и раскалённым тиглем",
+            "en": "Shred Yard: v1.3.0 industrial workshop title screen with spinning rollers and glowing crucible"
+          },
+          "caption": {
+            "ru": "Стартовый экран v1.3.0 с живым цехом для ПК 16:9 и мобильного 9:16",
+            "en": "v1.3.0 live workshop title screen adapted for 16:9 desktop & 9:16 mobile"
+          }
+        }
+      ]
+    },
+    "stores": [],
+    "storeBadges": [
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх и Playgama",
+          "en": "Preparing for Yandex Games & Playgama release"
+        }
+      },
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к публикации в VK / ОК Играх",
+          "en": "Preparing for VK / OK Games release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-14",
+      "effectiveDateDisplay": {
+        "ru": "14 декабря 2026 г.",
+        "en": "December 14, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "Yandex Games",
+        "Playgama",
+        "VK / OK Games"
+      ],
+      "summary": {
+        "ru": "HTML5-игра без собственного сервера и трекеров Velavant. Прогресс цеха и Чертежи хранятся локально в браузере (localStorage). При запуске на веб-площадке, предоставляющей официальный SDK (Яндекс Игры, Playgama или VK Bridge), дополнительно доступны облачные сохранения игрока и добровольная реклама площадки; без SDK площадки работает автономный локальный адаптер.",
+        "en": "An HTML5 web game with no Velavant backend or external trackers. Workshop progress and Blueprints are stored locally in browser localStorage. When hosted on a portal that provides its official SDK (Yandex Games, Playgama, or VK Bridge), optional cloud saves and rewarded ads are enabled; outside a host SDK, the game falls back to a standalone local adapter."
+      },
+      "permissions": {
+        "ru": [
+          "Игра работает в стандартной песочнице веб-браузера и не запрашивает системных разрешений устройства (камера, микрофон, геолокация, контакты, файлы: 0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside the standard web browser sandbox and requests zero device permissions (no camera, microphone, location, contacts, or file access)."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс 6 веток модернизации, открытые тиры, контракты, Чертежи престижа и настройки сохраняются локально в браузере под ключами localStorage shredyard_save_v1 и резервной копией shredyard_save_v1_bak. При запуске на веб-площадке с подключённым SDK площадки сохранение также синхронизируется с облачным хранилищем игрока этой площадки; при запуске без SDK площадки используется только локальное хранилище браузера. Диагностика остаётся в памяти вкладки.",
+        "en": "Upgrade levels, unlocked tiers, contracts, prestige Blueprints, and settings are saved locally in browser localStorage under keys shredyard_save_v1 and backup shredyard_save_v1_bak. When running inside a web portal that exposes its host SDK, progress is additionally synced to that portal's cloud player storage; without a host SDK, only local browser storage is used. No telemetry is transmitted to Velavant."
+      },
+      "networkAndThirdParties": {
+        "ru": "Студия Velavant не использует собственных серверов и сторонних трекеров. Код игры поддерживает интеграцию официального SDK веб-площадки (YaGames SDK, Playgama Bridge или VK Bridge), когда он предоставлен средой выбранной площадки, для облачного сохранения и исключительно добровольной рекламы с вознаграждением (временные бусты Оборотов, Золота или Магнита без принудительных пауз в рубке). В автономной сборке без SDK площадки внешние запросы и показ рекламы не выполняются. Внутриигровых покупок нет. При работе на площадке обработка данных внутри SDK регулируется её политикой конфиденциальности.",
+        "en": "Velavant operates no backend servers and embeds no third-party analytics trackers. The game supports official host portal SDK integration (YaGames SDK, Playgama Bridge, or VK Bridge) when provided by the target portal runtime for cloud saves and strictly optional rewarded video boosts (RPM, Gold, or Magnet with zero forced mid-action ads). In standalone builds without a host SDK, no external ad or cloud calls are made. There are no in-app purchases. On supported portals, SDK data processing is governed by the platform's privacy policy."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг 6+: индустриальный физический тайкун переработки металла без насилия и платных покупок, с добровольной рекламой площадки. Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating 6+: industrial metal-shredding tycoon with no violence and no in-app purchases, containing only optional rewarded ads. Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Шредер-Магнат",
+      "fullTitle": "Шредер-Магнат — физический HTML5-тайкун переработки металла",
+      "statusLabel": "Скоро · Web HTML5",
+      "genre": "Active-Incremental · Физический тайкун · HTML5",
+      "shortDesc": "Хватай старые телевизоры, двигатели, сейфы и бронемехов электромагнитом, дожимай слабой гранью в зубастые валы, срывай клин Реверсом и отливай слитки в раскалённом тигле.",
+      "longDesc": [
+        "В графитово-оранжевом цехе переработки металла вращаются два массивных встречных вала. Наводите лом электромагнитом жёлтой меткой прямо в зубья для ×2.5 рубки, срывайте затор тяжелых узлов мощным импульсом «Реверс + Разгон», пока стружка сама сыплется в плавильный тигель и разгоняет Белый жар.",
+        "Пройдите 5 тиров лома и 5 боссов стыка от Холодильника «Монолит-64» до ядра шагохода «Голиаф-МкV», прокачайте 6 веток цеха до 35 уровня и откройте престиж «Новый цех» с 7 перками и 3 инженерными доктринами."
+      ],
+      "tags": [
+        "ASMR-хруст и искры",
+        "Магнит и Реверс",
+        "5 боссов · 6 веток",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Сборка v1.3.0 (~180 КБ) с живым CC0-фоли готова к публикации в Яндекс Играх, Playgama и VK / ОК Играх",
+      "coverAlt": "Шредер-Магнат — два зубастых стальных вала дробят бронемеха над раскалённым тиглем",
+      "features": [
+        {
+          "title": "Тактильный хруст, магнит и Реверс",
+          "text": "Направляйте слабый шов лома электромагнитом, ловите hit-stop и снопы искр, а при перегрузке пробивайте клин бесплатным Реверсом."
+        },
+        {
+          "title": "100% авто-плавка и Белый жар",
+          "text": "Никакого ручного сбора мелочи: вся стружка сама падает в тигель, умножает доход и отливает слитки даже в офлайне до 4 часов."
+        },
+        {
+          "title": "5 тиров, 5 боссов и 6 веток цеха",
+          "text": "От бытового хлама до «Сейфа-Бастиона» и «Голиафа-МкV». Улучшения Зубьев, Момента, Оборотов, Магнита, Тигля и Автоцеха до ур. 35."
+        },
+        {
+          "title": "Престиж «Новый цех» и ультралёгкий вес",
+          "text": "Ежедневные контракты за Чертежи, 3 инженерные доктрины, живые CC0-звуки металла и вес бандла ~180 КБ без принудительной рекламы."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (мобильный 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "Яндекс Игры · Playgama · VK / ОК Игры"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~180 КБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Shred Yard",
+      "fullTitle": "Shred Yard — Industrial Physics Shredder Tycoon",
+      "statusLabel": "Coming Soon · Web HTML5",
+      "genre": "Active-Incremental · Physics Tycoon · HTML5",
+      "shortDesc": "Grab vintage TVs, V8 engines, bank safes, and armored mechs with an electromagnet, press their weak seams into twin toothed rollers, break jams with Reverse, and smelt molten ingots.",
+      "longDesc": [
+        "Inside a graphite-and-amber recycling plant, twin heavy counter-rotating steel rollers crush 5 tiers of composite scrap. Aim weak seams with the electromagnet for ×2.5 shredding speed and trigger Reverse + Overdrive to shatter heavy jams while shavings pour automatically into the molten crucible.",
+        "Conquer 5 tier bosses from the Monolith-64 Fridge to the Goliath-MkV Mech Core, upgrade 6 workshop systems up to level 35, and unlock New Workshop prestige with 7 Blueprint perks and 3 engineering doctrines."
+      ],
+      "tags": [
+        "ASMR Crunch & Sparks",
+        "Magnet & Reverse",
+        "5 Bosses · 6 Branches",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Web build v1.3.0 (~180 KB) with CC0 metal foley ready for Yandex Games, Playgama, and VK / OK Games",
+      "coverAlt": "Shred Yard — twin toothed industrial shredder rollers crushing an armored mech above a molten crucible",
+      "features": [
+        {
+          "title": "Tactile Magnet Press & Reverse Burst",
+          "text": "Align yellow weak seams into the teeth for crisp hit-stop and sparks, and smash through heavy overloads with a free Reverse impulse."
+        },
+        {
+          "title": "100% Auto-Smelting & White Heat",
+          "text": "Zero tedious shard pickup: shavings fall straight into the crucible to stack heat multipliers and smelt ingots, plus 4h offline yield."
+        },
+        {
+          "title": "5 Scrap Tiers, 5 Bosses & 6 Branches",
+          "text": "Progress from appliances to Bastion Safe and Goliath-MkV while leveling Teeth, Torque, RPM, Magnet, Crucible, and Auto-Line to lv. 35."
+        },
+        {
+          "title": "New Workshop Prestige & ~180 KB Footprint",
+          "text": "Daily Blueprint contracts, 3 doctrines, layered CC0 metal foley, 144 FPS Zero-GC physics, and zero forced mid-action ads."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "Yandex Games · Playgama · VK / OK Games"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~180 KB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    }
   }
 ]

@@ -121,7 +121,7 @@ async function runTests() {
       assert.deepEqual(dims, { width: 1280, height: 720 }, `Unexpected dims for ${shotName}`);
     }
 
-    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion"]) {
+    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard"]) {
       const projOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "og.jpg"));
       assert.deepEqual(projOg, { width: 1200, height: 630 }, `Unexpected OG dims for ${catalogSlug}`);
       const projCoverRu = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "cover_ru.webp"));
@@ -140,7 +140,7 @@ async function runTests() {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-studio-test-"));
     try {
       const built = buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
-      assert.ok(built.routesCount >= 32, `Expected >= 32 routes, got ${built.routesCount}`);
+      assert.ok(built.routesCount >= 38, `Expected >= 38 routes, got ${built.routesCount}`);
       assert.equal(fs.readFileSync(path.join(tmpDir, "CNAME"), "utf8").trim(), "velavant.ru");
 
       const homeHtml = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
@@ -453,7 +453,7 @@ async function runTests() {
       assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter buttons");
       assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="flagship"'), "Porubezhye should be a flagship card");
       assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="flagship"'), "Crimson Dossier should be a flagship card");
-      assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
+      assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"') && homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="soon"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));
@@ -469,7 +469,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("Porubezhye"));
       assert.ok(homeEn.body.includes("Crimson Dossier"));
       assert.ok(homeEn.body.includes("Clockwork Vault"));
-      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 8 of 8"), "EN home should render platform filter with EN status text");
+      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 10 of 10"), "EN home should render platform filter with EN status text");
       assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
@@ -537,6 +537,8 @@ async function runTests() {
       assert.ok(privIndex.body.includes("/privacy/shlyuz-7/"));
       assert.ok(privIndex.body.includes("/privacy/rune-blast/"));
       assert.ok(privIndex.body.includes("/privacy/gear-bastion/"));
+      assert.ok(privIndex.body.includes("/privacy/vyshe-borta/"));
+      assert.ok(privIndex.body.includes("/privacy/shred-yard/"));
 
       // Catalog projects: RU/EN detail pages + honest RU/EN privacy policies + sitemap + badges
       for (const check of [
@@ -589,6 +591,26 @@ async function runTests() {
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "yandex",
           hasAdsOrSdk: true
+        },
+        {
+          slug: "vyshe-borta",
+          ruWord: "Выше борта",
+          enWord: "Over the Brim",
+          pkg: "web.velavant.vyshe_borta",
+          privCheck: "vb_save_v1",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "yandex",
+          hasAdsOrSdk: true
+        },
+        {
+          slug: "shred-yard",
+          ruWord: "Шредер-Магнат",
+          enWord: "Shred Yard",
+          pkg: "web.velavant.shred_yard",
+          privCheck: "shredyard_save_v1",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "yandex",
+          hasAdsOrSdk: true
         }
       ]) {
         const pRu = await httpGet(port, `/projects/${check.slug}/`);
@@ -617,7 +639,7 @@ async function runTests() {
       assert.ok(sitemapXml.includes("https://velavant.ru/projects/chasovoy-lar/"));
       assert.ok(sitemapXml.includes("https://velavant.ru/en/projects/chasovoy-lar/"));
       assert.ok(sitemapXml.includes("https://velavant.ru/privacy/chasovoy-lar/"));
-      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion"]) {
+      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard"]) {
         assert.ok(sitemapXml.includes(`https://velavant.ru/projects/${catalogSlug}/`), `Missing ${catalogSlug} RU route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/en/projects/${catalogSlug}/`), `Missing ${catalogSlug} EN route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/privacy/${catalogSlug}/`), `Missing ${catalogSlug} privacy route in sitemap.xml`);
