@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.0.6",
+    "version": "1.0.8",
     "ageRating": "12+",
     "platforms": [
       "Android",
