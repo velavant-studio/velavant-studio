@@ -1399,7 +1399,7 @@
     "featured": true,
     "order": 5,
     "packageId": "com.proba999.game",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "ageRating": "16+",
     "platforms": [
       "Android",
@@ -1483,6 +1483,32 @@
         "label": {
           "ru": "Скачать APK (Android, ~43 МБ)",
           "en": "Download APK (Android, ~43 MB)"
+        }
+      },
+      {
+        "id": "pc-direct",
+        "type": "apk",
+        "available": true,
+        "primary": false,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999-Windows.zip",
+        "label": {
+          "ru": "Скачать для ПК (Windows, ~52 МБ)",
+          "en": "Download PC (Windows, ~52 MB)"
+        }
+      },
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": false,
+        "url": "https://velavant.itch.io/proba-999",
+        "sublabel": {
+          "ru": "Доступно на",
+          "en": "Available on"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
         }
       },
       {
@@ -1610,7 +1636,7 @@
     "ru": {
       "title": "Проба 999",
       "fullTitle": "Проба 999 — Симулятор мастера подделок 1995",
-      "statusLabel": "Релиз v1.2.0 · Android",
+      "statusLabel": "Релиз v1.3.0 · Android / ПК",
       "genre": "Тактильный нуар-симулятор · Офлайн",
       "shortDesc": "Постсоветский нуар-симулятор подпольного мастера в ломбарде 1995 года: собирайте подделки из компромиссных материалов, бейте клеймо «999» ради ×3 выручки и выживите в дуэли проверок.",
       "longDesc": [
@@ -1623,7 +1649,7 @@
         "3 акта · 1995",
         "100% офлайн"
       ],
-      "storesNote": "Официальный APK v1.2.0 с живой озвучкой 102 реплик доступен напрямую (GitHub Releases) · Публикация в RuStore, Huawei AppGallery и VK Play готовится",
+      "storesNote": "Официальные сборки v1.3.0 (Android APK и ПК Windows) доступны на itch.io и напрямую · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
       "coverAlt": "Проба 999 — нуарный стол скупщика 1995 года с зелёной лампой, весами и золотым портсигаром",
       "features": [
         {
@@ -1646,7 +1672,7 @@
       "systemRequirements": [
         {
           "label": "Платформы",
-          "value": "Android 7.0+ (API 24+, arm64-v8a) · ПК (план VK Play)"
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · ПК (Windows / VK Play)"
         },
         {
           "label": "Интернет",
@@ -1665,7 +1691,7 @@
     "en": {
       "title": "Proba 999",
       "fullTitle": "Proba 999 — 1995 Underground Forger Simulator",
-      "statusLabel": "Release v1.2.0 · Android",
+      "statusLabel": "Release v1.3.0 · Android / PC",
       "genre": "Tactile Noir Crafting Sim · Offline",
       "shortDesc": "A post-Soviet 1995 pawnshop noir simulator: forge gold bars, coins, and luxury watches from compromised materials, risk the 999 hallmark for ×3 payout, and survive tense inspection duels.",
       "longDesc": [
@@ -1678,7 +1704,7 @@
         "3 Acts · 1995 Noir",
         "100% Offline"
       ],
-      "storesNote": "Official APK v1.2.0 with 102 Russian-voiced lines available directly (GitHub Releases) · RuStore, Huawei AppGallery & VK Play releases coming soon",
+      "storesNote": "Official v1.3.0 builds (Android APK & Windows PC) available on itch.io and direct download · In Huawei AppGallery & VK Play review, RuStore release coming soon",
       "coverAlt": "Proba 999 — 1995 noir pawnshop desk with green banker's lamp, brass scales, and gold case",
       "features": [
         {
@@ -1701,7 +1727,7 @@
       "systemRequirements": [
         {
           "label": "Platforms",
-          "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (planned VK Play)"
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (Windows / VK Play)"
         },
         {
           "label": "Connection",
@@ -1725,7 +1751,7 @@
     "featured": true,
     "order": 6,
     "packageId": "ru.kravtsov.shlyuz7",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -1820,6 +1846,21 @@
         "label": {
           "ru": "Скачать для ПК (Windows, ~67 МБ)",
           "en": "Download PC (Windows, ~67 MB)"
+        }
+      },
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": false,
+        "url": "https://velavant.itch.io/night-airlock-7",
+        "sublabel": {
+          "ru": "Доступно на",
+          "en": "Available on"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
         }
       },
       {
@@ -1947,7 +1988,7 @@
     "ru": {
       "title": "Ночной шлюз-7",
       "fullTitle": "Ночной шлюз-7 — Тактический триллер диспетчера 1986",
-      "statusLabel": "Релиз v1.1.0 · Android / ПК",
+      "statusLabel": "Релиз v1.2.0 · Android / ПК",
       "genre": "Ретро-футуристичный тактический триллер · Офлайн",
       "shortDesc": "Асимметричный тактический триллер диспетчера орбитальной станции 1986 года: управляйте шиной питания, гермодверями и рацией за ЭЛТ-пультом без оружия, где спасение одного отсека бьёт по соседнему экипажу.",
       "longDesc": [
@@ -1960,7 +2001,7 @@
         "8 смен · 5 финалов",
         "100% офлайн"
       ],
-      "storesNote": "Официальные сборки Android (APK) и ПК (Windows ZIP) v1.1.0 с эмоциональной озвучкой 334 реплик доступны напрямую · Публикация в VK Play, RuStore и Huawei AppGallery готовится",
+      "storesNote": "Официальные сборки v1.2.0 (RU/EN интерфейс + 334 реплики озвучки) доступны на itch.io и напрямую · На модерации в VK Play и Huawei AppGallery",
       "coverAlt": "Ночной шлюз-7 — ЭЛТ-терминал диспетчера орбитальной станции Орбита-7 с перемычками питания",
       "features": [
         {
@@ -1995,14 +2036,14 @@
         },
         {
           "label": "Язык и возраст",
-          "value": "Русский (текст и 334 реплики озвучки) · 12+"
+          "value": "Русский и English (интерфейс и субтитры; 334 реплики озвучки RU) · 12+"
         }
       ]
     },
     "en": {
       "title": "Night Airlock-7",
       "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7) — 1986 Dispatcher Thriller",
-      "statusLabel": "Release v1.1.0 · Android / PC",
+      "statusLabel": "Release v1.2.0 · Android / PC",
       "genre": "Retro-Futuristic Tactical Thriller · Offline",
       "shortDesc": "An asymmetric 1986 orbital station dispatcher thriller: manage scarce power bus jumpers, Failsafe/Fail-secure bulkheads, and radio comms from an unarmed CRT console where saving one deck endangers another.",
       "longDesc": [
@@ -2015,7 +2056,7 @@
         "8 Shifts · 5 Endings",
         "100% Offline"
       ],
-      "storesNote": "Official Android (APK) and PC (Windows ZIP) v1.1.0 builds with 334 emotionally voiced lines available directly · VK Play, RuStore & Huawei AppGallery releases coming soon",
+      "storesNote": "Official v1.2.0 builds (English & Russian UI/subtitles + 334 voiced lines) available on itch.io and direct download · In VK Play & Huawei AppGallery review",
       "coverAlt": "Night Airlock-7 — retro green phosphor orbital station dispatcher console with power bus jumpers",
       "features": [
         {
@@ -2050,7 +2091,7 @@
         },
         {
           "label": "Language & Rating",
-          "value": "Russian (UI & 334 voiced lines) · 12+"
+          "value": "English & Russian UI/subtitles (334 Russian-voiced radio lines) · 12+"
         }
       ]
     },
@@ -2314,7 +2355,7 @@
     "featured": true,
     "order": 8,
     "packageId": "web.velavant.gear_bastion",
-    "version": "0.5.1",
+    "version": "0.6.0",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2366,12 +2407,21 @@
     "stores": [],
     "storeBadges": [
       {
+        "id": "crazygames",
+        "store": "crazygames",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в CrazyGames · скоро в вебе",
+          "en": "In CrazyGames review · coming soon on web"
+        }
+      },
+      {
         "id": "yandex",
         "store": "yandex",
         "tone": "soon",
         "label": {
-          "ru": "Готовится к релизу в Яндекс Играх",
-          "en": "Preparing for Yandex Games release"
+          "ru": "Готовится к релизу в Яндекс Играх и Playgama",
+          "en": "Preparing for Yandex Games & Playgama release"
         }
       },
       {
@@ -2442,7 +2492,7 @@
         "20 волн · 4 босса",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-сборка v0.5.1 готова к выкладке в Яндекс Игры и VK / ОК",
+      "storesNote": "Веб-сборка v0.6.0 на модерации в CrazyGames · черновик в Playgama и релиз в Яндекс Играх готовятся",
       "coverAlt": "Шестерни и Волны — арена турелей против роботов и верстак 5×5 с вращающимися шестернями",
       "features": [
         {
@@ -2473,7 +2523,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~164 КБ (мгновенный старт в браузере)"
+          "value": "~173 КБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -2497,7 +2547,7 @@
         "20 Waves · 4 Bosses",
         "RU / EN / TR"
       ],
-      "storesNote": "Release v0.5.1 web build is prepared for Yandex Games and VK / OK",
+      "storesNote": "Release v0.6.0 web build is in CrazyGames review · Playgama draft & Yandex Games release in progress",
       "coverAlt": "Gear Bastion — dieselpunk turret arena fighting robots alongside a 5×5 gear grid",
       "features": [
         {
@@ -2528,7 +2578,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~164 KB (instant browser play)"
+          "value": "~173 KB (instant browser play)"
         },
         {
           "label": "Languages & Rating",

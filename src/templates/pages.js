@@ -46,7 +46,10 @@ const ALLOWED_STORE_TYPES = new Set([
   "getapps",
   "galaxy",
   "googleplay",
-  "steam"
+  "steam",
+  "itch",
+  "crazygames",
+  "playgama"
 ]);
 
 function normalizeStoreType(raw) {
@@ -110,7 +113,15 @@ function renderStoreIcon(storeType, size = 16, extraClass = "btn-icon") {
                 <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
               </svg>`;
   }
-  if (storeType === "galaxy" || storeType === "googleplay" || storeType === "steam") {
+  if (storeType === "itch") {
+    return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="6.5" width="18" height="11.5" rx="3.5"/>
+                <path d="M7.5 12h3M9 10.5v3"/>
+                <circle cx="15.2" cy="11.3" r="0.9" fill="currentColor" stroke="none"/>
+                <circle cx="17.2" cy="13.2" r="0.9" fill="currentColor" stroke="none"/>
+              </svg>`;
+  }
+  if (storeType === "galaxy" || storeType === "googleplay" || storeType === "steam" || storeType === "crazygames" || storeType === "playgama") {
     return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4"/>
               </svg>`;
