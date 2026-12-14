@@ -1751,7 +1751,7 @@
     "featured": true,
     "order": 6,
     "packageId": "ru.kravtsov.shlyuz7",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -1988,7 +1988,7 @@
     "ru": {
       "title": "Ночной шлюз-7",
       "fullTitle": "Ночной шлюз-7 — Тактический триллер диспетчера 1986",
-      "statusLabel": "Релиз v1.2.0 · Android / ПК",
+      "statusLabel": "Релиз v1.2.1 · Android / ПК",
       "genre": "Ретро-футуристичный тактический триллер · Офлайн",
       "shortDesc": "Асимметричный тактический триллер диспетчера орбитальной станции 1986 года: управляйте шиной питания, гермодверями и рацией за ЭЛТ-пультом без оружия, где спасение одного отсека бьёт по соседнему экипажу.",
       "longDesc": [
@@ -2001,7 +2001,7 @@
         "8 смен · 5 финалов",
         "100% офлайн"
       ],
-      "storesNote": "Официальные сборки v1.2.0 (RU/EN интерфейс + 334 реплики озвучки) доступны на itch.io и напрямую · На модерации в VK Play и Huawei AppGallery",
+      "storesNote": "Официальные сборки v1.2.1 (интерактивный инструктаж, RU/EN интерфейс + 334 реплики озвучки) доступны на itch.io и напрямую · На модерации в VK Play и Huawei AppGallery",
       "coverAlt": "Ночной шлюз-7 — ЭЛТ-терминал диспетчера орбитальной станции Орбита-7 с перемычками питания",
       "features": [
         {
@@ -2043,7 +2043,7 @@
     "en": {
       "title": "Night Airlock-7",
       "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7) — 1986 Dispatcher Thriller",
-      "statusLabel": "Release v1.2.0 · Android / PC",
+      "statusLabel": "Release v1.2.1 · Android / PC",
       "genre": "Retro-Futuristic Tactical Thriller · Offline",
       "shortDesc": "An asymmetric 1986 orbital station dispatcher thriller: manage scarce power bus jumpers, Failsafe/Fail-secure bulkheads, and radio comms from an unarmed CRT console where saving one deck endangers another.",
       "longDesc": [
@@ -2056,7 +2056,7 @@
         "8 Shifts · 5 Endings",
         "100% Offline"
       ],
-      "storesNote": "Official v1.2.0 builds (English & Russian UI/subtitles + 334 voiced lines) available on itch.io and direct download · In VK Play & Huawei AppGallery review",
+      "storesNote": "Official v1.2.1 builds (interactive briefing, English & Russian UI/subtitles + 334 voiced lines) available on itch.io and direct download · In VK Play & Huawei AppGallery review",
       "coverAlt": "Night Airlock-7 — retro green phosphor orbital station dispatcher console with power bus jumpers",
       "features": [
         {
