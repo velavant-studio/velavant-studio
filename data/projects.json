@@ -458,9 +458,9 @@
       {
         "id": "appgallery",
         "type": "appgallery",
-        "available": false,
-        "primary": false,
-        "url": "",
+        "available": true,
+        "primary": true,
+        "url": "https://appgallery.huawei.com/app/C120199129",
         "sublabel": {
           "ru": "Доступно в",
           "en": "Explore it on"
@@ -487,15 +487,6 @@
       }
     ],
     "storeBadges": [
-      {
-        "id": "appgallery",
-        "store": "appgallery",
-        "tone": "review",
-        "label": {
-          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
-          "en": "In Huawei AppGallery review · coming soon"
-        }
-      },
       {
         "id": "rustore",
         "store": "rustore",
@@ -567,7 +558,7 @@
         "20 мини-игр",
         "100% офлайн"
       ],
-      "storesNote": "Официальная офлайн-сборка v1.1.1 Velavant (GitHub Releases) · На модерации в Huawei AppGallery, публикация в RuStore готовится",
+      "storesNote": "Доступно в Huawei AppGallery и как официальная офлайн-сборка v1.1.1 (GitHub Releases) · Публикация в RuStore готовится",
       "coverAlt": "Crimson Dossier (Алое досье) — нуарный детектив-дедукция 1928–1936",
       "features": [
         {
@@ -634,7 +625,7 @@
         "20 Mini-Games",
         "100% Offline"
       ],
-      "storesNote": "Official offline Velavant v1.1.1 build (GitHub Releases) · In Huawei AppGallery review, RuStore release coming soon",
+      "storesNote": "Available on Huawei AppGallery and as an official offline v1.1.1 APK (GitHub Releases) · RuStore release coming soon",
       "coverAlt": "Crimson Dossier — 1928–1936 noir deduction detective game",
       "features": [
         {
@@ -850,10 +841,10 @@
       {
         "id": "appgallery",
         "store": "appgallery",
-        "tone": "review",
+        "tone": "soon",
         "label": {
-          "ru": "На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе",
-          "en": "In Huawei AppGallery review (Android, v1.1.0) · coming soon"
+          "ru": "Готовится к публикации в Huawei AppGallery (Android)",
+          "en": "Preparing for Huawei AppGallery release (Android)"
         }
       },
       {
@@ -928,7 +919,7 @@
         "ASMR-механизмы",
         "100% офлайн · 6+"
       ],
-      "storesNote": "Официальный APK v1.2.1 доступен напрямую · На модерации в VK Play (ПК) и Huawei AppGallery (Android), готовится релиз в RuStore",
+      "storesNote": "Официальный APK v1.2.1 доступен напрямую · На модерации в VK Play (ПК), готовится релиз в Huawei AppGallery и RuStore",
       "coverAlt": "Часовой Ларь — антикварная 3D-шкатулка с латунным механизмом и эфирным кристаллом",
       "features": [
         {
@@ -999,7 +990,7 @@
         "ASMR Clockwork",
         "100% Offline · 6+"
       ],
-      "storesNote": "Official Android APK v1.2.1 available directly · In VK Play (PC) and Huawei AppGallery (Android) review, RuStore coming soon",
+      "storesNote": "Official Android APK v1.2.1 available directly · In VK Play (PC) review, Huawei AppGallery and RuStore coming soon",
       "coverAlt": "Clockwork Vault — antique brass-and-wood 3D puzzle box with glowing ether crystal",
       "features": [
         {

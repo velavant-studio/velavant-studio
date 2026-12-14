@@ -361,6 +361,18 @@ async function runTests() {
 
       // Crimson Dossier edge cases: available=true with empty/unsafe URL and available=false with valid URL must NOT hide badges or render buttons
       const cd = mutated.find((p) => p.slug === "crimson-dossier");
+      cd.storeBadges = [
+        {
+          id: "appgallery",
+          store: "appgallery",
+          tone: "review",
+          label: {
+            ru: "На модерации в Huawei AppGallery · скоро в сторе",
+            en: "In Huawei AppGallery review · coming soon"
+          }
+        },
+        ...cd.storeBadges.filter((b) => b.id !== "appgallery")
+      ];
       for (const st of cd.stores) {
         if (st.id === "appgallery") {
           st.available = true;
@@ -430,8 +442,9 @@ async function runTests() {
       assert.ok(homeRu.body.includes("Часовой Ларь"));
       assert.ok(!homeRu.body.includes('data-game-card="subterra"'), "Subterra should stay hidden while in rework");
       assert.ok(homeRu.body.includes("btn-store-rustore"), "Live Porubezhye RuStore button should render on home page");
+      assert.ok(homeRu.body.includes("btn-store-appgallery") && homeRu.body.includes("https://appgallery.huawei.com/app/C120199129"), "Live Crimson Dossier AppGallery button should render on home page");
       assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
-      assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе"));
+      assert.ok(homeRu.body.includes("Готовится к публикации в Huawei AppGallery (Android)"));
       assert.ok(homeRu.body.includes("На модерации в VK Play (ПК) · скоро в каталоге"));
       assert.ok(homeRu.body.includes("На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге"));
       assert.ok(homeRu.body.includes("Готовится к релизу в RuStore"));
@@ -450,7 +463,6 @@ async function runTests() {
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip"));
       assert.ok(homeRu.body.includes("Трасса-0"));
       assert.ok(homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore link should be rendered");
-      assert.ok(!homeRu.body.includes("btn-store-appgallery"), "Inactive AppGallery button should stay hidden until URL is set");
 
       const homeEn = await httpGet(port, "/en/");
       assert.equal(homeEn.status, 200);
@@ -460,8 +472,9 @@ async function runTests() {
       assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 8 of 8"), "EN home should render platform filter with EN status text");
       assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
+      assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("In Huawei AppGallery review · coming soon"));
-      assert.ok(homeEn.body.includes("In Huawei AppGallery review (Android, v1.1.0) · coming soon"));
+      assert.ok(homeEn.body.includes("Preparing for Huawei AppGallery release (Android)"));
       assert.ok(homeEn.body.includes("In VK Play review (PC) · coming soon"));
       assert.ok(homeEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
       assert.ok(homeEn.body.includes("Preparing for RuStore release"));
@@ -480,7 +493,9 @@ async function runTests() {
       const cdProj = await httpGet(port, "/projects/crimson-dossier/");
       assert.equal(cdProj.status, 200);
       assert.ok(cdProj.body.includes("Алая Пломба"));
-      assert.ok(cdProj.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
+      assert.ok(cdProj.body.includes("https://appgallery.huawei.com/app/C120199129"));
+      assert.ok(cdProj.body.includes("btn-store-appgallery"));
+      assert.ok(!cdProj.body.includes("На модерации в Huawei AppGallery"));
       assert.ok(cdProj.body.includes("Готовится к релизу в RuStore"));
       assert.ok(cdProj.body.includes("CrimsonDossier.apk"));
       assert.ok(cdProj.body.includes("ru.velavant.crimson_dossier"));
@@ -496,7 +511,7 @@ async function runTests() {
       assert.ok(clProj.body.includes("gallery-grid-landscape"));
       assert.ok(clProj.body.includes("com.velavant.chasovoylar"));
       assert.ok(clProj.body.includes("На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге"));
-      assert.ok(clProj.body.includes("На модерации в Huawei AppGallery (Android, v1.1.0) · скоро в сторе"));
+      assert.ok(clProj.body.includes("Готовится к публикации в Huawei AppGallery (Android)"));
       assert.ok(!clProj.body.includes("btn-store-vkplay") && !clProj.body.includes("btn-store-rustore") && !clProj.body.includes("btn-store-appgallery"), "Inactive store slots must not render store buttons");
       assert.ok(!clProj.body.includes('href=""'), "Page must not contain empty href attributes");
 
@@ -505,7 +520,7 @@ async function runTests() {
       assert.ok(clProjEn.body.includes("Clockwork Vault"));
       assert.ok(clProjEn.body.includes("Amber Monocle"));
       assert.ok(clProjEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
-      assert.ok(clProjEn.body.includes("In Huawei AppGallery review (Android, v1.1.0) · coming soon"));
+      assert.ok(clProjEn.body.includes("Preparing for Huawei AppGallery release (Android)"));
 
       const clPriv = await httpGet(port, "/privacy/chasovoy-lar/");
       assert.equal(clPriv.status, 200);
