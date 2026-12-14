@@ -2674,12 +2674,21 @@
     "stores": [],
     "storeBadges": [
       {
+        "id": "playgama",
+        "store": "playgama",
+        "tone": "review",
+        "label": {
+          "ru": "На проверке и квалификации в Playgama (v1.0.1) · скоро в каталоге",
+          "en": "In Playgama review & qualification (v1.0.1) · coming soon"
+        }
+      },
+      {
         "id": "yandex",
         "store": "yandex",
         "tone": "soon",
         "label": {
-          "ru": "Готовится к релизу в Яндекс Играх и Playgama",
-          "en": "Preparing for Yandex Games & Playgama release"
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
         }
       },
       {
@@ -2751,7 +2760,7 @@
         "14 грузов · 4 пикапа",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.1 (~1,14 МБ) готова к публикации в Яндекс Играх, Playgama и VK / ОК Играх",
+      "storesNote": "Сборка v1.0.1 (~1,14 МБ) на проверке и квалификации в Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Выше борта — жёлтый горный пикап с высокой башней грузов на прибрежном серпантине",
       "features": [
         {
@@ -2806,7 +2815,7 @@
         "14 Cargoes · 4 Pickups",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.1 (~1.14 MB) ready for Yandex Games, Playgama, and VK / OK Games release",
+      "storesNote": "Web build v1.0.1 (~1.14 MB) is in Playgama review & qualification · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Over the Brim — vintage yellow pickup hauling a towering strapped cargo pile up a coastal cliff road",
       "features": [
         {
@@ -2917,12 +2926,21 @@
     "stores": [],
     "storeBadges": [
       {
+        "id": "playgama",
+        "store": "playgama",
+        "tone": "review",
+        "label": {
+          "ru": "На проверке и квалификации в Playgama (v1.3.0) · скоро в каталоге",
+          "en": "In Playgama review & qualification (v1.3.0) · coming soon"
+        }
+      },
+      {
         "id": "yandex",
         "store": "yandex",
         "tone": "soon",
         "label": {
-          "ru": "Готовится к релизу в Яндекс Играх и Playgama",
-          "en": "Preparing for Yandex Games & Playgama release"
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
         }
       },
       {
@@ -2994,7 +3012,7 @@
         "5 боссов · 6 веток",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.3.0 (~180 КБ) с живым CC0-фоли готова к публикации в Яндекс Играх, Playgama и VK / ОК Играх",
+      "storesNote": "Сборка v1.3.0 (~180 КБ) с живым CC0-фоли на проверке и квалификации в Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Шредер-Магнат — два зубастых стальных вала дробят бронемеха над раскалённым тиглем",
       "features": [
         {
@@ -3049,7 +3067,7 @@
         "5 Bosses · 6 Branches",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.3.0 (~180 KB) with CC0 metal foley ready for Yandex Games, Playgama, and VK / OK Games",
+      "storesNote": "Web build v1.3.0 (~180 KB) with CC0 metal foley is in Playgama review & qualification · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Shred Yard — twin toothed industrial shredder rollers crushing an armored mech above a molten crucible",
       "features": [
         {
