@@ -454,9 +454,10 @@ async function runTests() {
       assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="flagship"'), "Porubezhye should be a flagship card");
       assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="flagship"'), "Crimson Dossier should be a flagship card");
       assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
-      assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="catalog"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="catalog"'), "Playable web titles should render in Catalog section");
+      assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="catalog"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="catalog"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="catalog"'), "Playable web titles should render in Catalog section");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/over-the-brim") && homeRu.body.includes("https://playgama.ai/play/y6tpwk4wodsoto"), "Over the Brim itch.io and Playgama play links should render");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/shred-yard") && homeRu.body.includes("https://playgama.ai/play/2d2iglf7lzyt2x"), "Shred Yard itch.io and Playgama play links should render");
+      assert.ok(homeRu.body.includes("https://velavant.itch.io/pickup-point-rush"), "Pickup Point Rush itch.io play link should render");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));
@@ -472,7 +473,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("Porubezhye"));
       assert.ok(homeEn.body.includes("Crimson Dossier"));
       assert.ok(homeEn.body.includes("Clockwork Vault"));
-      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 10 of 10"), "EN home should render platform filter with EN status text");
+      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 11 of 11"), "EN home should render platform filter with EN status text");
       assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));

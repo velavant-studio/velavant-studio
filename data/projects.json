@@ -3150,5 +3150,265 @@
         }
       ]
     }
+  },
+  {
+    "slug": "pickup-rush",
+    "status": "released",
+    "featured": true,
+    "flagship": false,
+    "order": 11,
+    "packageId": "web.velavant.pickup_rush",
+    "version": "1.0.1",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/pickup-rush/cover_ru.webp",
+      "coverEn": "/assets/projects/pickup-rush/cover_en.webp",
+      "ogImage": "/assets/projects/pickup-rush/og.jpg",
+      "icon": "/assets/projects/pickup-rush/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/pickup-rush/01_return_brick.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "ПВЗ в час пик: осмотр подозрительного возврата — в коробке от смартфона спрятан красный кирпич (708 г против эталона 347 г) и кнопка ОТКАЗ с удержанием",
+            "en": "Pickup Point Rush: manual return inspection revealing a red brick hidden inside a smartphone box (708 g vs 347 g reference) with hold-to-reject stamp"
+          },
+          "caption": {
+            "ru": "Кирпич вместо смартфона: 708 г против 347 г эталона — лови подмены вручную",
+            "en": "Brick inside a smartphone box: 708 g vs 347 g reference — catch scams manually"
+          }
+        },
+        {
+          "src": "/assets/projects/pickup-rush/02_boss15.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "ПВЗ в час пик: босс-день 15 «Чёрная пятница» на ПК 16:9 — 20 ячеек стеллажа, 2 примерочные, Доска хитрюг, УФ-весы и стажёр-помощник",
+            "en": "Pickup Point Rush: Day 15 Black Friday boss shift on 16:9 desktop with 20 rack slots, 2 fitting rooms, UV scales, and helper intern"
+          },
+          "caption": {
+            "ru": "Босс-день «Чёрная пятница»: 20 ячеек, 2 примерочные, УФ-весы и стажёр",
+            "en": "Black Friday Boss Shift: 20 shelf slots, 2 fitting rooms, UV scales & intern"
+          }
+        },
+        {
+          "src": "/assets/projects/pickup-rush/03_shift1_scan.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "ПВЗ в час пик: Смена 1 на мобильном 9:16 — Дед Степан ждёт ячейку A1, посылка просканирована и готова к выдаче одной рукой",
+            "en": "Pickup Point Rush: Shift 1 on 9:16 mobile — Grandpa Stepan waiting for slot A1 with scanned parcel ready for one-handed handover"
+          },
+          "caption": {
+            "ru": "Тактильная выдача одной рукой на 9:16: полка, лазерный скан и чек смены",
+            "en": "One-handed 9:16 mobile rhythm: shelf pickup, laser scan, and shift receipt"
+          }
+        },
+        {
+          "src": "/assets/projects/pickup-rush/04_upgrades.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "ПВЗ в час пик: экран улучшений пункта выдачи — Стеллаж, Лазерный сканер, Тележка поставки, Вторая примерочная, Кулер и УФ-весы",
+            "en": "Pickup Point Rush: upgrade shop featuring 20-slot rack, laser scanner, delivery cart, second fitting room, lounge cooler, and UV scales"
+          },
+          "caption": {
+            "ru": "9 улучшений ПВЗ до 27 уровней: видимый рост зала от 9 до 20 ячеек",
+            "en": "9 hub upgrades across 27 levels: watch your counter grow from 9 to 20 slots"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/pickup-point-rush",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
+        }
+      },
+      {
+        "id": "playgama",
+        "store": "playgama",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Playgama",
+          "en": "Preparing for Playgama release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-15",
+      "effectiveDateDisplay": {
+        "ru": "15 декабря 2026 г.",
+        "en": "December 15, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "itch.io",
+        "Yandex Games",
+        "Playgama",
+        "VK / OK Games"
+      ],
+      "summary": {
+        "ru": "HTML5-игра без собственного сервера и трекеров Velavant. Прогресс 15 смен, апгрейды и настройки хранятся локально в браузере (localStorage). На порталах с официальным SDK (Яндекс Игры, Playgama, VK Bridge) дополнительно поддерживаются облачные сохранения и исключительно добровольная реклама с вознаграждением; в версии на itch.io реклама и внешние SDK полностью отключены.",
+        "en": "An HTML5 web game with no Velavant backend or external trackers. Campaign progress across 15 shifts, upgrades, and settings are saved locally in browser localStorage. On portals exposing an official SDK (Yandex Games, Playgama, or VK Bridge), optional cloud saves and strictly opt-in rewarded ads are supported; the itch.io build runs 100% ad-free with no external SDKs."
+      },
+      "permissions": {
+        "ru": [
+          "Игра работает в стандартной песочнице веб-браузера и не запрашивает системных разрешений устройства (камера, микрофон, геолокация, контакты, файлы: 0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside the standard web browser sandbox and requests zero device permissions (no camera, microphone, location, contacts, or file access)."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс кампании, уровни 9 улучшений, рекорд Сверхурочной и настройки языка/звука хранятся локально в localStorage браузера под ключом pickup_rush_save_v1. При запуске на веб-площадке с подключённым SDK площадки сохранение также синхронизируется с облачным хранилищем игрока этой площадки; в автономной браузерной сборке используется только локальная память браузера.",
+        "en": "Campaign progress, 9 upgrade levels, Overtime records, and audio/language settings are stored locally in browser localStorage under key pickup_rush_save_v1. When played inside a portal exposing its official host SDK, saves may also sync with that portal's player cloud storage; standalone browser builds use local browser storage only."
+      },
+      "networkAndThirdParties": {
+        "ru": "Студия Velavant не использует собственных серверов и сторонних трекеров. В сборках для порталов поддерживается официальный SDK площадки (YaGames SDK, Playgama Bridge или VK Bridge) для облачного сохранения, таблицы рекордов и добровольной рекламы за бонусы. В браузерной версии на itch.io внешние запросы и показ рекламы не выполняются. Внутриигровых покупок нет.",
+        "en": "Velavant operates no backend servers and embeds no third-party analytics trackers. Portal builds support official host SDK integration (YaGames SDK, Playgama Bridge, or VK Bridge) for cloud saves, leaderboards, and strictly optional rewarded ads. The standalone itch.io build makes zero external ad or tracking requests. There are no in-app purchases."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг 6+: уютный ритм-менеджер пункта выдачи заказов без насилия и платных покупок. Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating 6+: cozy parcel counter time-management game with no violence and no in-app purchases. Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "ПВЗ в час пик",
+      "fullTitle": "ПВЗ в час пик — ритм-менеджер пункта выдачи заказов",
+      "statusLabel": "Доступна · Web HTML5",
+      "genre": "Ритм-менеджер · Симулятор ПВЗ · HTML5",
+      "shortDesc": "Встань за берёзовую стойку ПВЗ #07: сканируй ячейки A1–D5, разруливай примерочные и за 2 секунды лови подмены на возврате — от кирпича вместо смартфона до сорванной пломбы.",
+      "longDesc": [
+        "Вдохновлённый Good Pizza, Great Pizza и Papers, Please уютный симулятор пункта выдачи у дома. Клиенты выкрикивают коды полок, посылки летят под сочный «пик!» сканера, в примерочных звенят шторки, а на полу растёт свежая поставка.",
+        "Никакого автопилота: каждый подозрительный возврат нужно вручную сверить с эталоном по весу, штрихкоду, пломбе, бирке или следам носки. Пройдите 15 смен и 3 босс-дня («День зарплаты», «1 Сентября», «Чёрная пятница»), прокачайте 9 улучшений ПВЗ до 20 ячеек и откройте бесконечную «Сверхурочную»."
+      ],
+      "tags": [
+        "15 смен · 3 босса",
+        "5 честных улик",
+        "9:16 и 16:9",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Сборка v1.0.1 (~0,81 МБ) доступна в браузере на itch.io (без рекламы) · готовится публикация в Яндекс Играх и Playgama",
+      "coverAlt": "ПВЗ в час пик — клиенты у стойки пункта выдачи и экран осмотра возврата с красным кирпичом в коробке от смартфона",
+      "features": [
+        {
+          "title": "5 честных улик без авто-детектора",
+          "text": "Вручную проверяйте возвраты против карточки эталона: кирпич по весу, чужой штрихкод, сорванная пломба, срезанная бирка и следы носки."
+        },
+        {
+          "title": "Защита от мискликов в час пик",
+          "text": "Кнопка «ОТКАЗ» разнесена от «ПРИНЯТЬ» и срабатывает коротким удержанием со штампом — никаких случайных штрафов в спешке."
+        },
+        {
+          "title": "15 смен, 3 босс-дня и «Сверхурочная»",
+          "text": "7 постоянных клиентов с характерами и перками, 9 улучшений (от 20 ячеек и 2-й примерочной до приказного стажёра) и бесконечный режим."
+        },
+        {
+          "title": "Вес ~0,81 МБ и 1-ручный хват 9:16",
+          "text": "Мгновенный запуск в браузере с адаптивной вёрсткой для смартфона и ПК, тёплым lo-fi саундтреком и поддержкой RU / EN / TR."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (мобильный 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "itch.io (браузер) · Яндекс Игры · Playgama"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~0,81 МБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Pickup Point Rush",
+      "fullTitle": "Pickup Point Rush — Cozy Parcel Counter Rhythm Manager",
+      "statusLabel": "Live · Web HTML5",
+      "genre": "Time Management · Parcel Counter Sim · HTML5",
+      "shortDesc": "Step behind the birch counter of Hub #07: scan shelf slots A1–D5, juggle fitting rooms, and catch return scams in 2 seconds — from bricks in smartphone boxes to torn security seals.",
+      "longDesc": [
+        "Inspired by Good Pizza, Great Pizza and Papers, Please, Pickup Point Rush puts you in charge of a bustling neighborhood parcel shop. Customers call out rack codes, scanners beep on combo streaks, fitting room curtains swish, and delivery vans pile boxes onto the floor.",
+        "Zero autopilot: manually cross-check every suspicious return against the reference card for weight, barcode, seal, tag, or wear clues. Clear 15 shifts and 3 Boss Days (Payday, Back to School, Black Friday), grow your hub across 9 upgrades up to 20 slots, and unlock endless Overtime mode."
+      ],
+      "tags": [
+        "15 Shifts · 3 Bosses",
+        "5 Fraud Clues",
+        "9:16 & 16:9",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Web build v1.0.1 (~0.81 MB) is playable in your browser on itch.io (ad-free) · Yandex Games and Playgama releases coming soon",
+      "coverAlt": "Pickup Point Rush — parcel counter regulars alongside a return inspection revealing a red brick inside a phone box",
+      "features": [
+        {
+          "title": "5 Honest Clues, Zero Auto-Detector",
+          "text": "Manually inspect returns against the reference card: brick overweight, mismatched barcode, torn seal, missing tag, and worn-out dirt marks."
+        },
+        {
+          "title": "Anti-Misclick Hold-to-Reject Stamp",
+          "text": "Reject sits safely opposite Accept with a crisp hold-stamp gesture so rush-hour taps never trigger unfair fines."
+        },
+        {
+          "title": "15 Shifts, 3 Bosses & Endless Overtime",
+          "text": "7 quirky regular customers with perks, 9 visual upgrades (20 slots, 2nd fitting room, helper intern who never judges returns), and endless high-score play."
+        },
+        {
+          "title": "~0.81 MB Instant Play on Mobile & PC",
+          "text": "Loads in seconds with one-handed 9:16 mobile & 16:9 desktop layouts, warm lo-fi Rhodes groove, and RU / EN / TR languages."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "itch.io (browser) · Yandex Games · Playgama"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~0.81 MB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    }
   }
 ]
