@@ -462,10 +462,11 @@ async function runTests() {
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Prismforge.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip"));
-      assert.ok(homeRu.body.includes("Трасса-0"));
+      assert.ok(homeRu.body.includes("Трасса-0") && homeRu.body.includes("Лучелом"));
       assert.ok(homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore link should be rendered");
 
       const homeEn = await httpGet(port, "/en/");
@@ -473,8 +474,8 @@ async function runTests() {
       assert.ok(homeEn.body.includes("Porubezhye"));
       assert.ok(homeEn.body.includes("Crimson Dossier"));
       assert.ok(homeEn.body.includes("Clockwork Vault"));
-      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 11 of 11"), "EN home should render platform filter with EN status text");
-      assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
+      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 12 of 12"), "EN home should render platform filter with EN status text");
+      assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/prismforge/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("In Huawei AppGallery review · coming soon"));
@@ -493,6 +494,13 @@ async function runTests() {
       assert.ok(proj.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(proj.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
       assert.ok(proj.body.includes("Porubezhye.apk"));
+
+      const pfProj = await httpGet(port, "/projects/prismforge/");
+      assert.equal(pfProj.status, 200);
+      assert.ok(pfProj.body.includes("Лучелом") && pfProj.body.includes("Prismforge.apk"));
+      const pfPrivacy = await httpGet(port, "/privacy/prismforge/");
+      assert.equal(pfPrivacy.status, 200);
+      assert.ok(pfPrivacy.body.includes("ru.velavant.prismforge"));
 
       const cdProj = await httpGet(port, "/projects/crimson-dossier/");
       assert.equal(cdProj.status, 200);
