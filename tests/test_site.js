@@ -453,7 +453,10 @@ async function runTests() {
       assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter buttons");
       assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="flagship"'), "Porubezhye should be a flagship card");
       assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="flagship"'), "Crimson Dossier should be a flagship card");
-      assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"') && homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="soon"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
+      assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
+      assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="catalog"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="catalog"'), "Playable web titles should render in Catalog section");
+      assert.ok(homeRu.body.includes("https://velavant.itch.io/over-the-brim") && homeRu.body.includes("https://playgama.ai/play/y6tpwk4wodsoto"), "Over the Brim itch.io and Playgama play links should render");
+      assert.ok(homeRu.body.includes("https://velavant.itch.io/shred-yard") && homeRu.body.includes("https://playgama.ai/play/2d2iglf7lzyt2x"), "Shred Yard itch.io and Playgama play links should render");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));

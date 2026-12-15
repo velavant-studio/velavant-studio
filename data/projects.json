@@ -2671,17 +2671,39 @@
         }
       ]
     },
-    "stores": [],
-    "storeBadges": [
+    "stores": [
       {
-        "id": "playgama",
-        "store": "playgama",
-        "tone": "review",
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/over-the-brim",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
         "label": {
-          "ru": "На проверке и квалификации в Playgama (v1.0.1) · скоро в каталоге",
-          "en": "In Playgama review & qualification (v1.0.1) · coming soon"
+          "ru": "itch.io",
+          "en": "itch.io"
         }
       },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/y6tpwk4wodsoto",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
+      }
+    ],
+    "storeBadges": [
       {
         "id": "yandex",
         "store": "yandex",
@@ -2747,7 +2769,7 @@
     "ru": {
       "title": "Выше борта",
       "fullTitle": "Выше борта — 2D физическая аркада перевозки и роглайт-упаковки",
-      "statusLabel": "Скоро · Web HTML5",
+      "statusLabel": "Доступна · Web HTML5",
       "genre": "2D физическая аркада · Роглайт · HTML5",
       "shortDesc": "Сложи в кузов пикапа трёхметровую башню из мандаринов, амфор, бочек и гусей, стяни её стропами и удержи равновесие на горном серпантине, срезая лишний груз Ножом в слоу-мо.",
       "longDesc": [
@@ -2760,7 +2782,7 @@
         "14 грузов · 4 пикапа",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.1 (~1,14 МБ) на проверке и квалификации в Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.0.1 (~1,14 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Выше борта — жёлтый горный пикап с высокой башней грузов на прибрежном серпантине",
       "features": [
         {
@@ -2802,7 +2824,7 @@
     "en": {
       "title": "Over the Brim",
       "fullTitle": "Over the Brim — 2D Physics Cargo Stacking Roguelite",
-      "statusLabel": "Coming Soon · Web HTML5",
+      "statusLabel": "Live · Web HTML5",
       "genre": "2D Physics Arcade · Roguelite · HTML5",
       "shortDesc": "Stack a towering load of mandarins, wine barrels, amphorae, and geese in a coastal pickup, tie it down with straps, and slice off dead weight in 0.25× slow-mo when the mountain pass fights back.",
       "longDesc": [
@@ -2815,7 +2837,7 @@
         "14 Cargoes · 4 Pickups",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.1 (~1.14 MB) is in Playgama review & qualification · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.0.1 (~1.14 MB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Over the Brim — vintage yellow pickup hauling a towering strapped cargo pile up a coastal cliff road",
       "features": [
         {
@@ -2923,17 +2945,39 @@
         }
       ]
     },
-    "stores": [],
-    "storeBadges": [
+    "stores": [
       {
-        "id": "playgama",
-        "store": "playgama",
-        "tone": "review",
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/shred-yard",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
         "label": {
-          "ru": "На проверке и квалификации в Playgama (v1.3.0) · скоро в каталоге",
-          "en": "In Playgama review & qualification (v1.3.0) · coming soon"
+          "ru": "itch.io",
+          "en": "itch.io"
         }
       },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/2d2iglf7lzyt2x",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
+      }
+    ],
+    "storeBadges": [
       {
         "id": "yandex",
         "store": "yandex",
@@ -2999,7 +3043,7 @@
     "ru": {
       "title": "Шредер-Магнат",
       "fullTitle": "Шредер-Магнат — физический HTML5-тайкун переработки металла",
-      "statusLabel": "Скоро · Web HTML5",
+      "statusLabel": "Доступна · Web HTML5",
       "genre": "Active-Incremental · Физический тайкун · HTML5",
       "shortDesc": "Хватай старые телевизоры, двигатели, сейфы и бронемехов электромагнитом, дожимай слабой гранью в зубастые валы, срывай клин Реверсом и отливай слитки в раскалённом тигле.",
       "longDesc": [
@@ -3012,7 +3056,7 @@
         "5 боссов · 6 веток",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.3.0 (~180 КБ) с живым CC0-фоли на проверке и квалификации в Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.3.0 (~180 КБ) с живым CC0-фоли доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Шредер-Магнат — два зубастых стальных вала дробят бронемеха над раскалённым тиглем",
       "features": [
         {
@@ -3054,7 +3098,7 @@
     "en": {
       "title": "Shred Yard",
       "fullTitle": "Shred Yard — Industrial Physics Shredder Tycoon",
-      "statusLabel": "Coming Soon · Web HTML5",
+      "statusLabel": "Live · Web HTML5",
       "genre": "Active-Incremental · Physics Tycoon · HTML5",
       "shortDesc": "Grab vintage TVs, V8 engines, bank safes, and armored mechs with an electromagnet, press their weak seams into twin toothed rollers, break jams with Reverse, and smelt molten ingots.",
       "longDesc": [
@@ -3067,7 +3111,7 @@
         "5 Bosses · 6 Branches",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.3.0 (~180 KB) with CC0 metal foley is in Playgama review & qualification · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.3.0 (~180 KB) with CC0 metal foley is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Shred Yard — twin toothed industrial shredder rollers crushing an armored mech above a molten crucible",
       "features": [
         {
