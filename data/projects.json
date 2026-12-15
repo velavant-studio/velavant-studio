@@ -1520,10 +1520,10 @@
       {
         "id": "appgallery",
         "store": "appgallery",
-        "tone": "soon",
+        "tone": "review",
         "label": {
-          "ru": "Готовится к релизу в Huawei AppGallery",
-          "en": "Preparing for Huawei AppGallery release"
+          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
+          "en": "In Huawei AppGallery review · coming soon"
         }
       }
     ],
@@ -1590,7 +1590,7 @@
         "Одной рукой · 60 FPS",
         "100% офлайн"
       ],
-      "storesNote": "Официальная подписанная сборка Velavant (v1.0.0, 32 МБ APK) через GitHub Releases · Готовится к релизу в Huawei AppGallery и RuStore",
+      "storesNote": "Официальная подписанная сборка Velavant (v1.0.0, 32 МБ APK) через GitHub Releases · На модерации в Huawei AppGallery, готовится к RuStore",
       "coverAlt": "Лучелом (Prismforge) — оптический билд-рогалик в стиле ювелирной обсерватории",
       "features": [
         {
@@ -1657,7 +1657,7 @@
         "One-Hand · 60 FPS",
         "100% Offline"
       ],
-      "storesNote": "Official signed Velavant build (v1.0.0, 32 MB APK) via GitHub Releases · Preparing for Huawei AppGallery and RuStore",
+      "storesNote": "Official signed Velavant build (v1.0.0, 32 MB APK) via GitHub Releases · In Huawei AppGallery review, preparing for RuStore",
       "coverAlt": "Prismforge — optical build-roguelike set in a gilded observatory",
       "features": [
         {
