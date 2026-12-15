@@ -697,15 +697,27 @@
       "icon": "/assets/projects/chasovoy-lar/icon.webp",
       "screenshots": [
         {
-          "src": "/assets/projects/chasovoy-lar/01_chronometer.webp",
+          "src": "/assets/projects/chasovoy-lar/06_pendulum.webp",
           "aspect": "landscape",
           "alt": {
-            "ru": "Часовой Ларь — Глава I «Дорожный Хронометр»: антикварная шкатулка с эфирным кристаллом на столе мастерской",
-            "en": "Clockwork Vault — Chapter I Traveling Chronometer: antique brass-and-wood puzzle box with ether crystal"
+            "ru": "Часовой Ларь — Глава IV «Сердце Маятника»: финальный механический ларец с камертоном и резонаторами",
+            "en": "Clockwork Vault — Chapter IV Heart of the Pendulum: final puzzle box with tuning fork and resonators"
           },
           "caption": {
-            "ru": "Глава I «Дорожный Хронометр»: резное дерево, латунь и эфирный кристалл",
-            "en": "Chapter I: Traveling Chronometer — carved birch, brass, and ether crystal"
+            "ru": "Глава IV «Сердце Маятника»: финальный ларец с резонаторами и развязкой",
+            "en": "Chapter IV: Heart of the Pendulum — final resonator box and mystery finale"
+          }
+        },
+        {
+          "src": "/assets/projects/chasovoy-lar/04_astrolabe.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Часовой Ларь — Глава III «Астролябия Воронова» с поворотными кольцами и куполом",
+            "en": "Clockwork Vault — Chapter III Voronov's Astrolabe with rotating rings and domed mechanism"
+          },
+          "caption": {
+            "ru": "Глава III «Астролябия Воронова»: поворотные кольца и потайные затворы",
+            "en": "Chapter III: Voronov's Astrolabe — rotating rings and concealed shutters"
           }
         },
         {
@@ -733,18 +745,6 @@
           }
         },
         {
-          "src": "/assets/projects/chasovoy-lar/04_astrolabe.webp",
-          "aspect": "landscape",
-          "alt": {
-            "ru": "Часовой Ларь — Глава III «Астролябия Воронова» с поворотными кольцами и куполом",
-            "en": "Clockwork Vault — Chapter III Voronov's Astrolabe with rotating rings and domed mechanism"
-          },
-          "caption": {
-            "ru": "Глава III «Астролябия Воронова»: поворотные кольца и потайные затворы",
-            "en": "Chapter III: Voronov's Astrolabe — rotating rings and concealed shutters"
-          }
-        },
-        {
           "src": "/assets/projects/chasovoy-lar/05_runes.webp",
           "aspect": "landscape",
           "alt": {
@@ -757,15 +757,15 @@
           }
         },
         {
-          "src": "/assets/projects/chasovoy-lar/06_pendulum.webp",
+          "src": "/assets/projects/chasovoy-lar/01_chronometer.webp",
           "aspect": "landscape",
           "alt": {
-            "ru": "Часовой Ларь — Глава IV «Сердце Маятника»: финальный механический ларец с камертоном и резонаторами",
-            "en": "Clockwork Vault — Chapter IV Heart of the Pendulum: final puzzle box with tuning fork and resonators"
+            "ru": "Часовой Ларь — Глава I «Дорожный Хронометр»: антикварная шкатулка с эфирным кристаллом на столе мастерской",
+            "en": "Clockwork Vault — Chapter I Traveling Chronometer: antique brass-and-wood puzzle box with ether crystal"
           },
           "caption": {
-            "ru": "Глава IV «Сердце Маятника»: финальный ларец с резонаторами и развязкой",
-            "en": "Chapter IV: Heart of the Pendulum — final resonator box and mystery finale"
+            "ru": "Глава I «Дорожный Хронометр»: резное дерево, латунь и эфирный кристалл",
+            "en": "Chapter I: Traveling Chronometer — carved birch, brass, and ether crystal"
           }
         }
       ]
@@ -2359,38 +2359,38 @@
       "screenshots": [
         {
           "src": "/assets/projects/gear-bastion/01_showcase.webp",
-          "aspect": "landscape",
+          "aspect": "portrait",
           "alt": {
-            "ru": "Шестерни и Волны — общий вид арены бастиона и верстака сцепления шестерён 5×5",
-            "en": "Gear Bastion — overview of the turret battle arena and 5×5 gear transmission workbench"
+            "ru": "Шестерни и Волны v0.7.0 — ударная волна «Сброс пара» по боссу Матка «Улей» и перегретый верстак 5×5",
+            "en": "Gear Bastion v0.7.0 — Steam Vent shockwave hitting Hive Mother boss over an overheated 5×5 gear grid"
           },
           "caption": {
-            "ru": "Бой турелей на стене и живая цепь шестерён на верстаке 5×5",
-            "en": "Wall turret combat and live 5×5 gear transmission grid"
+            "ru": "Ударная волна «Сброс пара» срывает каст босса и отбрасывает рой",
+            "en": "Steam Vent blast interrupts boss telegraphs and pushes back the swarm"
           }
         },
         {
           "src": "/assets/projects/gear-bastion/02_arena.webp",
-          "aspect": "landscape",
+          "aspect": "portrait",
           "alt": {
-            "ru": "Шестерни и Волны — оборона стены четырьмя архетипами турелей от волн роботов",
-            "en": "Gear Bastion — defending the bastion wall with four turret archetypes against bot swarms"
+            "ru": "Шестерни и Волны v0.7.0 — цепные разряды Теслы и Крио-заряды 4 архетипов турелей по рою ботов",
+            "en": "Gear Bastion v0.7.0 — chain Tesla arcs and Cryo blasts from four turret archetypes hitting bot swarms"
           },
           "caption": {
-            "ru": "4 архетипа турелей: Гвоздемёт, Пиломёт, Тесла и Крио-сопло",
-            "en": "4 turret archetypes: Nailgun, Sawblade, Tesla Coil & Cryo Nozzle"
+            "ru": "4 архетипа турелей: цепные разряды Теслы, Крио, Пиломёт и Гвоздемёт",
+            "en": "4 turret archetypes: chain Tesla arcs, Cryo, Sawblade & Nailgun"
           }
         },
         {
           "src": "/assets/projects/gear-bastion/03_workbench.webp",
-          "aspect": "landscape",
+          "aspect": "portrait",
           "alt": {
-            "ru": "Шестерни и Волны — сборка механической передачи от центрального Мотора до турелей до 4 звёзд",
-            "en": "Gear Bastion — wiring brass, steel, and overdrive gears from the central motor to merged turrets"
+            "ru": "Шестерни и Волны v0.7.0 — верстак 5×5 в Разносе с проводимостью Теслы/Крио и рычагом «ПАР! ЖАР 73%»",
+            "en": "Gear Bastion v0.7.0 — 5×5 workbench in Overdrive with Tesla/Cryo conduction and glowing Steam Vent lever"
           },
           "caption": {
-            "ru": "Верстак 5×5: сцепление шестерён RPM/DMG/Crit и мерж до ★★★★",
-            "en": "5×5 Workbench: RPM/DMG/Crit gear chains and merging up to ★★★★"
+            "ru": "Разнос выше ×2.0, проводимость металла и рычаг «ПАР! ЖАР»",
+            "en": "Overdrive past ×2.0, metal conduction, and the manual Steam Vent lever"
           }
         }
       ]
@@ -2472,14 +2472,14 @@
       "fullTitle": "Шестерни и Волны — Дизельпанк автобаттлер-рогалик",
       "statusLabel": "Скоро · Web HTML5",
       "genre": "2D Дизельпанк-автобаттлер · HTML5",
-      "shortDesc": "2D дизельпанк-рогалик, где вы собираете живую цепь из вращающихся латунных и стальных шестерён на верстаке 5×5, сливаете турели до ★★★★ и отражаете 20 волн хлам-ботов и боссов.",
+      "shortDesc": "2D дизельпанк-рогалик, где вы собираете живую цепь из вращающихся латунных и стальных шестерён на верстаке 5×5, сливаете турели до 4 уровня и отражаете 20 волн хлам-ботов и боссов.",
       "longDesc": [
         "Между волнами на клёпаном верстаке 5×5 вы выстраиваете механическую передачу от центрального Приводного Мотора через латунные (скорость RPM), стальные (урон DMG) и овердрайв-шестерни (крит ×2.2) к четырём архетипам турелей: Гвоздемёту, Пиломёту, Тесла-катушке и Крио-соплу.",
-        "Объединяйте одинаковые модули в тиры вплоть до ★★★★, выбирайте один из 12 боевых перков между волнами, прокачивайте 6 постоянных улучшений в Мастерской за кристаллы и защитите бастион в 20 волнах кампании с 4 боссами и в Бесконечном режиме 21+."
+        "Объединяйте одинаковые модули в тиры вплоть до 4 уровня, выбирайте один из 12 боевых перков между волнами, прокачивайте 6 постоянных улучшений в Мастерской за кристаллы и защитите бастион в 20 волнах кампании с 4 боссами и в Бесконечном режиме 21+."
       ],
       "tags": [
         "Цепь шестерён 5×5",
-        "Мерж до ★★★★",
+        "Мерж до 4 уровня",
         "20 волн · 4 босса",
         "RU / EN / TR"
       ],
@@ -2491,7 +2491,7 @@
           "text": "Вращение передаётся от центрального Мотора по графу сцепления — латунные, стальные и овердрайв-шестерни реально разгоняют и усиливают соседние турели."
         },
         {
-          "title": "4 архетипа турелей и мерж до ★★★★",
+          "title": "4 архетипа турелей и мерж до 4 уровня",
           "text": "Гвоздемёт, пробивной Пиломёт, цепная Тесла-катушка и замедляющее Крио-сопло с тактикой расстановки и возвратом 70% золота при утилизации."
         },
         {
@@ -2527,14 +2527,14 @@
       "fullTitle": "Gear Bastion — Dieselpunk Gear-Chain Autobattler",
       "statusLabel": "Coming Soon · Web HTML5",
       "genre": "2D Dieselpunk Autobattler · HTML5",
-      "shortDesc": "A 2D dieselpunk roguelite where you wire spinning brass and steel gear chains on a 5×5 workbench, merge turrets up to ★★★★, and hold back 20 waves of scrap-bots and bosses.",
+      "shortDesc": "A 2D dieselpunk roguelite where you wire spinning brass and steel gear chains on a 5×5 workbench, merge turrets up to Tier 4, and hold back 20 waves of scrap-bots and bosses.",
       "longDesc": [
         "Between waves on a riveted 5×5 workbench, build a mechanical transmission from the central Drive Motor through brass (RPM), steel (DMG), and overdrive (×2.2 crit) gears into four turret archetypes: Nailgun, Sawblade, Tesla Coil, and Cryo Nozzle.",
-        "Merge matching modules up to ★★★★, draft from 12 run perks between waves, invest crystals into 6 permanent Workshop upgrades, and survive a 20-wave campaign with 4 bosses plus Endless Wave 21+."
+        "Merge matching modules up to Tier 4, draft from 12 run perks between waves, invest crystals into 6 permanent Workshop upgrades, and survive a 20-wave campaign with 4 bosses plus Endless Wave 21+."
       ],
       "tags": [
         "5×5 Gear Chains",
-        "Merge to ★★★★",
+        "Merge to Tier 4",
         "20 Waves · 4 Bosses",
         "RU / EN / TR"
       ],
@@ -2546,7 +2546,7 @@
           "text": "Torque propagates from the central Motor through meshed gears — brass, steel, and overdrive cogs directly boost adjacent turret fire rate, damage, and crits."
         },
         {
-          "title": "4 Turret Archetypes & ★★★★ Merging",
+          "title": "4 Turret Archetypes & 4 ур. Merging",
           "text": "Combine Nailgun, piercing Sawblade, chaining Tesla Coil, and slowing Cryo Nozzle with 70% gold salvage flexibility."
         },
         {
