@@ -3567,8 +3567,8 @@
         "store": "vk",
         "tone": "review",
         "label": {
-          "ru": "На модерации в VK Играх · скоро в каталоге",
-          "en": "In VK Games review · coming soon"
+          "ru": "На модерации в VK Играх и ОК · скоро в каталоге",
+          "en": "In VK Games & OK review · coming soon"
         }
       },
       {
@@ -3650,7 +3650,7 @@
         "9:16 и 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.1 (~0,81 МБ) доступна в браузере на itch.io (без рекламы) · на модерации в VK Играх · готовится публикация в Яндекс Играх и Playgama",
+      "storesNote": "Сборка v1.0.1 (~0,81 МБ) доступна в браузере на itch.io (без рекламы) · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх и Playgama",
       "coverAlt": "ПВЗ в час пик — клиенты у стойки пункта выдачи и экран осмотра возврата с красным кирпичом в коробке от смартфона",
       "features": [
         {
@@ -3677,7 +3677,7 @@
         },
         {
           "label": "Площадки",
-          "value": "itch.io (браузер) · VK Игры · Яндекс Игры · Playgama"
+          "value": "itch.io (браузер) · VK Игры · ОК · Яндекс Игры · Playgama"
         },
         {
           "label": "Вес сборки",
@@ -3705,7 +3705,7 @@
         "9:16 & 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.1 (~0.81 MB) is playable in your browser on itch.io (ad-free) · in VK Games review · Yandex Games and Playgama releases coming soon",
+      "storesNote": "Web build v1.0.1 (~0.81 MB) is playable in your browser on itch.io (ad-free) · in VK Games & OK review · Yandex Games and Playgama releases coming soon",
       "coverAlt": "Pickup Point Rush — parcel counter regulars alongside a return inspection revealing a red brick inside a phone box",
       "features": [
         {
@@ -3732,7 +3732,7 @@
         },
         {
           "label": "Distribution",
-          "value": "itch.io (browser) · VK Games · Yandex Games · Playgama"
+          "value": "itch.io (browser) · VK Games · OK · Yandex Games · Playgama"
         },
         {
           "label": "Bundle Size",
