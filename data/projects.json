@@ -1140,10 +1140,25 @@
     },
     "stores": [
       {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": true,
+        "primary": true,
+        "url": "https://appgallery.huawei.com/app/C120284811",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
         "id": "apk-direct",
         "type": "apk",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk",
         "label": {
           "ru": "Скачать APK (Android, ~67 МБ)",
@@ -1164,21 +1179,6 @@
           "ru": "RuStore",
           "en": "RuStore"
         }
-      },
-      {
-        "id": "appgallery",
-        "type": "appgallery",
-        "available": false,
-        "primary": false,
-        "url": "",
-        "sublabel": {
-          "ru": "Доступно в",
-          "en": "Explore it on"
-        },
-        "label": {
-          "ru": "Huawei AppGallery",
-          "en": "Huawei AppGallery"
-        }
       }
     ],
     "storeBadges": [
@@ -1189,15 +1189,6 @@
         "label": {
           "ru": "Готовится к релизу в RuStore",
           "en": "Preparing for RuStore release"
-        }
-      },
-      {
-        "id": "appgallery",
-        "store": "appgallery",
-        "tone": "review",
-        "label": {
-          "ru": "На модерации в Huawei AppGallery",
-          "en": "In Huawei AppGallery review"
         }
       }
     ],
@@ -1251,7 +1242,7 @@
     "ru": {
       "title": "Трасса-0",
       "fullTitle": "Трасса-0: Бронеконвой",
-      "statusLabel": "Релиз v1.3.0 · Android (APK)",
+      "statusLabel": "Релиз v1.3.0 · Huawei AppGallery / APK",
       "genre": "Дизельпанк-боевик на трассе · Конструктор 4×3 · Офлайн",
       "shortDesc": "Трасса-0 перекрыта Правлением, но последний бронеконвой идёт на прорыв. Соберите грузовик на палубе 4×3, сваривайте пушки в Химеры и пробивайтесь через 8 биомов с Титанами одной рукой.",
       "longDesc": [
@@ -1264,7 +1255,7 @@
         "Одной рукой",
         "Офлайн"
       ],
-      "storesNote": "Официальная подписанная сборка Velavant (v1.3.0, APK 59 МБ) с GitHub Releases · На модерации в Huawei AppGallery, черновик готов в RuStore",
+      "storesNote": "Доступна в Huawei AppGallery · Официальная подписанная сборка Velavant (v1.3.0, APK ~67 МБ) с GitHub Releases · Черновик готов в RuStore",
       "coverAlt": "Трасса-0: Бронеконвой. Дизельпанк-боевик на трассе с конструктором бронетягача 4×3",
       "features": [
         {
@@ -1318,7 +1309,7 @@
     "en": {
       "title": "Trassa-0",
       "fullTitle": "Trassa-0: Armored Convoy",
-      "statusLabel": "Release v1.3.0 · Android (APK)",
+      "statusLabel": "Release v1.3.0 · Huawei AppGallery / APK",
       "genre": "Dieselpunk Convoy Action · 4×3 Rig Builder · Offline",
       "shortDesc": "Highway Zero is sealed by the Directorate, yet the last armored convoy is making a break for it. Wire weapons onto a 4×3 truck deck, weld guns into Chimeras, and smash through 8 Titan-guarded biomes one-handed.",
       "longDesc": [
@@ -1331,7 +1322,7 @@
         "One-Hand Play",
         "Offline"
       ],
-      "storesNote": "Official signed Velavant build (v1.3.0, 59 MB APK) via GitHub Releases · In Huawei AppGallery review, RuStore draft ready",
+      "storesNote": "Live on Huawei AppGallery · Official signed Velavant build (v1.3.0, ~67 MB APK) via GitHub Releases · RuStore draft ready",
       "coverAlt": "Trassa-0: Armored Convoy. Dieselpunk highway action with 4×3 armored rig builder",
       "features": [
         {
