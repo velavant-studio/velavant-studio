@@ -2,24 +2,6 @@
 
 const { escapeHtml, sanitizeUrl, prefixPath } = require("../../scripts/utils");
 
-function renderPillarIcon(iconName) {
-  if (iconName === "shield") {
-    return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <path d="M9 12l2 2 4-4"/>
-    </svg>`;
-  }
-  if (iconName === "device") {
-    return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="6" y="2" width="12" height="20" rx="2"/>
-      <line x1="12" y1="18" x2="12.01" y2="18"/>
-    </svg>`;
-  }
-  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
-  </svg>`;
-}
-
 function formatProjectVersion(version, lang) {
   if (!version) return "";
   if (typeof version === "object") {
@@ -52,12 +34,82 @@ const ALLOWED_STORE_TYPES = new Set([
   "playgama"
 ]);
 
+const OFFICIAL_STORE_RANK = {
+  rustore: 1,
+  appgallery: 2,
+  vkplay: 3,
+  yandex: 4,
+  vk: 5,
+  telegram: 6,
+  playgama: 7,
+  itch: 8,
+  googleplay: 9,
+  steam: 10,
+  getapps: 11,
+  galaxy: 12,
+  crazygames: 13
+};
+
 function normalizeStoreType(raw) {
   if (typeof raw !== "string") return "generic";
   const value = raw.trim().toLowerCase();
   if (value === "apk-direct") return "apk";
   if (ALLOWED_STORE_TYPES.has(value)) return value;
   return "generic";
+}
+
+function resolveStoreKey(primaryVal, fallbackVal) {
+  const first = typeof primaryVal === "string" ? primaryVal.trim() : "";
+  if (first) return first;
+  return typeof fallbackVal === "string" ? fallbackVal.trim() : "";
+}
+
+function isDirectBuildStore(st, storeType) {
+  const id = typeof st.id === "string" ? st.id.trim().toLowerCase() : "";
+  return storeType === "apk" || id === "apk-direct" || id === "pc-direct";
+}
+
+function sortActiveStores(project) {
+  const active = (project.stores || [])
+    .map((st, idx) => {
+      if (!st || !st.available) return null;
+      const url = sanitizeUrl(st.url);
+      if (!url) return null;
+      const storeType = normalizeStoreType(resolveStoreKey(st.type, st.id));
+      const direct = isDirectBuildStore(st, storeType);
+      const id = typeof st.id === "string" ? st.id.trim().toLowerCase() : "";
+      const rank = direct
+        ? id === "pc-direct"
+          ? 21
+          : 20
+        : Object.prototype.hasOwnProperty.call(OFFICIAL_STORE_RANK, storeType)
+          ? OFFICIAL_STORE_RANK[storeType]
+          : 15;
+      return {
+        st,
+        url,
+        storeType,
+        direct,
+        primaryFlag: Boolean(st.primary),
+        rank,
+        idx
+      };
+    })
+    .filter(Boolean);
+
+  active.sort((a, b) => {
+    // Official stores ALWAYS come before direct APK/PC builds
+    if (a.direct !== b.direct) return a.direct ? 1 : -1;
+    // Among official stores, honor explicit primary flag first, then store rank
+    if (!a.direct && a.primaryFlag !== b.primaryFlag) return a.primaryFlag ? -1 : 1;
+    if (a.rank !== b.rank) return a.rank - b.rank;
+    return a.idx - b.idx;
+  });
+
+  return active.map((item, pos) => ({
+    ...item,
+    isPrimary: pos === 0
+  }));
 }
 
 function renderStoreIcon(storeType, size = 16, extraClass = "btn-icon") {
@@ -72,20 +124,20 @@ function renderStoreIcon(storeType, size = 16, extraClass = "btn-icon") {
   }
   if (storeType === "appgallery") {
     return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="4" width="17" height="16.5" rx="4"/>
+                <rect x="3.5" y="4" width="17" height="16.5" rx="3"/>
                 <path d="M8.5 9.5a3.5 3.5 0 0 0 7 0"/>
               </svg>`;
   }
   if (storeType === "rustore") {
     return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="4"/>
+                <rect x="3.5" y="3.5" width="17" height="17" rx="3"/>
                 <path d="M8.5 15.5V8.5h4.2a2.3 2.3 0 0 1 0 4.6H8.5"/>
                 <path d="M12.6 13.1L15.8 15.5"/>
               </svg>`;
   }
   if (storeType === "vkplay") {
     return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4.5" width="18" height="15" rx="4"/>
+                <rect x="3" y="4.5" width="18" height="15" rx="3"/>
                 <polygon points="10 8.8 16 12 10 15.2" fill="currentColor" stroke="none"/>
               </svg>`;
   }
@@ -103,7 +155,7 @@ function renderStoreIcon(storeType, size = 16, extraClass = "btn-icon") {
   }
   if (storeType === "vk") {
     return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="4"/>
+                <rect x="3.5" y="3.5" width="17" height="17" rx="3"/>
                 <path d="M7.5 9.5c.4 3.4 2.3 5.5 5 5.5v-5.5m0 3.2c1.2-.3 2.5-1.4 3.2-3.2m-3.2 3.2c1.3.4 2.5 1.3 3.4 2.3"/>
               </svg>`;
   }
@@ -115,7 +167,7 @@ function renderStoreIcon(storeType, size = 16, extraClass = "btn-icon") {
   }
   if (storeType === "itch") {
     return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="6.5" width="18" height="11.5" rx="3.5"/>
+                <rect x="3" y="6.5" width="18" height="11.5" rx="3"/>
                 <path d="M7.5 12h3M9 10.5v3"/>
                 <circle cx="15.2" cy="11.3" r="0.9" fill="currentColor" stroke="none"/>
                 <circle cx="17.2" cy="13.2" r="0.9" fill="currentColor" stroke="none"/>
@@ -129,35 +181,7 @@ function renderStoreIcon(storeType, size = 16, extraClass = "btn-icon") {
   return "";
 }
 
-function resolveStoreKey(primaryVal, fallbackVal) {
-  const first = typeof primaryVal === "string" ? primaryVal.trim() : "";
-  if (first) return first;
-  return typeof fallbackVal === "string" ? fallbackVal.trim() : "";
-}
-
-function renderStoreButtons(project, lang, compact) {
-  const stores = (project.stores || []).filter((st) => st && st.available && sanitizeUrl(st.url));
-  return stores
-    .map((st) => {
-      const url = sanitizeUrl(st.url);
-      const storeType = normalizeStoreType(resolveStoreKey(st.type, st.id));
-      const label = (st.label && (st.label[lang] || st.label.ru)) || st.id;
-      const sublabel = (st.sublabel && (st.sublabel[lang] || st.sublabel.ru)) || "";
-      const baseCls = st.primary ? "btn btn-primary" : "btn btn-secondary";
-      const storeCls = storeType !== "generic" ? ` btn-store btn-store-${storeType}` : "";
-      const stackedCls = sublabel ? " btn-store-stacked" : "";
-      const sizeCls = compact ? " btn-sm" : "";
-      const iconHtml = renderStoreIcon(storeType, sublabel ? 19 : 16, "btn-icon");
-      const textHtml = sublabel
-        ? `<span class="store-btn-copy"><span class="store-btn-sub">${escapeHtml(sublabel)}</span><span class="store-btn-title">${escapeHtml(label)}</span></span>`
-        : `<span>${escapeHtml(label)}</span>`;
-      const innerHtml = iconHtml ? `${iconHtml}${textHtml}` : textHtml;
-      return `<a class="${baseCls}${storeCls}${stackedCls}${sizeCls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(storeType)}">${innerHtml}</a>`;
-    })
-    .join("\n              ");
-}
-
-function renderStoreBadges(project, lang) {
+function getActiveStoreBadges(project, lang) {
   const activeStoreKeys = new Set();
   for (const st of project.stores || []) {
     if (st && st.available && sanitizeUrl(st.url)) {
@@ -170,36 +194,193 @@ function renderStoreBadges(project, lang) {
     }
   }
 
-  const badges = (project.storeBadges || []).filter((b) => {
-    if (!b || !b.label || !(b.label[lang] || b.label.ru)) return false;
-    const rawId = typeof b.id === "string" ? b.id.trim().toLowerCase() : "";
-    const rawStore = typeof b.store === "string" ? b.store.trim().toLowerCase() : "";
-    const storeType = normalizeStoreType(resolveStoreKey(b.store, b.id));
-    if (rawId && activeStoreKeys.has(rawId)) return false;
-    if (rawStore && activeStoreKeys.has(rawStore)) return false;
-    if (storeType !== "generic" && activeStoreKeys.has(storeType)) return false;
-    return true;
-  });
+  return (project.storeBadges || [])
+    .filter((b) => {
+      if (!b || !b.label || !(b.label[lang] || b.label.ru)) return false;
+      const rawId = typeof b.id === "string" ? b.id.trim().toLowerCase() : "";
+      const rawStore = typeof b.store === "string" ? b.store.trim().toLowerCase() : "";
+      const storeType = normalizeStoreType(resolveStoreKey(b.store, b.id));
+      if (rawId && activeStoreKeys.has(rawId)) return false;
+      if (rawStore && activeStoreKeys.has(rawStore)) return false;
+      if (storeType !== "generic" && activeStoreKeys.has(storeType)) return false;
+      return true;
+    })
+    .map((b) => ({
+      raw: b,
+      text: b.label[lang] || b.label.ru,
+      tone: b.tone || "neutral",
+      storeType: normalizeStoreType(resolveStoreKey(b.store, b.id))
+    }));
+}
+
+function renderStoreButtons(project, lang, options = {}) {
+  const compact = Boolean(options.compact);
+  const inlineSublabel = Boolean(options.inlineSublabel);
+  const showIcons = options.showIcons !== false;
+  const stores = sortActiveStores(project);
+
+  return stores
+    .map(({ st, url, storeType, isPrimary }) => {
+      const label = (st.label && (st.label[lang] || st.label.ru)) || st.id;
+      const sublabel = (st.sublabel && (st.sublabel[lang] || st.sublabel.ru)) || "";
+      const baseCls = isPrimary ? "btn btn-primary" : "btn btn-secondary";
+      const storeCls = storeType !== "generic" ? ` btn-store btn-store-${storeType}` : "";
+      const stackedCls = sublabel && !inlineSublabel ? " btn-store-stacked" : "";
+      const sizeCls = compact ? " btn-sm" : "";
+      const iconHtml = showIcons ? renderStoreIcon(storeType, sublabel && !inlineSublabel ? 18 : 16, "btn-icon") : "";
+
+      let textHtml;
+      if (sublabel && inlineSublabel) {
+        textHtml = `<span class="store-btn-inline"><span class="store-btn-sub-inline">${escapeHtml(sublabel)}</span> <span>${escapeHtml(label)}</span></span>`;
+      } else if (sublabel) {
+        textHtml = `<span class="store-btn-copy"><span class="store-btn-sub">${escapeHtml(sublabel)}</span><span class="store-btn-title">${escapeHtml(label)}</span></span>`;
+      } else {
+        textHtml = `<span>${escapeHtml(label)}</span>`;
+      }
+
+      const innerHtml = iconHtml ? `${iconHtml}${textHtml}` : textHtml;
+      return `<a class="${baseCls}${storeCls}${stackedCls}${sizeCls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(storeType)}">${innerHtml}</a>`;
+    })
+    .join("\n              ");
+}
+
+function renderProjectStoreStatuses(project, lang) {
+  const badges = getActiveStoreBadges(project, lang);
   if (!badges.length) return "";
   const items = badges
     .map((b) => {
-      const text = b.label[lang] || b.label.ru;
-      const storeType = normalizeStoreType(resolveStoreKey(b.store, b.id));
       const toneClass =
         b.tone === "review"
           ? "store-status-review"
           : b.tone === "soon"
             ? "store-status-soon"
             : "store-status-neutral";
-      const storeClass = storeType !== "generic" ? ` store-badge-${storeType}` : "";
-      const iconHtml = storeType !== "generic" ? renderStoreIcon(storeType, 14, "store-badge-icon") : "";
-      const dotHtml = b.tone === "review" || !iconHtml ? `<span class="store-status-dot" aria-hidden="true"></span>` : "";
-      return `<span class="store-status-badge ${toneClass}${storeClass}" data-store="${escapeHtml(storeType)}">${dotHtml}${iconHtml}<span>${escapeHtml(text)}</span></span>`;
+      const storeClass = b.storeType !== "generic" ? ` store-badge-${b.storeType}` : "";
+      const iconHtml = b.storeType !== "generic" ? renderStoreIcon(b.storeType, 14, "store-badge-icon") : "";
+      return `<span class="store-status-item ${toneClass}${storeClass}" data-store="${escapeHtml(b.storeType)}">${iconHtml}<span>${escapeHtml(b.text)}</span></span>`;
     })
     .join("\n              ");
-  return `<div class="store-status-row">
+  return `<div class="store-status-list">
               ${items}
             </div>`;
+}
+
+function extractCompactStoreLabel(text, lang) {
+  const cleaned = String(text || "").trim();
+  if (lang === "ru") {
+    const mReview = cleaned.match(/^На модерации в\s+(.+?)(?:\s*·\s*скоро.*)?$/i);
+    if (mReview) return mReview[1].trim();
+    const mSoon = cleaned.match(/^(?:Готовится к (?:релизу|публикации) в|Готовится для|Планируется в)\s+(.+)$/i);
+    if (mSoon) return mSoon[1].trim();
+  } else {
+    const mReviewEn = cleaned.match(/^In\s+(.+?)\s+review(?:\s*(\([^)]+\)))?(?:\s*·\s*coming soon.*)?$/i);
+    if (mReviewEn) return `${mReviewEn[1].trim()}${mReviewEn[2] ? ` ${mReviewEn[2]}` : ""}`;
+    const mSoonEn = cleaned.match(/^(?:Preparing for|Coming soon to|Planned for)\s+(.+?)(?:\s+release)?(?:\s*(\([^)]+\)))?$/i);
+    if (mSoonEn) return `${mSoonEn[1].trim()}${mSoonEn[2] ? ` ${mSoonEn[2]}` : ""}`;
+  }
+  return cleaned;
+}
+
+function formatQuietStatusLine(project, lang) {
+  const badges = getActiveStoreBadges(project, lang);
+  if (!badges.length) return "";
+  const isRu = lang === "ru";
+  const reviewItems = badges.filter((b) => b.tone === "review").map((b) => extractCompactStoreLabel(b.text, lang));
+  const soonItems = badges.filter((b) => b.tone !== "review").map((b) => extractCompactStoreLabel(b.text, lang));
+  const parts = [];
+  if (reviewItems.length) {
+    parts.push(`${isRu ? "На модерации" : "In review"}: ${reviewItems.join(" · ")}`);
+  }
+  if (soonItems.length) {
+    parts.push(`${isRu ? "Скоро" : "Coming soon"}: ${soonItems.join(" · ")}`);
+  }
+  return parts.join(" · ");
+}
+
+function formatCardBadgeShort(project, lang) {
+  const badges = getActiveStoreBadges(project, lang);
+  if (!badges.length) return "";
+  const isRu = lang === "ru";
+  const target = badges.find((b) => b.tone === "review") || badges[0];
+  const shortStoreNames = {
+    appgallery: "AppGallery",
+    rustore: "RuStore",
+    vkplay: "VK Play",
+    yandex: isRu ? "Яндекс Игры" : "Yandex Games",
+    vk: isRu ? "VK / ОК" : "VK / OK",
+    telegram: "Telegram",
+    crazygames: "CrazyGames",
+    playgama: "Playgama",
+    itch: "itch.io"
+  };
+  const name = shortStoreNames[target.storeType] || extractCompactStoreLabel(target.text, lang);
+  const state = target.tone === "review" ? (isRu ? "модерация" : "in review") : isRu ? "скоро" : "soon";
+  return `${name} · ${state}`;
+}
+
+function getCardPrimaryCtaText(entry, project, lang) {
+  const isRu = lang === "ru";
+  const isWeb = getPlatformKeys(project).includes("web");
+  const { st, storeType } = entry;
+  const id = typeof st.id === "string" ? st.id.trim().toLowerCase() : "";
+
+  if (storeType === "rustore") return isRu ? "Скачать в RuStore" : "Get on RuStore";
+  if (storeType === "appgallery") return isRu ? "Открыть в AppGallery" : "Get on AppGallery";
+  if (storeType === "vkplay") return isRu ? "Открыть в VK Play" : "Play on VK Play";
+  if (storeType === "itch") {
+    return isWeb
+      ? isRu ? "Играть на itch.io" : "Play on itch.io"
+      : isRu ? "Открыть на itch.io" : "Open on itch.io";
+  }
+  if (storeType === "playgama") return isRu ? "Играть на Playgama" : "Play on Playgama";
+  if (storeType === "yandex") return isRu ? "Играть в Яндекс Играх" : "Play on Yandex Games";
+  if (storeType === "vk") return isRu ? "Играть в VK" : "Play on VK";
+  if (storeType === "telegram") return isRu ? "Открыть в Telegram" : "Play in Telegram";
+  if (storeType === "apk") {
+    if (id === "pc-direct") return isRu ? "Скачать для ПК" : "Download PC ZIP";
+    return isRu ? "Скачать APK" : "Download APK";
+  }
+  return (st.label && (st.label[lang] || st.label.ru)) || st.id;
+}
+
+function getCardSecondaryShortLabel(entry, lang) {
+  const isRu = lang === "ru";
+  const { st, storeType } = entry;
+  const id = typeof st.id === "string" ? st.id.trim().toLowerCase() : "";
+  const fullLabel = (st.label && (st.label[lang] || st.label.ru)) || st.id;
+
+  if (id === "pc-direct") return isRu ? "ПК ZIP" : "PC ZIP";
+  if (storeType === "apk" || id === "apk-direct") {
+    const sizeMatch = fullLabel.match(/(~?\d+\s*(?:МБ|MB))/i);
+    return sizeMatch ? `APK · ${sizeMatch[1].replace(/^~/, "")}` : "APK";
+  }
+  if (storeType === "playgama") return "Playgama";
+  if (storeType === "itch") return "itch.io";
+  if (storeType === "rustore") return "RuStore";
+  if (storeType === "appgallery") return "AppGallery";
+  if (storeType === "vkplay") return "VK Play";
+  return fullLabel;
+}
+
+function getPrimaryGenre(genreStr) {
+  const parts = String(genreStr || "")
+    .split("·")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts[0] || String(genreStr || "").trim();
+}
+
+function formatPlatformsDisplay(platforms, lang) {
+  const isRu = lang === "ru";
+  return (platforms || [])
+    .map((p) => {
+      const val = String(p || "").trim();
+      if (isRu && /^PC$/i.test(val)) return "ПК";
+      if (isRu && /^Web\s*\(HTML5\)$/i.test(val)) return "HTML5";
+      if (!isRu && /^Web\s*\(HTML5\)$/i.test(val)) return "HTML5";
+      return val;
+    })
+    .join(" / ");
 }
 
 function hasActiveDownloads(project) {
@@ -224,158 +405,237 @@ function getStatusClass(project) {
   return "status-released";
 }
 
+function pickSpotlightMedia(project, lang) {
+  const loc = project[lang];
+  const shots = (project.assets.screenshots || []).filter((s) => s && sanitizeUrl(s.src));
+  const gameplayShots = shots.filter((s) => !/(^|\/)\d*_?menu\./i.test(s.src));
+  const pool = gameplayShots.length >= 2 ? gameplayShots : shots;
+
+  if (pool.length >= 2 && pool[0].aspect === "portrait") {
+    const first = pool[0];
+    const second =
+      pool.find((s, i) => i > 0 && /(ostrog|camp|verdict|workbench|deck|cascade)/i.test(s.src)) || pool[1];
+    return {
+      mode: "pair",
+      items: [first, second].map((s) => ({
+        src: sanitizeUrl(s.src),
+        alt: (s.alt && (s.alt[lang] || s.alt.ru)) || loc.title
+      }))
+    };
+  }
+
+  return {
+    mode: "single",
+    items: [
+      {
+        src: getProjectCover(project, lang),
+        alt: loc.coverAlt || loc.title
+      }
+    ]
+  };
+}
+
 function renderCatalogCard(project, site, lang, bucket) {
-  const t = site.i18n[lang];
+  const isRu = lang === "ru";
   const loc = project[lang];
   const projectUrl = prefixPath(lang, `/projects/${project.slug}/`);
-  const privacyUrl = `/privacy/${project.slug}/`;
   const cover = getProjectCover(project, lang);
-  const statusClass = getStatusClass(project);
   const platformKeys = getPlatformKeys(project).join(" ");
-  const tagsHtml = (loc.tags || [])
-    .slice(0, 4)
-    .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
-    .join("\n              ");
-  const storeButtons = renderStoreButtons(project, lang, true);
-  const storeBadges = renderStoreBadges(project, lang);
-  const cardExtraClass = bucket === "soon" ? " catalog-card-soon" : project.status !== "released" ? " catalog-card-rc" : "";
-  const mediaLinkClass = bucket === "soon" || project.status !== "released" ? "catalog-media-link dev-media-link" : "catalog-media-link";
-  const detailsLabel = bucket === "soon" ? t.buttons.projectPage : t.buttons.details;
+  const shortGenre = getPrimaryGenre(loc.genre);
+  const platformsDisplay = formatPlatformsDisplay(project.platforms, lang);
+  const stores = sortActiveStores(project);
 
-  return `<article class="catalog-card${cardExtraClass}" data-game-card="${escapeHtml(project.slug)}" data-bucket="${escapeHtml(bucket)}" data-platforms="${escapeHtml(platformKeys)}">
-          <div class="catalog-media">
-            <a class="${mediaLinkClass}" href="${escapeHtml(projectUrl)}" aria-label="${escapeHtml(loc.title)}">
-              <img src="${escapeHtml(cover)}" alt="${escapeHtml(loc.coverAlt || loc.title)}" width="1024" height="500" loading="lazy">
-            </a>
-          </div>
+  let footHtml;
+  if (stores.length > 0) {
+    const primary = stores[0];
+    const secondaries = stores.slice(1, 3);
+    const primaryLabel = getCardPrimaryCtaText(primary, project, lang);
+    const primaryCls = primary.storeType !== "generic" ? ` card-cta btn-store-${primary.storeType}` : " card-cta";
 
-          <div class="catalog-body">
-            <div class="status-row">
-              <span class="status-pill ${statusClass}">${escapeHtml(loc.statusLabel)}</span>
-              <span class="project-genre">${escapeHtml(loc.genre)}</span>
-            </div>
-            <h3 class="catalog-title"><a href="${escapeHtml(projectUrl)}">${escapeHtml(loc.title)}</a></h3>
-            <p class="catalog-desc">${escapeHtml(loc.shortDesc)}</p>
+    let rightHtml = "";
+    if (secondaries.length > 0) {
+      const secLinks = secondaries
+        .map(
+          (entry) =>
+            `<a class="card-sub-link" href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(entry.storeType)}">${escapeHtml(getCardSecondaryShortLabel(entry, lang))}</a>`
+        )
+        .join(`<span class="card-sub-sep" aria-hidden="true">·</span>`);
+      rightHtml = `<span class="card-sub-group">${secLinks}</span>`;
+    } else {
+      const badgeShort = formatCardBadgeShort(project, lang);
+      if (badgeShort) {
+        rightHtml = `<span class="card-sub">${escapeHtml(badgeShort)}</span>`;
+      } else {
+        const sizeMatch = ((primary.st.label && (primary.st.label[lang] || primary.st.label.ru)) || "").match(
+          /(~?\d+\s*(?:МБ|MB))/i
+        );
+        if (sizeMatch) {
+          rightHtml = `<span class="card-sub">${escapeHtml(sizeMatch[1].replace(/^~/, ""))}</span>`;
+        }
+      }
+    }
 
-            <div class="tag-list">
-              ${tagsHtml}
-            </div>
+    footHtml = `<a class="${primaryCls.trim()}" href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(primary.storeType)}"><span>${escapeHtml(primaryLabel)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+              ${rightHtml}`;
+  } else {
+    const badgeShort = formatCardBadgeShort(project, lang) || (isRu ? "Скоро" : "Coming soon");
+    footHtml = `<a class="card-cta" href="${escapeHtml(projectUrl)}"><span>${escapeHtml(isRu ? "Страница игры" : "Game Page")}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+              <span class="card-sub">${escapeHtml(badgeShort)}</span>`;
+  }
 
-            <div class="catalog-footer">
-              <div class="store-actions">
-                ${storeButtons}
-                <a class="btn btn-secondary btn-sm" href="${escapeHtml(projectUrl)}">${escapeHtml(detailsLabel)}</a>
-                <a class="btn btn-ghost btn-sm" href="${escapeHtml(privacyUrl)}">${escapeHtml(t.buttons.privacyShort)}</a>
-              </div>
-              ${storeBadges}
-              ${loc.storesNote ? `<p class="store-footnote">${escapeHtml(loc.storesNote)}</p>` : ""}
+  return `<article class="card${bucket === "soon" ? " card-soon" : ""}" data-game-card="${escapeHtml(project.slug)}" data-bucket="${escapeHtml(bucket)}" data-platforms="${escapeHtml(platformKeys)}">
+          <a class="card-shot catalog-media-link" href="${escapeHtml(projectUrl)}" aria-label="${escapeHtml(loc.title)}">
+            <img src="${escapeHtml(cover)}" alt="${escapeHtml(loc.coverAlt || loc.title)}" width="1024" height="500" loading="lazy">
+          </a>
+          <div class="card-body">
+            <p class="meta-line"><span>${escapeHtml(shortGenre)}</span> · <span class="nowrap">${escapeHtml(platformsDisplay)}</span></p>
+            <h3 class="card-title"><a href="${escapeHtml(projectUrl)}">${escapeHtml(loc.title)}</a></h3>
+            <p class="card-desc">${escapeHtml(loc.shortDesc)}</p>
+            <div class="card-foot">
+              ${footHtml}
             </div>
           </div>
         </article>`;
 }
 
+function renderSpotlightSection(spotlight, site, lang) {
+  if (!spotlight) return "";
+  const isRu = lang === "ru";
+  const loc = spotlight[lang];
+  const projectUrl = prefixPath(lang, `/projects/${spotlight.slug}/`);
+  const media = pickSpotlightMedia(spotlight, lang);
+  const shortGenre = getPrimaryGenre(loc.genre);
+  const platformsDisplay = formatPlatformsDisplay(spotlight.platforms, lang);
+  const versionRaw = formatProjectVersion(spotlight.version, lang);
+  const versionDisplay = versionRaw ? (versionRaw.startsWith("v") ? versionRaw : `v${versionRaw}`) : "";
+  const platformKeys = getPlatformKeys(spotlight).join(" ");
+
+  const factsList =
+    Array.isArray(loc.highlights) && loc.highlights.length
+      ? loc.highlights.slice(0, 3)
+      : (loc.features || []).slice(0, 3).map((f) => f.title);
+
+  const factsHtml = factsList.length
+    ? `<ul class="spot-facts">
+              ${factsList.map((item) => `<li>${escapeHtml(item)}</li>`).join("\n              ")}
+            </ul>`
+    : "";
+
+  const storeButtons = renderStoreButtons(spotlight, lang, {
+    compact: false,
+    inlineSublabel: true,
+    showIcons: false
+  });
+  const quietStatus = formatQuietStatusLine(spotlight, lang);
+
+  const mediaItemsHtml = media.items
+    .map(
+      (img) =>
+        `<a class="spot-shot-link" href="${escapeHtml(projectUrl)}" aria-label="${escapeHtml(img.alt)}"><img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="eager"></a>`
+    )
+    .join("\n            ");
+
+  return `    <section class="spotlight" aria-label="${escapeHtml(isRu ? "Главный релиз" : "Featured Release")}">
+      <div class="container">
+        <article class="spotlight-grid" data-game-card="${escapeHtml(spotlight.slug)}" data-bucket="spotlight" data-platforms="${escapeHtml(platformKeys)}">
+          <div class="spot-media spot-media-${media.mode}">
+            ${mediaItemsHtml}
+          </div>
+          <div class="spot-body">
+            <div>
+              <p class="meta-line"><b>${escapeHtml(isRu ? "Флагман" : "Featured")}</b> · ${escapeHtml(shortGenre)} · <span class="nowrap">${escapeHtml(platformsDisplay)}${versionDisplay ? ` · ${escapeHtml(versionDisplay)}` : ""}</span></p>
+              <h2 class="spot-title"><a href="${escapeHtml(projectUrl)}">${escapeHtml(loc.title)}</a></h2>
+              <p class="spot-desc">${escapeHtml(loc.shortDesc)}</p>
+              ${factsHtml}
+            </div>
+            <div>
+              <div class="actions">
+                ${storeButtons}
+                <a class="btn btn-link" href="${escapeHtml(projectUrl)}"><span>${escapeHtml(isRu ? "Страница игры" : "Game Page")}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+              </div>
+              ${quietStatus ? `<p class="quiet-status">${escapeHtml(quietStatus)}</p>` : ""}
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>`;
+}
+
 function renderHomePage(site, projects, lang) {
   const t = site.i18n[lang];
+  const isRu = lang === "ru";
   const filterLabels = t.filter || {
-    ariaLabel: "Filter by platform",
-    all: "All",
+    ariaLabel: isRu ? "Фильтр игр по платформам" : "Filter games by platform",
+    all: isRu ? "Все" : "All",
     android: "Android",
-    pc: "PC",
-    web: "Web",
-    showingPrefix: "Showing",
-    ofWord: "of"
+    pc: isRu ? "ПК" : "PC",
+    web: isRu ? "Браузер" : "Browser"
   };
+
   const available = projects.filter(hasActiveDownloads);
   const comingSoon = projects.filter((p) => !hasActiveDownloads(p));
-  const flagships = available.filter((p) => p.flagship === true);
-  const catalogAvailable = available.filter((p) => p.flagship !== true);
+  const spotlight =
+    available.find((p) => p.featured === true) ||
+    available.find((p) => p.flagship === true) ||
+    available[0] ||
+    null;
+
+  const catalogRemaining = available.filter((p) => !spotlight || p.slug !== spotlight.slug);
+  const desktopMobileCatalog = catalogRemaining.filter((p) => {
+    const keys = getPlatformKeys(p);
+    return keys.includes("android") || keys.includes("pc");
+  });
+  const webCatalog = catalogRemaining.filter((p) => {
+    const keys = getPlatformKeys(p);
+    return !keys.includes("android") && !keys.includes("pc") && keys.includes("web");
+  });
+
   const safeTelegram = sanitizeUrl(site.telegramUrl);
 
-  const countByPlatform = (key) =>
+  const countCatalogByPlatform = (key) =>
     key === "all"
-      ? projects.length
-      : projects.filter((p) => getPlatformKeys(p).includes(key)).length;
+      ? catalogRemaining.length + comingSoon.length
+      : [...catalogRemaining, ...comingSoon].filter((p) => getPlatformKeys(p).includes(key)).length;
 
   const filterDefs = [
     { key: "all", label: filterLabels.all },
     { key: "android", label: filterLabels.android },
     { key: "pc", label: filterLabels.pc },
-    { key: "web", label: filterLabels.web }
-  ].filter((item) => item.key === "all" || countByPlatform(item.key) > 0);
+    { key: "web", label: isRu ? (filterLabels.web === "Web" ? "Браузер" : filterLabels.web) : filterLabels.web === "Web" ? "Browser" : filterLabels.web }
+  ].filter((item) => item.key === "all" || countCatalogByPlatform(item.key) > 0);
 
-  const filterButtonsHtml = filterDefs
+  const filterTabsHtml = filterDefs
     .map((item) => {
       const isActive = item.key === "all";
-      const count = countByPlatform(item.key);
-      return `<button type="button" class="platform-filter-btn${isActive ? " is-active" : ""}" data-platform-filter="${escapeHtml(item.key)}" aria-pressed="${isActive ? "true" : "false"}">
-              <span>${escapeHtml(item.label)}</span>
-              <span class="platform-filter-count">${count}</span>
-            </button>`;
+      return `<button type="button" class="tab-btn${isActive ? " is-active" : ""}" data-platform-filter="${escapeHtml(item.key)}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(item.label)}</button>`;
     })
     .join("\n            ");
 
-  const flagshipCardsHtml = flagships
-    .map((project) => {
-      const loc = project[lang];
-      const projectUrl = prefixPath(lang, `/projects/${project.slug}/`);
-      const privacyUrl = `/privacy/${project.slug}/`;
-      const cover = getProjectCover(project, lang);
-      const platformKeys = getPlatformKeys(project).join(" ");
-      const tagsHtml = (loc.tags || [])
-        .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
-        .join("\n              ");
-      const storeButtons = renderStoreButtons(project, lang, true);
-      const storeBadges = renderStoreBadges(project, lang);
-
-      return `<article class="release-card release-card-flagship" data-game-card="${escapeHtml(project.slug)}" data-bucket="flagship" data-platforms="${escapeHtml(platformKeys)}">
-          <div class="release-media">
-            <a href="${escapeHtml(projectUrl)}" aria-label="${escapeHtml(loc.title)}">
-              <img src="${escapeHtml(cover)}" alt="${escapeHtml(loc.coverAlt || loc.title)}" width="1024" height="500">
-            </a>
-          </div>
-
-          <div class="release-body">
-            <div class="status-row">
-              <span class="status-pill ${getStatusClass(project)}">${escapeHtml(loc.statusLabel)}</span>
-              <span class="project-genre">${escapeHtml(loc.genre)}</span>
-            </div>
-            <h3 class="project-title"><a href="${escapeHtml(projectUrl)}">${escapeHtml(loc.title)}</a></h3>
-            <p class="project-desc">${escapeHtml(loc.shortDesc)}</p>
-
-            <div class="tag-list">
-              ${tagsHtml}
-            </div>
-
-            <div class="store-actions">
-              ${storeButtons}
-              <a class="btn btn-secondary btn-sm" href="${escapeHtml(projectUrl)}">${escapeHtml(t.buttons.details)}</a>
-              <a class="btn btn-ghost btn-sm" href="${escapeHtml(privacyUrl)}">${escapeHtml(t.buttons.privacyShort)}</a>
-            </div>
-            ${storeBadges}
-            ${loc.storesNote ? `<p class="store-footnote">${escapeHtml(loc.storesNote)}</p>` : ""}
-          </div>
-        </article>`;
-    })
+  const desktopMobileHtml = desktopMobileCatalog
+    .map((project) => renderCatalogCard(project, site, lang, "desktop"))
     .join("\n");
 
-  const catalogAvailableHtml = catalogAvailable
-    .map((project) => renderCatalogCard(project, site, lang, "catalog"))
+  const webCatalogHtml = webCatalog
+    .map((project) => renderCatalogCard(project, site, lang, "web"))
     .join("\n");
 
   const comingSoonHtml = comingSoon
     .map((project) => renderCatalogCard(project, site, lang, "soon"))
     .join("\n");
 
-  const pillarsHtml = t.pillars
-    .map(
-      (pillar) => `<div class="pillar-card">
-            <div class="pillar-icon" aria-hidden="true">
-              ${renderPillarIcon(pillar.icon)}
-            </div>
-            <h3 class="pillar-title">${escapeHtml(pillar.title)}</h3>
-            <p class="pillar-text">${escapeHtml(pillar.text)}</p>
-          </div>`
-    )
+  const heroTitleFull = t.hero.titleAccent
+    ? `${t.hero.titleMain} ${t.hero.titleAccent}`
+    : t.hero.titleMain;
+
+  const pillarsHtml = (t.pillars || [])
+    .map((pillar, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      return `<article class="manifesto-item">
+            <span class="manifesto-num" aria-hidden="true">${num}</span>
+            <h3 class="manifesto-title">${escapeHtml(pillar.title)}</h3>
+            <p class="manifesto-text">${escapeHtml(pillar.text)}</p>
+          </article>`;
+    })
     .join("\n");
 
   const legalLinksHtml = projects
@@ -383,103 +643,69 @@ function renderHomePage(site, projects, lang) {
       const loc = project[lang];
       const pathStr = `/privacy/${project.slug}/`;
       return `<a class="legal-link" href="${escapeHtml(pathStr)}">
-                <span>${escapeHtml(loc.title)} — Privacy Policy</span>
+                <span>${escapeHtml(loc.title)}</span>
                 <code>${escapeHtml(pathStr)}</code>
               </a>`;
     })
     .join("\n");
 
-  const trustHtml = t.hero.trust
-    .map(
-      (item) =>
-        `<span class="trust-item"><span class="trust-dot"></span><span>${escapeHtml(item)}</span></span>`
-    )
-    .join("\n            ");
-
   const telegramBtn = safeTelegram
-    ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(safeTelegram)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.buttons.telegram)}</a>`
+    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeTelegram)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.buttons.telegram)}</a>`
     : "";
 
-  return `    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <svg class="eyebrow-star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0L9.9 6.1L16 8L9.9 9.9L8 16L6.1 9.9L0 8L6.1 6.1L8 0Z"/>
-            </svg>
-            <span>${escapeHtml(t.hero.eyebrow)}</span>
-          </div>
-
-          <h1 class="hero-title">
-            ${escapeHtml(t.hero.titleMain)}<br><span class="accent-text">${escapeHtml(t.hero.titleAccent)}</span>
-          </h1>
-
-          <p class="hero-lead">${escapeHtml(t.hero.lead)}</p>
-
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#releases">${escapeHtml(t.hero.ctaPrimary)}</a>
-            <a class="btn btn-secondary" href="#contacts">${escapeHtml(t.hero.ctaSecondary)}</a>
-          </div>
-
-          <div class="hero-trust-row">
-            ${trustHtml}
-          </div>
+  return `    <section class="studio-hero">
+      <div class="container studio-strip">
+        <div>
+          <p class="kicker">${escapeHtml(t.hero.eyebrow)}</p>
+          <h1 class="studio-title">${escapeHtml(heroTitleFull)}</h1>
         </div>
-
-        <div class="hero-emblem-card">
-          <div class="hero-emblem-frame">
-            <img src="${escapeHtml(sanitizeUrl(site.brandAssets.logo512))}" alt="${escapeHtml(t.hero.emblemAlt)}" width="512" height="512">
-          </div>
-          <div class="hero-emblem-caption">
-            <span>${escapeHtml(t.hero.emblemLeft)}</span>
-            <span>${escapeHtml(t.hero.emblemRight)}</span>
-          </div>
-        </div>
+        <p class="studio-lead">${escapeHtml(t.hero.lead)}</p>
       </div>
     </section>
 
-    <section class="section" id="releases">
+${renderSpotlightSection(spotlight, site, lang)}
+
+    <section class="catalog" id="releases">
       <div class="container">
-        <div class="platform-filter-bar">
-          <div class="platform-filter-group" role="group" aria-label="${escapeHtml(filterLabels.ariaLabel)}">
-            ${filterButtonsHtml}
-          </div>
-          <div class="platform-filter-status" id="platformFilterStatus" aria-live="polite" data-showing-prefix="${escapeHtml(filterLabels.showingPrefix)}" data-of-word="${escapeHtml(filterLabels.ofWord)}">
-            ${escapeHtml(`${filterLabels.showingPrefix} ${projects.length} ${filterLabels.ofWord} ${projects.length}`)}
+        <div class="sec-head">
+          <h2>${escapeHtml(isRu ? "Каталог релизов" : "Release Catalog")}</h2>
+          <div class="platform-tabs" role="group" aria-label="${escapeHtml(filterLabels.ariaLabel)}">
+            ${filterTabsHtml}
           </div>
         </div>
 
-        <div class="releases-content" id="releasesContent">
-          <div class="section-head">
-            <div>
-              <div class="section-eyebrow">${escapeHtml(t.sections.releasesEyebrow)}</div>
-              <h2 class="section-title">${escapeHtml(t.sections.releasesTitle)}</h2>
+        <div id="releasesContent">
+          <div class="catalog-shelf" id="shelfDesktopMobile">
+            <div class="shelf-head">
+              <h3>${escapeHtml(isRu ? "Android и ПК" : "Android & PC")}</h3>
+              <span class="shelf-meta">${escapeHtml(isRu ? "Офлайн-игры · сторы и прямые сборки" : "Offline titles · official stores & direct builds")}</span>
             </div>
-            <p class="section-note">${escapeHtml(t.sections.releasesNote)}</p>
+            <div class="grid-3" id="catalogDesktopGrid">
+              ${desktopMobileHtml}
+            </div>
           </div>
 
-          <div class="flagships-stack" id="flagshipsStack">
-            ${flagshipCardsHtml}
-          </div>
-
-          <div class="catalog-grid" id="catalogAvailableGrid">
-            ${catalogAvailableHtml}
+          <div class="catalog-shelf" id="shelfWeb">
+            <div class="shelf-head">
+              <h3>${escapeHtml(isRu ? "Браузер (HTML5)" : "Browser (HTML5)")}</h3>
+              <span class="shelf-meta">${escapeHtml(isRu ? "Запуск в один клик без установки" : "Instant play in browser")}</span>
+            </div>
+            <div class="grid-3" id="catalogWebGrid">
+              ${webCatalogHtml}
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="in-dev">
+    <section class="section section-soon" id="in-dev">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(t.sections.inDevEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(t.sections.inDevTitle)}</h2>
-          </div>
-          <p class="section-note">${escapeHtml(t.sections.inDevNote)}</p>
+        <div class="sec-head">
+          <h2>${escapeHtml(t.sections.inDevTitle)}</h2>
+          <p class="sec-note">${escapeHtml(t.sections.inDevNote)}</p>
         </div>
 
-        <div class="catalog-grid" id="comingSoonGrid">
+        <div class="soon-grid" id="comingSoonGrid">
           ${comingSoonHtml}
         </div>
       </div>
@@ -487,14 +713,11 @@ function renderHomePage(site, projects, lang) {
 
     <section class="section" id="studio">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(t.sections.studioEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(t.sections.studioTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(t.sections.studioTitle)}</h2>
         </div>
 
-        <div class="pillars-grid">
+        <div class="manifesto-grid">
           ${pillarsHtml}
         </div>
       </div>
@@ -504,13 +727,13 @@ function renderHomePage(site, projects, lang) {
       <div class="container">
         <div class="contact-strip" id="legal">
           <div>
-            <div class="section-eyebrow">${escapeHtml(t.sections.contactsEyebrow)}</div>
+            <p class="kicker">${escapeHtml(t.sections.contactsEyebrow)}</p>
             <h2 class="contact-title">${escapeHtml(t.sections.contactsTitle)}</h2>
             <p class="contact-sub">${escapeHtml(t.sections.contactsSub)}</p>
             <div class="email-pill-group">
               <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
               <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
-              <a class="btn btn-ghost btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}">${escapeHtml(t.buttons.pressKit)}</a>
+              <a class="btn btn-secondary btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}">${escapeHtml(t.buttons.pressKit)}</a>
               ${telegramBtn}
             </div>
           </div>
@@ -518,7 +741,7 @@ function renderHomePage(site, projects, lang) {
           <div class="legal-quick-box">
             <div class="legal-quick-title">${escapeHtml(t.sections.legalTitle)}</div>
             <div class="legal-links">
-              <a class="legal-link" href="/privacy/">
+              <a class="legal-link legal-link-primary" href="/privacy/">
                 <span>${escapeHtml(t.sections.legalStudio)}</span>
                 <code>/privacy/</code>
               </a>
@@ -539,12 +762,17 @@ function renderProjectPage(site, project, lang) {
   const cover = getProjectCover(project, lang);
   const statusClass = getStatusClass(project);
 
-  const tagsHtml = (loc.tags || [])
-    .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
-    .join("\n            ");
+  const tagsLineHtml = (loc.tags || []).length
+    ? `<p class="project-tags-line">${(loc.tags || []).map((tag) => escapeHtml(tag)).join(" · ")}</p>`
+    : "";
 
-  const storeButtons = renderStoreButtons(project, lang, false);
-  const storeBadges = renderStoreBadges(project, lang);
+  const storeButtons = renderStoreButtons(project, lang, {
+    compact: false,
+    inlineSublabel: false,
+    showIcons: true
+  });
+  const activeBadges = getActiveStoreBadges(project, lang);
+  const storeStatusesHtml = renderProjectStoreStatuses(project, lang);
 
   const longDescHtml = (loc.longDesc || [])
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
@@ -552,7 +780,7 @@ function renderProjectPage(site, project, lang) {
 
   const featuresHtml = (loc.features || [])
     .map(
-      (feat) => `<article class="feature-card">
+      (feat) => `<article class="feature-item">
             <h3 class="feature-title">${escapeHtml(feat.title)}</h3>
             <p class="feature-text">${escapeHtml(feat.text)}</p>
           </article>`
@@ -579,10 +807,10 @@ function renderProjectPage(site, project, lang) {
 
   const specsHtml = (loc.systemRequirements || [])
     .map(
-      (spec) => `<li class="spec-row">
-              <span class="spec-label">${escapeHtml(spec.label)}</span>
-              <span class="spec-value">${escapeHtml(spec.value)}</span>
-            </li>`
+      (spec) => `<div class="spec-row">
+              <dt class="spec-label">${escapeHtml(spec.label)}</dt>
+              <dd class="spec-value">${escapeHtml(spec.value)}</dd>
+            </div>`
     )
     .join("\n");
 
@@ -606,46 +834,40 @@ function renderProjectPage(site, project, lang) {
       <div class="container">
         <div class="project-hero-card">
           <div class="project-cover-frame">
-            <img src="${escapeHtml(cover)}" alt="${escapeHtml(loc.coverAlt || loc.title)}">
+            <img src="${escapeHtml(cover)}" alt="${escapeHtml(loc.coverAlt || loc.title)}" width="1024" height="500">
           </div>
 
-          <div>
-            <div class="status-row">
-              <span class="status-pill ${statusClass}">${escapeHtml(loc.statusLabel)}</span>
-              <span class="project-genre">${escapeHtml(loc.genre)}</span>
-            </div>
+          <div class="project-hero-body">
+            <p class="meta-line"><b class="${statusClass}">${escapeHtml(loc.statusLabel)}</b> · ${escapeHtml(loc.genre)}</p>
             <h1 class="project-hero-title">${escapeHtml(loc.fullTitle || loc.title)}</h1>
             <p class="project-desc">${escapeHtml(loc.shortDesc)}</p>
-
-            <div class="tag-list">
-              ${tagsHtml}
-            </div>
+            ${tagsLineHtml}
 
             <div class="store-actions">
               ${storeButtons}
-              <a class="btn btn-secondary" href="${escapeHtml(privacyUrl)}">${escapeHtml(t.buttons.privacyShort)}</a>
+              <a class="btn btn-link" href="${escapeHtml(privacyUrl)}"><span>${escapeHtml(t.buttons.privacyShort)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
             </div>
-            ${storeBadges}
-            ${loc.storesNote ? `<p class="store-footnote">${escapeHtml(loc.storesNote)}</p>` : ""}
+            ${storeStatusesHtml}
+            ${!activeBadges.length && loc.storesNote ? `<p class="quiet-status">${escapeHtml(loc.storesNote)}</p>` : ""}
           </div>
         </div>
 
         <div class="project-meta-strip">
-          <div class="meta-tile">
-            <div class="meta-tile-label">${escapeHtml(pp.versionLabel)}</div>
-            <div class="meta-tile-value">${escapeHtml(versionText)}</div>
+          <div class="meta-cell">
+            <div class="meta-cell-label">${escapeHtml(pp.versionLabel)}</div>
+            <div class="meta-cell-value">${escapeHtml(versionText)}</div>
           </div>
-          <div class="meta-tile">
-            <div class="meta-tile-label">${escapeHtml(pp.platformsLabel)}</div>
-            <div class="meta-tile-value">${escapeHtml((project.platforms || []).join(" · "))}</div>
+          <div class="meta-cell">
+            <div class="meta-cell-label">${escapeHtml(pp.platformsLabel)}</div>
+            <div class="meta-cell-value">${escapeHtml((project.platforms || []).join(" · "))}</div>
           </div>
-          <div class="meta-tile">
-            <div class="meta-tile-label">${escapeHtml(pp.ageLabel)}</div>
-            <div class="meta-tile-value">${escapeHtml(project.ageRating)}</div>
+          <div class="meta-cell">
+            <div class="meta-cell-label">${escapeHtml(pp.ageLabel)}</div>
+            <div class="meta-cell-value">${escapeHtml(project.ageRating)}</div>
           </div>
-          <div class="meta-tile">
-            <div class="meta-tile-label">${escapeHtml(pp.packageLabel)}</div>
-            <div class="meta-tile-value">${escapeHtml(project.packageId || "—")}</div>
+          <div class="meta-cell">
+            <div class="meta-cell-label">${escapeHtml(pp.packageLabel)}</div>
+            <div class="meta-cell-value">${escapeHtml(project.packageId || "-")}</div>
           </div>
         </div>
       </div>
@@ -653,13 +875,10 @@ function renderProjectPage(site, project, lang) {
 
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(loc.title)}</div>
-            <h2 class="section-title">${escapeHtml(pp.aboutTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pp.aboutTitle)}</h2>
         </div>
-        <div class="prose-panel">
+        <div class="prose-column">
           ${longDescHtml}
         </div>
       </div>
@@ -667,11 +886,8 @@ function renderProjectPage(site, project, lang) {
 
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pp.featuresEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pp.featuresTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pp.featuresTitle)}</h2>
         </div>
         <div class="features-grid">
           ${featuresHtml}
@@ -681,12 +897,9 @@ function renderProjectPage(site, project, lang) {
 
     <section class="section" id="gallery">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pp.galleryEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pp.galleryTitle)}</h2>
-          </div>
-          <p class="section-note">${escapeHtml(pp.galleryNote)}</p>
+        <div class="sec-head">
+          <h2>${escapeHtml(pp.galleryTitle)}</h2>
+          <p class="sec-note">${escapeHtml(pp.galleryNote)}</p>
         </div>
 
         <div class="${galleryGridClass}">
@@ -697,28 +910,23 @@ function renderProjectPage(site, project, lang) {
 
     <section class="section" id="specs">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pp.specsEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pp.specsTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pp.specsTitle)}</h2>
         </div>
 
         <div class="specs-grid">
-          <div class="spec-card">
-            <ul class="spec-list">
-              ${specsHtml}
-            </ul>
-          </div>
+          <dl class="spec-table">
+            ${specsHtml}
+          </dl>
 
           <div class="privacy-callout">
             <div>
               <h3>${escapeHtml(pp.privacyBoxTitle)}</h3>
               <p>${escapeHtml(privacySummary)}</p>
             </div>
-            <div class="store-actions" style="margin-bottom:0">
+            <div class="actions">
               <a class="btn btn-primary btn-sm" href="${escapeHtml(privacyUrl)}">${escapeHtml(pp.privacyBoxCta)}</a>
-              <a class="btn btn-ghost btn-sm" href="${escapeHtml(homeUrl)}">${escapeHtml(t.buttons.backHome)}</a>
+              <a class="btn btn-link btn-sm" href="${escapeHtml(homeUrl)}"><span>${escapeHtml(t.buttons.backHome)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -833,7 +1041,7 @@ function renderPrivacyIndexPage(site, projects) {
     {
       title: "6. Защита данных детей",
       paragraphs: [
-        "Наши веб-ресурсы и игры не предназначены для сбора персональных данных несовершеннолетних. Мы не осуществляем осознанный сбор персональных сведений детей в возрасте до 13/16 лет (в зависимости от юрисдикции). Если вам стало известно, что ребёнок направил нам письмо с персональными данными, напишите на " + emailLink + " — мы незамедлительно удалим переписку."
+        "Наши веб-ресурсы и игры не предназначены для сбора персональных данных несовершеннолетних. Мы не осуществляем осознанный сбор персональных сведений детей в возрасте до 13/16 лет (в зависимости от юрисдикции). Если вам стало известно, что ребёнок направил нам письмо с персональными данными, напишите на " + emailLink + ", и мы незамедлительно удалим переписку."
       ]
     },
     {
@@ -935,30 +1143,30 @@ function renderPrivacyIndexPage(site, projects) {
 
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">RU + EN · 152-ФЗ / GDPR · velavant.ru/privacy/</div>
+        <p class="kicker">RU + EN · 152-ФЗ / GDPR · velavant.ru/privacy/</p>
         <h1 class="page-title">Политика конфиденциальности · Privacy Policy</h1>
         <p class="page-lead">Официальная двуязычная политика конфиденциальности студии ${escapeHtml(site.brand)} для сайта ${escapeHtml(site.domain)} и магазинов приложений (${escapeHtml(storesText)}).</p>
         <div class="legal-jump-bar">
           <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>
           <a class="btn btn-secondary btn-sm" href="#en">English Version (EN)</a>
-          <a class="btn btn-ghost btn-sm" href="/terms/">Условия использования / Terms</a>
+          <a class="btn btn-link btn-sm" href="/terms/">Условия использования / Terms</a>
         </div>
-        <div class="legal-summary-grid">
-          <div class="legal-meta-pill">
-            <span class="meta-label">Разработчик / Developer</span>
-            <span class="meta-value">${escapeHtml(site.brand)} (${escapeHtml(site.domain)})</span>
+        <div class="project-meta-strip">
+          <div class="meta-cell">
+            <div class="meta-cell-label">Разработчик / Developer</div>
+            <div class="meta-cell-value">${escapeHtml(site.brand)} (${escapeHtml(site.domain)})</div>
           </div>
-          <div class="legal-meta-pill">
-            <span class="meta-label">Сбор данных / Data Collection</span>
-            <span class="meta-value">0 трекеров · 0 cookie · сайт без рекламы</span>
+          <div class="meta-cell">
+            <div class="meta-cell-label">Сбор данных / Data Collection</div>
+            <div class="meta-cell-value">0 трекеров · 0 cookie · без рекламы</div>
           </div>
-          <div class="legal-meta-pill">
-            <span class="meta-label">Редакция / Effective Date</span>
-            <span class="meta-value">${escapeHtml(effectiveRu)} · ${escapeHtml(effectiveEn)}</span>
+          <div class="meta-cell">
+            <div class="meta-cell-label">Редакция / Effective Date</div>
+            <div class="meta-cell-value">${escapeHtml(effectiveRu)} · ${escapeHtml(effectiveEn)}</div>
           </div>
-          <div class="legal-meta-pill">
-            <span class="meta-label">Контакт / Privacy Contact</span>
-            <span class="meta-value"><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></span>
+          <div class="meta-cell">
+            <div class="meta-cell-label">Контакт / Privacy Contact</div>
+            <div class="meta-cell-value"><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></div>
           </div>
         </div>
       </div>
@@ -1045,7 +1253,7 @@ function renderProjectPrivacyPage(site, project) {
   const dataDeclarationRu = [
     priv.collectsData === false
       ? hasPlatformSdkOrAds
-        ? "Персональные данные на серверах Velavant: <strong>не собираются</strong> (технические и рекламные идентификаторы могут обрабатываться исключительно официальным SDK площадки — см. раздел 5)."
+        ? "Персональные данные на серверах Velavant: <strong>не собираются</strong> (технические и рекламные идентификаторы могут обрабатываться исключительно официальным SDK площадки, см. раздел 5)."
         : "Персональные данные (имя, телефон, почта, геолокация, контакты, рекламный ID): <strong>не собираются</strong>."
       : "Обработка данных ограничена минимумом, необходимым для работы функций приложения.",
     priv.hasAccounts === false
@@ -1065,7 +1273,7 @@ function renderProjectPrivacyPage(site, project) {
   const dataDeclarationEn = [
     priv.collectsData === false
       ? hasPlatformSdkOrAds
-        ? "Personal data on Velavant servers: <strong>not collected</strong> (technical and advertising identifiers may be processed solely by the official host platform SDK — see Section 5)."
+        ? "Personal data on Velavant servers: <strong>not collected</strong> (technical and advertising identifiers may be processed solely by the official host platform SDK; see Section 5)."
         : "Personal data (name, phone, email, location, contacts, advertising ID): <strong>not collected</strong>."
       : "Data handling is strictly limited to core functionality.",
     priv.hasAccounts === false
@@ -1209,30 +1417,30 @@ function renderProjectPrivacyPage(site, project) {
 
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">RU + EN · 152-ФЗ / GDPR · /privacy/${escapeHtml(project.slug)}/</div>
-        <h1 class="page-title">${escapeHtml(privacyHeadingTitle)} — Privacy Policy</h1>
+        <p class="kicker">RU + EN · 152-ФЗ / GDPR · /privacy/${escapeHtml(project.slug)}/</p>
+        <h1 class="page-title">${escapeHtml(privacyHeadingTitle)} · Privacy Policy</h1>
         <p class="page-lead">Официальная двуязычная политика конфиденциальности для магазинов приложений (${escapeHtml(storesList)}).</p>
         <div class="legal-jump-bar">
           <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>
           <a class="btn btn-secondary btn-sm" href="#en">English Version (EN)</a>
-          <a class="btn btn-ghost btn-sm" href="/privacy/">Общая политика / Studio Policy</a>
+          <a class="btn btn-link btn-sm" href="/privacy/">Общая политика / Studio Policy</a>
         </div>
-        <div class="legal-summary-grid">
-          <div class="legal-meta-pill">
-            <span class="meta-label">Package ID</span>
-            <span class="meta-value"><code>${escapeHtml(pkg)}</code></span>
+        <div class="project-meta-strip">
+          <div class="meta-cell">
+            <div class="meta-cell-label">Package ID</div>
+            <div class="meta-cell-value"><code>${escapeHtml(pkg)}</code></div>
           </div>
-          <div class="legal-meta-pill">
-            <span class="meta-label">Режим / Data Safety</span>
-            <span class="meta-value">${escapeHtml(modeSummaryRu)} · ${escapeHtml(modeSummaryEn)}</span>
+          <div class="meta-cell">
+            <div class="meta-cell-label">Режим / Data Safety</div>
+            <div class="meta-cell-value">${escapeHtml(modeSummaryRu)} · ${escapeHtml(modeSummaryEn)}</div>
           </div>
-          <div class="legal-meta-pill">
-            <span class="meta-label">Возраст / Age · Редакция</span>
-            <span class="meta-value">${escapeHtml(age)} · ${escapeHtml(effectiveRu)}</span>
+          <div class="meta-cell">
+            <div class="meta-cell-label">Возраст / Age · Редакция</div>
+            <div class="meta-cell-value">${escapeHtml(age)} · ${escapeHtml(effectiveRu)}</div>
           </div>
-          <div class="legal-meta-pill">
-            <span class="meta-label">Разработчик / Contact</span>
-            <span class="meta-value">${escapeHtml(site.brand)} · <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></span>
+          <div class="meta-cell">
+            <div class="meta-cell-label">Разработчик / Contact</div>
+            <div class="meta-cell-value">${escapeHtml(site.brand)} · <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></div>
           </div>
         </div>
       </div>
@@ -1258,11 +1466,11 @@ function renderProjectPrivacyPage(site, project) {
           </article>
         </div>
 
-        <div class="store-actions" style="margin-top:24px">
+        <div class="actions" style="margin-top:24px">
           <a class="btn btn-secondary btn-sm" href="/projects/${escapeHtml(project.slug)}/">${escapeHtml(project.ru.title)} (RU)</a>
           <a class="btn btn-secondary btn-sm" href="/en/projects/${escapeHtml(project.slug)}/">${escapeHtml(project.en.title)} (EN)</a>
-          <a class="btn btn-ghost btn-sm" href="/privacy/">Все политики / All Policies</a>
-          <a class="btn btn-ghost btn-sm" href="/terms/">Условия / Terms</a>
+          <a class="btn btn-link btn-sm" href="/privacy/">Все политики / All Policies</a>
+          <a class="btn btn-link btn-sm" href="/terms/">Условия / Terms</a>
         </div>
       </div>
     </section>`;
@@ -1387,7 +1595,7 @@ function renderTermsPage(site, projects) {
     .map((p) => {
       const pathStr = `/privacy/${p.slug}/`;
       return `<a class="legal-link" href="${escapeHtml(pathStr)}">
-              <span>${escapeHtml(p.ru.title)} / ${escapeHtml(p.en.title)} — Privacy Policy</span>
+              <span>${escapeHtml(p.ru.title)} / ${escapeHtml(p.en.title)} · Privacy Policy</span>
               <code>${escapeHtml(pathStr)}</code>
             </a>`;
     })
@@ -1395,13 +1603,13 @@ function renderTermsPage(site, projects) {
 
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">RU + EN · velavant.ru/terms/</div>
+        <p class="kicker">RU + EN · velavant.ru/terms/</p>
         <h1 class="page-title">Условия использования · Terms of Use</h1>
         <p class="page-lead">Правила использования сайта ${escapeHtml(site.domain)}, игр студии ${escapeHtml(site.brand)} и официальных материалов пресс-кита.</p>
         <div class="legal-jump-bar">
           <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>
           <a class="btn btn-secondary btn-sm" href="#en">English Version (EN)</a>
-          <a class="btn btn-ghost btn-sm" href="/privacy/">Политика конфиденциальности / Privacy</a>
+          <a class="btn btn-link btn-sm" href="/privacy/">Политика конфиденциальности / Privacy</a>
         </div>
       </div>
     </section>
@@ -1454,7 +1662,7 @@ function renderSupportPage(site, projects, lang) {
     .map((p) => {
       const pathStr = `/privacy/${p.slug}/`;
       return `<a class="legal-link" href="${escapeHtml(pathStr)}">
-              <span>${escapeHtml(p[lang].title)} — Privacy Policy</span>
+              <span>${escapeHtml(p[lang].title)} · Privacy Policy</span>
               <code>${escapeHtml(pathStr)}</code>
             </a>`;
     })
@@ -1486,7 +1694,7 @@ function renderSupportPage(site, projects, lang) {
 
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">${escapeHtml(t.nav.support)} · ${escapeHtml(site.domain)}</div>
+        <p class="kicker">${escapeHtml(t.nav.support)} · ${escapeHtml(site.domain)}</p>
         <h1 class="page-title">${escapeHtml(t.sections.contactsTitle)}</h1>
         <p class="page-lead">${escapeHtml(t.sections.contactsSub)}</p>
       </div>
@@ -1500,8 +1708,8 @@ function renderSupportPage(site, projects, lang) {
             <p class="contact-sub">${escapeHtml(sp.directSub)}</p>
             <div class="email-pill-group">
               <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
               <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}">${escapeHtml(t.buttons.writeEmail)}</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
               ${telegramUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(telegramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.buttons.telegram)}</a>` : ""}
             </div>
           </div>
@@ -1510,7 +1718,7 @@ function renderSupportPage(site, projects, lang) {
             <div class="legal-quick-title">${escapeHtml(sp.moderationTitle)}</div>
             <p class="moderation-note">${escapeHtml(sp.moderationText)}</p>
             <div class="legal-links">
-              <a class="legal-link" href="/privacy/">
+              <a class="legal-link legal-link-primary" href="/privacy/">
                 <span>${escapeHtml(t.sections.legalStudio)}</span>
                 <code>/privacy/</code>
               </a>
@@ -1527,32 +1735,26 @@ function renderSupportPage(site, projects, lang) {
 
     <section class="section" id="bug-report">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(sp.bugEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(sp.bugTitle)}</h2>
-          </div>
-          <div class="section-note">${escapeHtml(sp.bugNote)}</div>
+        <div class="sec-head">
+          <h2>${escapeHtml(sp.bugTitle)}</h2>
+          <p class="sec-note">${escapeHtml(sp.bugNote)}</p>
         </div>
 
         <div class="steps-grid">
           ${bugStepsHtml}
         </div>
 
-        <div class="store-actions" style="margin-top:22px;margin-bottom:0">
+        <div class="actions" style="margin-top:22px">
           <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}">${escapeHtml(sp.bugTemplateCta)}</a>
-          <a class="btn btn-ghost btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}">${escapeHtml(t.buttons.pressKit)}</a>
+          <a class="btn btn-link btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}"><span>${escapeHtml(t.buttons.pressKit)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(sp.faqEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(sp.faqTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(sp.faqTitle)}</h2>
         </div>
 
         <div class="faq-list">
@@ -1576,8 +1778,8 @@ function renderPressPage(site, projects, lang) {
   const factsHtml = pr.facts
     .map(
       (f) => `<div class="fact-row">
-            <span class="spec-label">${escapeHtml(f.label)}</span>
-            <span class="spec-value">${escapeHtml(f.value)}</span>
+            <dt class="fact-label">${escapeHtml(f.label)}</dt>
+            <dd class="fact-value">${escapeHtml(f.value)}</dd>
           </div>`
     )
     .join("\n");
@@ -1594,19 +1796,14 @@ function renderPressPage(site, projects, lang) {
     )
     .join("\n");
 
-  const swatchesHtml = (site.brandPalette || [])
-    .map((sw) => {
-      const role = isRu ? sw.roleRu : sw.roleEn;
-      return `<button type="button" class="swatch-card" data-copy-text="${escapeHtml(sw.hex)}" data-copied-text="${escapeHtml(`${pr.hexCopied}: ${sw.hex}`)}">
-            <span class="swatch-color" style="background:${escapeHtml(sw.hex)}" aria-hidden="true"></span>
-            <span class="swatch-meta">
-              <strong>${escapeHtml(sw.name)}</strong>
-              <code>${escapeHtml(sw.hex)}</code>
-              <span class="swatch-role">${escapeHtml(role)}</span>
-            </span>
-          </button>`;
-    })
-    .join("\n");
+  const paletteInlineHtml = (site.brandPalette || [])
+    .map(
+      (sw) => `<button type="button" class="palette-chip" data-copy-text="${escapeHtml(sw.hex)}" data-copied-text="${escapeHtml(`${pr.hexCopied}: ${sw.hex}`)}" title="${escapeHtml(`${sw.name} (${sw.hex})`)}">
+            <span class="palette-chip-dot" style="background:${escapeHtml(sw.hex)}" aria-hidden="true"></span>
+            <code>${escapeHtml(sw.hex)}</code>
+          </button>`
+    )
+    .join("\n          ");
 
   let lightboxCounter = 0;
   const allShots = [];
@@ -1622,10 +1819,10 @@ function renderPressPage(site, projects, lang) {
           const alt = (shot.alt && (shot.alt[lang] || shot.alt.ru)) || loc.title;
           const caption = (shot.caption && (shot.caption[lang] || shot.caption.ru)) || alt;
           allShots.push({ src: safeSrc, alt, caption });
-          return `<button type="button" class="gallery-card" data-lightbox-index="${idx}" data-src="${escapeHtml(safeSrc)}" data-alt="${escapeHtml(alt)}" data-caption="${escapeHtml(`${loc.title} — ${caption}`)}" aria-label="${escapeHtml(`${t.buttons.openFull}: ${caption}`)}">
-                  <div class="gallery-thumb">
+          return `<button type="button" class="gallery-card" data-lightbox-index="${idx}" data-src="${escapeHtml(safeSrc)}" data-alt="${escapeHtml(alt)}" data-caption="${escapeHtml(`${loc.title} · ${caption}`)}" aria-label="${escapeHtml(`${t.buttons.openFull}: ${caption}`)}">
+                  <span class="gallery-thumb">
                     <img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(alt)}" loading="lazy">
-                  </div>
+                  </span>
                   <span class="gallery-caption">${escapeHtml(caption)}</span>
                 </button>`;
         })
@@ -1634,19 +1831,15 @@ function renderPressPage(site, projects, lang) {
       return `<article class="press-project-card">
             <div class="press-project-head">
               <div>
-                <div class="status-pill ${getStatusClass(p)}">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  ${escapeHtml(loc.statusLabel)}
-                </div>
+                <p class="meta-line"><b class="${getStatusClass(p)}">${escapeHtml(loc.statusLabel)}</b> · ${escapeHtml(loc.genre)} · <code>${escapeHtml(p.packageId || p.slug)}</code></p>
                 <h3 class="press-project-title">${escapeHtml(loc.fullTitle || loc.title)}</h3>
-                <p class="game-genre">${escapeHtml(loc.genre)} · <code>${escapeHtml(p.packageId || p.slug)}</code></p>
               </div>
-              <div class="store-actions" style="margin-bottom:0">
+              <div class="actions">
                 <a class="btn btn-secondary btn-sm" href="${escapeHtml(prefixPath(lang, `/projects/${p.slug}/`))}">${escapeHtml(t.buttons.projectPage)}</a>
-                <a class="btn btn-ghost btn-sm" href="/privacy/${escapeHtml(p.slug)}/">${escapeHtml(t.buttons.privacyShort)}</a>
+                <a class="btn btn-link btn-sm" href="/privacy/${escapeHtml(p.slug)}/">${escapeHtml(t.buttons.privacyShort)}</a>
               </div>
             </div>
-            <p class="game-desc" style="max-width:none">${escapeHtml(loc.shortDesc)}</p>
+            <p class="press-project-desc">${escapeHtml(loc.shortDesc)}</p>
             <div class="press-shots-grid ${isPortrait ? "press-shots-portrait" : "press-shots-landscape"}">
               ${shotsHtml}
             </div>
@@ -1658,39 +1851,33 @@ function renderPressPage(site, projects, lang) {
 
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">${escapeHtml(t.nav.press)} · ${escapeHtml(site.brand)}</div>
+        <p class="kicker">${escapeHtml(t.nav.press)} · ${escapeHtml(site.brand)}</p>
         <h1 class="page-title">${escapeHtml(isRu ? "Пресс-кит Velavant" : "Velavant Press Kit")}</h1>
         <p class="page-lead">${escapeHtml(pr.lead)}</p>
         <div class="legal-jump-bar">
-          <a class="btn btn-primary btn-sm" href="mailto:${escapeHtml(site.email)}?subject=${encodeURIComponent("Press / Media Inquiry — Velavant")}">${escapeHtml(site.email)}</a>
+          <a class="btn btn-primary btn-sm" href="mailto:${escapeHtml(site.email)}?subject=${encodeURIComponent("Press / Media Inquiry · Velavant")}">${escapeHtml(site.email)}</a>
           <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
-          <a class="btn btn-ghost btn-sm" href="#logos">${escapeHtml(pr.logosTitle)}</a>
-          <a class="btn btn-ghost btn-sm" href="#media">${escapeHtml(pr.mediaTitle)}</a>
+          <a class="btn btn-link btn-sm" href="#logos">${escapeHtml(pr.logosTitle)}</a>
+          <a class="btn btn-link btn-sm" href="#media">${escapeHtml(pr.mediaTitle)}</a>
         </div>
       </div>
     </section>
 
     <section class="section" id="facts">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pr.factsEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pr.factsTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pr.factsTitle)}</h2>
         </div>
-        <div class="facts-grid">
+        <dl class="facts-table">
           ${factsHtml}
-        </div>
+        </dl>
       </div>
     </section>
 
     <section class="section" id="boilerplate">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pr.boilerplateEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pr.boilerplateTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pr.boilerplateTitle)}</h2>
         </div>
         <div class="boilerplate-grid">
           <article class="doc-card boilerplate-card">
@@ -1713,42 +1900,27 @@ function renderPressPage(site, projects, lang) {
 
     <section class="section" id="logos">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pr.logosEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pr.logosTitle)}</h2>
-          </div>
-          <div class="section-note">${escapeHtml(pr.logosNote)}</div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pr.logosTitle)}</h2>
+          <p class="sec-note">${escapeHtml(pr.logosNote)}</p>
         </div>
         <div class="brand-kit-grid">
           ${logoCards}
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="palette">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pr.paletteEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pr.paletteTitle)}</h2>
+        <div class="palette-strip" id="palette">
+          <span class="palette-strip-label">${escapeHtml(pr.paletteTitle || "Deep Indigo & Cold Steel")}</span>
+          <div class="palette-strip-chips">
+            ${paletteInlineHtml}
           </div>
-          <div class="section-note">${escapeHtml(pr.paletteNote)}</div>
-        </div>
-        <div class="palette-grid">
-          ${swatchesHtml}
         </div>
       </div>
     </section>
 
     <section class="section" id="media">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">${escapeHtml(pr.mediaEyebrow)}</div>
-            <h2 class="section-title">${escapeHtml(pr.mediaTitle)}</h2>
-          </div>
-          <div class="section-note">${escapeHtml(pr.mediaNote)}</div>
+        <div class="sec-head">
+          <h2>${escapeHtml(pr.mediaTitle)}</h2>
+          <p class="sec-note">${escapeHtml(pr.mediaNote)}</p>
         </div>
         <div class="press-projects-stack">
           ${projectBlocksHtml}
@@ -1809,13 +1981,13 @@ function renderNotFoundPage(site) {
   return `    <section class="section">
       <div class="container">
         <div class="not-found-box">
-          <div class="eyebrow">${escapeHtml(nf.eyebrow)}</div>
+          <p class="kicker">${escapeHtml(nf.eyebrow)}</p>
           <h1 class="page-title">${escapeHtml(nf.heading)}</h1>
           <p class="page-lead" style="margin:0 auto">${escapeHtml(nf.text)}</p>
           <div class="not-found-actions">
             <a class="btn btn-primary btn-sm" href="/">На главную (RU)</a>
             <a class="btn btn-secondary btn-sm" href="/en/">Home (EN)</a>
-            <a class="btn btn-ghost btn-sm" href="/privacy/">Privacy Policy</a>
+            <a class="btn btn-link btn-sm" href="/privacy/">Privacy Policy</a>
           </div>
         </div>
       </div>
@@ -1826,6 +1998,7 @@ module.exports = {
   hasActiveDownloads,
   getPlatformKeys,
   getStatusClass,
+  sortActiveStores,
   renderHomePage,
   renderProjectPage,
   renderPrivacyIndexPage,

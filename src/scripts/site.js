@@ -23,7 +23,7 @@
     });
   });
 
-  // Generic copy text / swatch buttons (press kit copy & HEX palette)
+  // Generic copy text / palette chip buttons
   document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy-text") || "";
@@ -100,7 +100,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 720 && mobileNav.classList.contains("is-open")) {
+      if (window.innerWidth > 860 && mobileNav.classList.contains("is-open")) {
         setMenuOpen(false);
       }
     });
@@ -113,43 +113,41 @@
     });
   }
 
-  // Platform filter on storefront home page
+  // Platform tab filter on storefront catalog shelves
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-platform-filter]"));
-  var gameCards = Array.prototype.slice.call(document.querySelectorAll("[data-game-card]"));
-  if (filterButtons.length && gameCards.length) {
+  var catalogCards = Array.prototype.slice.call(
+    document.querySelectorAll('[data-game-card]:not([data-bucket="spotlight"])')
+  );
+  if (filterButtons.length && catalogCards.length) {
     var releasesSection = document.getElementById("releases");
     var releasesContent = document.getElementById("releasesContent");
-    var flagshipsStack = document.getElementById("flagshipsStack");
-    var catalogAvailableGrid = document.getElementById("catalogAvailableGrid");
+    var shelfDesktopMobile = document.getElementById("shelfDesktopMobile");
+    var shelfWeb = document.getElementById("shelfWeb");
     var inDevSection = document.getElementById("in-dev");
-    var filterStatus = document.getElementById("platformFilterStatus");
-    var totalGames = gameCards.length;
 
     var applyPlatformFilter = function (platform) {
-      var visibleTotal = 0;
-      var visibleFlagships = 0;
-      var visibleCatalog = 0;
+      var visibleDesktop = 0;
+      var visibleWeb = 0;
       var visibleInDev = 0;
 
-      gameCards.forEach(function (card) {
+      catalogCards.forEach(function (card) {
         var raw = (card.getAttribute("data-platforms") || "").trim();
         var list = raw ? raw.split(/\s+/) : [];
         var matches = platform === "all" || list.indexOf(platform) !== -1;
         card.hidden = !matches;
         if (matches) {
-          visibleTotal += 1;
           var bucket = card.getAttribute("data-bucket") || "";
-          if (bucket === "flagship") visibleFlagships += 1;
-          else if (bucket === "catalog") visibleCatalog += 1;
+          if (bucket === "desktop") visibleDesktop += 1;
+          else if (bucket === "web") visibleWeb += 1;
           else if (bucket === "soon") visibleInDev += 1;
         }
       });
 
-      if (flagshipsStack) flagshipsStack.hidden = visibleFlagships === 0;
-      if (catalogAvailableGrid) catalogAvailableGrid.hidden = visibleCatalog === 0;
-      if (releasesContent) releasesContent.hidden = visibleFlagships + visibleCatalog === 0;
+      if (shelfDesktopMobile) shelfDesktopMobile.hidden = visibleDesktop === 0;
+      if (shelfWeb) shelfWeb.hidden = visibleWeb === 0;
+      if (releasesContent) releasesContent.hidden = visibleDesktop + visibleWeb === 0;
       if (releasesSection) {
-        releasesSection.classList.toggle("is-filter-only", visibleFlagships + visibleCatalog === 0);
+        releasesSection.classList.toggle("is-filter-only", visibleDesktop + visibleWeb === 0);
       }
       if (inDevSection) inDevSection.hidden = visibleInDev === 0;
 
@@ -158,12 +156,6 @@
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
-
-      if (filterStatus) {
-        var prefix = filterStatus.getAttribute("data-showing-prefix") || "Показано";
-        var ofWord = filterStatus.getAttribute("data-of-word") || "из";
-        filterStatus.textContent = prefix + " " + String(visibleTotal) + " " + ofWord + " " + String(totalGames);
-      }
     };
 
     filterButtons.forEach(function (btn) {
@@ -173,7 +165,6 @@
       });
     });
 
-    // Ensure anchor navigation to #releases / #in-dev works even if filtered out
     var resetFilterForHash = function (hash) {
       if (hash === "#in-dev" && inDevSection && inDevSection.hidden) {
         applyPlatformFilter("all");

@@ -46,7 +46,7 @@
       "htmlLang": "ru",
       "locale": "ru_RU",
       "siteTitle": "Velavant · Независимая студия разработки игр и приложений",
-      "siteDescription": "Официальный сайт студии Velavant. Атмосферные инди-игры для Android, ПК и Web: Порубежье, Crimson Dossier, Часовой Ларь, Трасса-0, Проба 999, Ночной шлюз-7 и веб-проекты.",
+      "siteDescription": "Официальный сайт независимой студии Velavant: 12 одиночных игр для Android, ПК и браузера. Порубежье, Crimson Dossier, Часовой Ларь, Трасса-0, Лучелом, Проба 999, Ночной шлюз-7 и пять веб-игр.",
       "skipToContent": "Перейти к содержанию",
       "nav": {
         "games": "Доступно сейчас",
@@ -54,7 +54,7 @@
         "studio": "О студии",
         "support": "Поддержка",
         "press": "Пресс-кит",
-        "privacy": "Privacy",
+        "privacy": "Политика",
         "terms": "Условия"
       },
       "aria": {
@@ -69,33 +69,33 @@
         "lightboxNext": "Следующий скриншот"
       },
       "hero": {
-        "eyebrow": "Независимая студия разработки · velavant.ru",
-        "titleMain": "Игры с характером.",
-        "titleAccent": "Без лишнего шума.",
-        "lead": "Создаём атмосферные тактические стратегии, нуарные детективы, тактильные 3D-головоломки и триллеры с выразительным визуальным стилем, выверенным ритмом и честным отношением к игроку. Без pay-to-win, таймеров энергии и агрессивной монетизации.",
-        "ctaPrimary": "Смотреть релизы",
-        "ctaSecondary": "Поддержка и Privacy",
+        "eyebrow": "Студия Velavant · 12 игр для Android, ПК и браузера",
+        "titleMain": "Одиночные игры",
+        "titleAccent": "ручной сборки.",
+        "lead": "Делаем законченные игры для Android, Windows и браузера: ведём дружину сквозь Навь, вскрываем петербургские ларцы 1899 года, держим ночную вахту на орбите и ловим подмены в час пик на ПВЗ. Полные версии без платных побед и таймеров энергии.",
+        "ctaPrimary": "Выбрать игру",
+        "ctaSecondary": "Написать нам",
         "trust": [
-          "0 трекеров и cookie",
-          "Честный офлайн-приоритет",
-          "Политики RU / EN для сторов"
+          "7 офлайн-игр для Android и ПК",
+          "5 игр прямо в браузере",
+          "0 трекеров на сайте"
         ],
         "emblemAlt": "Логотип студии Velavant: два паруса-крыла и четырёхлучевая звезда",
-        "emblemLeft": "INDIE GAME STUDIO",
+        "emblemLeft": "НЕЗАВИСИМАЯ СТУДИЯ",
         "emblemRight": "VELAVANT.RU"
       },
       "sections": {
         "releasesEyebrow": "Витрина релизов",
         "releasesTitle": "Доступно сейчас",
-        "releasesNote": "Официальные APK и ПК-сборки, статус публикации в сторах и двуязычные политики проектов",
+        "releasesNote": "Прямые APK и сборки для ПК, ссылки на сторы и страницы проектов",
         "inDevEyebrow": "Скоро в сторах и в разработке",
         "inDevTitle": "Скоро на площадках",
-        "inDevNote": "Веб-проекты и новые игры в подготовке к выходу, без пустых кнопок скачивания",
+        "inDevNote": "Игры на финальном этапе перед публикацией в сторах, без пустых кнопок скачивания",
         "studioEyebrow": "О студии",
         "studioTitle": "Принципы Velavant",
         "contactsEyebrow": "Поддержка и пресс-кит",
         "contactsTitle": "Связаться со студией",
-        "contactsSub": "Вопросы по играм, сообщения об ошибках, обращения правообладателей, сторов и прессы. Отвечаем напрямую, без автоответчиков.",
+        "contactsSub": "Вопросы по играм, багрепорты, обращения правообладателей, сторов и прессы. Отвечаем лично, без автоответчиков.",
         "legalTitle": "Политики конфиденциальности (RU + EN)",
         "legalStudio": "Общая политика Velavant"
       },
@@ -111,24 +111,24 @@
       "pillars": [
         {
           "icon": "star",
-          "title": "Честный геймплей",
-          "text": "Без pay-to-win, таймеров энергии и навязчивой монетизации. Игры уважают время игрока и работают по прозрачным правилам."
+          "title": "Правила без подвоха",
+          "text": "Не продаём победу и не запираем игру на таймер энергии. Если забег сорвался, причина в тактике или спешке, а не в пустом кошельке."
         },
         {
           "icon": "shield",
-          "title": "Ноль трекеров",
-          "text": "На velavant.ru нет счётчиков, рекламных пикселей и cookie-баннеров. Для каждого проекта доступны открытые политики RU и EN."
+          "title": "Ничего лишнего в фоне",
+          "text": "Семь мобильных и ПК-игр работают без сети и учётных записей. Сам velavant.ru собран как простая статика: 0 счётчиков и cookie-баннеров."
         },
         {
           "icon": "device",
-          "title": "Выверенная атмосфера",
-          "text": "Авторская визуальная эстетика, тактильный звук и отзывчивое управление под смартфоны и ПК без перегруженных меню."
+          "title": "Свой материал для каждой игры",
+          "text": "Не штампуем клоны в одной обёртке: книжная гравюра в «Порубежье», зелёное сукно ломбарда в «Пробе 999», старый ЭЛТ-экран в «Ночном шлюзе-7»."
         }
       ],
       "buttons": {
         "details": "Подробнее",
         "projectPage": "Страница проекта",
-        "privacyShort": "Privacy (RU / EN)",
+        "privacyShort": "Политика (RU / EN)",
         "copyEmail": "Скопировать почту",
         "writeEmail": "Написать письмо",
         "telegram": "Telegram студии",
@@ -154,7 +154,7 @@
         "specsEyebrow": "Технические детали",
         "specsTitle": "Системные требования и политика",
         "privacyBoxTitle": "Конфиденциальность и данные",
-        "privacyBoxCta": "Открыть Privacy Policy (RU / EN)",
+        "privacyBoxCta": "Открыть политику (RU / EN)",
         "versionLabel": "Версия",
         "platformsLabel": "Платформы",
         "ageLabel": "Возраст",
@@ -200,7 +200,7 @@
         "faqItems": [
           {
             "q": "Нужен ли интернет для Android- и ПК-игр Velavant?",
-            "a": "Нет. Наши мобильные и ПК-игры («Порубежье», Crimson Dossier, «Часовой Ларь», «Трасса-0», «Лучелом», «Проба 999» и «Ночной шлюз-7») работают на 100% офлайн: без регистрации аккаунта, принудительной авторизации и постоянной привязки к серверу. Браузерные HTML5-проекты («Выше борта», «Шредер-Магнат», «ПВЗ в час пик», «Рунная Доска 8×8», «Шестерни и Волны») запускаются на веб-площадках."
+            "a": "Нет. Наши мобильные и ПК-игры («Порубежье», Crimson Dossier, «Часовой Ларь», «Трасса-0», «Лучелом», «Проба 999» и «Ночной шлюз-7») работают полностью офлайн: без регистрации аккаунта, принудительной авторизации и постоянной привязки к серверу. Браузерные HTML5-проекты («Выше борта», «Шредер-Магнат», «ПВЗ в час пик», «Рунная Доска 8×8», «Шестерни и Волны») запускаются на веб-площадках."
           },
           {
             "q": "Где хранятся сохранения и как их не потерять?",
@@ -223,26 +223,26 @@
         "moderationText": "По вопросам модерации в RuStore, Huawei AppGallery, VK Play, Xiaomi GetApps, Samsung Galaxy Store и Google Play, а также по вопросам авторских прав используйте официальный контакт support@velavant.ru. Двуязычные политики RU+EN и условия использования доступны по постоянным HTTPS-адресам ниже."
       },
       "pressPage": {
-        "lead": "Официальные логотипы Velavant в палитре Deep Indigo & Cold Steel, фактология студии, готовые описания для публикаций и скриншоты проектов без водяных знаков.",
-        "factsEyebrow": "Фактология",
+        "lead": "Официальные логотипы Velavant, справка о студии, готовые описания для публикаций и чистые скриншоты игр без водяных знаков.",
+        "factsEyebrow": "Справка",
         "factsTitle": "О студии в фактах",
         "facts": [
           { "label": "Студия", "value": "Velavant (Велавант)" },
           { "label": "Формат", "value": "Независимая студия разработки игр и приложений" },
           { "label": "Официальный сайт", "value": "https://velavant.ru" },
           { "label": "Контакт для прессы", "value": "support@velavant.ru" },
-          { "label": "Ключевые жанры", "value": "Пошаговая тактика, нуарные детективы, тактильные 3D-головоломки, дизельпанк-экшен, триллеры-симуляторы и HTML5-рогалики" },
-          { "label": "Принципы", "value": "Честный геймплей без pay-to-win, офлайн-приоритет, авторский визуальный стиль" },
+          { "label": "Ключевые жанры", "value": "Пошаговая тактика, нуарные детективы, 3D-головоломки, дизельпанк-боевики, диспетчерские триллеры и браузерные аркады" },
+          { "label": "Принципы", "value": "Одиночные игры без платных побед, офлайн-сборки для Android и ПК, свой визуальный материал для каждой игры" },
           { "label": "Каталог (12 проектов)", "value": "Порубежье · Crimson Dossier · Часовой Ларь · Трасса-0 · Лучелом · Проба 999 · Ночной шлюз-7 · Рунная Доска 8×8 · Шестерни и Волны · Выше борта · Шредер-Магнат · ПВЗ в час пик" },
           { "label": "Платформы", "value": "Android · ПК (Windows) · Web (HTML5)" }
         ],
         "boilerplateEyebrow": "Тексты для публикаций",
         "boilerplateTitle": "Готовые описания студии",
         "shortTitle": "Короткое описание (1 абзац)",
-        "shortText": "Velavant (Велавант) является независимой студией разработки игр для Android, ПК и Web. Создаём атмосферные тактические стратегии, нуарные детективы, тактильные 3D-головоломки, триллеры и симуляторы с авторским визуальным стилем и честным геймплеем без pay-to-win.",
+        "shortText": "Независимая российская студия Velavant (Велавант) делает одиночные игры для Android, Windows и браузера. В каталоге 12 проектов: от славянской пошаговой тактики «Порубежье» и нуарного детектива Crimson Dossier до 3D-шкатулок «Часового Ларя» и диспетчерского триллера «Ночной шлюз-7».",
         "longTitle": "Развёрнутое описание",
-        "longText": "Velavant (Велавант: два паруса-крыла, устремлённые к четырёхлучевой звезде) разрабатывает игры для Android, ПК и Web (HTML5). В основе каждого проекта лежат выразительная авторская визуальная эстетика, глубокие тактические, дедуктивные и тактильные механики и уважение к времени игрока: без pay-to-win, таймеров энергии и навязчивой монетизации. В актуальном каталоге студии 12 проектов: славянская тактика «Порубежье», нуарный детектив Crimson Dossier, тактильный 3D-пазл «Часовой Ларь», дизельпанк-экшен «Трасса-0», оптический билд-рогалик «Лучелом», симулятор подделок «Проба 999», диспетчерский триллер «Ночной шлюз-7», а также веб-игры «Рунная Доска 8×8», «Шестерни и Волны», «Выше борта», «Шредер-Магнат» и «ПВЗ в час пик».",
-        "logosEyebrow": "Brand Assets",
+        "longText": "Независимая студия Velavant выпускает одиночные игры для Android, Windows и HTML5. Мы делаем ставку на законченные кампании, понятную физику и разный визуальный язык для каждого жанра, без таймеров энергии и платных преимуществ. Из 12 игр каталога 7 работают без интернета (славянская тактика «Порубежье», нуар-детектив Crimson Dossier, 3D-головоломка «Часовой Ларь», дизельпанк-конвой «Трасса-0», оптический рогалик «Лучелом», симулятор мастера подделок 1995 года «Проба 999» и диспетчерский триллер «Ночной шлюз-7»), ещё 5 выходят как быстрые веб-игры («Рунная Доска 8×8», «Шестерни и Волны», «Выше борта», «Шредер-Магнат» и «ПВЗ в час пик»).",
+        "logosEyebrow": "Материалы бренда",
         "logosTitle": "Логотипы и знак студии",
         "logosNote": "Разрешено свободное использование в обзорах, новостях, видеороликах и каталогах магазинов с упоминанием Velavant. Не искажайте пропорции и не перекрашивайте знак.",
         "paletteEyebrow": "Палитра бренда",
@@ -266,7 +266,7 @@
       "htmlLang": "en",
       "locale": "en_US",
       "siteTitle": "Velavant · Independent Game & App Development Studio",
-      "siteDescription": "Official website of Velavant Studio. Atmospheric indie games for Android, PC, and Web: Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Proba 999, Night Airlock-7, and HTML5 titles.",
+      "siteDescription": "Official site of Velavant, an independent studio making 12 single-player games for Android, Windows, and web: Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Prismforge, Proba 999, Night Airlock-7, and five browser titles.",
       "skipToContent": "Skip to content",
       "nav": {
         "games": "Available Now",
@@ -289,28 +289,28 @@
         "lightboxNext": "Next screenshot"
       },
       "hero": {
-        "eyebrow": "Independent Game Studio · velavant.ru",
-        "titleMain": "Games with character.",
-        "titleAccent": "Zero clutter.",
-        "lead": "We craft atmospheric tactical strategies, noir deduction mysteries, tactile 3D puzzle boxes, and thrillers with distinct visual style, tight pacing, and fair design. No pay-to-win, no stamina timers, no aggressive monetization.",
-        "ctaPrimary": "Explore Releases",
-        "ctaSecondary": "Support & Privacy",
+        "eyebrow": "Velavant Studio · 12 Games for Android, PC & Web",
+        "titleMain": "Handcrafted",
+        "titleAccent": "single-player games.",
+        "lead": "We build complete single-player games for Android, Windows, and web browsers: from Slavic hex tactics and 1928 noir cases to 1899 clockwork boxes and an orbital dispatch shift. Play offline or right in your browser, with no paid shortcuts or stamina timers.",
+        "ctaPrimary": "Browse Games",
+        "ctaSecondary": "Contact Us",
         "trust": [
-          "0 trackers & cookies",
-          "Offline-first craft",
-          "RU / EN store policies"
+          "7 offline Android & PC titles",
+          "5 instant browser games",
+          "0 site trackers"
         ],
         "emblemAlt": "Velavant studio emblem: twin sails-wings reaching toward a four-pointed star",
-        "emblemLeft": "INDIE GAME STUDIO",
+        "emblemLeft": "INDEPENDENT STUDIO",
         "emblemRight": "VELAVANT.RU"
       },
       "sections": {
         "releasesEyebrow": "Releases & Builds",
         "releasesTitle": "Available Now",
-        "releasesNote": "Official direct Android APK and PC builds, store review status, and bilingual legal pages",
+        "releasesNote": "Direct Android APK and PC builds, store links, and game pages",
         "inDevEyebrow": "Coming Soon & In Development",
         "inDevTitle": "Upcoming Titles",
-        "inDevNote": "HTML5 web releases and upcoming games preparing for launch, with zero dead store buttons",
+        "inDevNote": "Browser releases and upcoming games preparing for store launch, with no dead download buttons",
         "studioEyebrow": "About Studio",
         "studioTitle": "Velavant Principles",
         "contactsEyebrow": "Support & Press Kit",
@@ -331,18 +331,18 @@
       "pillars": [
         {
           "icon": "star",
-          "title": "Fair Gameplay",
-          "text": "No pay-to-win shortcuts, stamina timers, or intrusive monetization. Every game respects player time with clear, honest mechanics."
+          "title": "Play the Game, Not the Store",
+          "text": "No stamina locks or paid power shortcuts. When a run goes south, it is on your build or timing, not a wallet check."
         },
         {
           "icon": "shield",
-          "title": "Zero Trackers",
-          "text": "velavant.ru runs with zero analytics scripts, ad pixels, or cookie banners. Clear RU & EN privacy policies are published for every title."
+          "title": "Quiet by Design",
+          "text": "Seven Android and PC titles run offline without mandatory accounts. velavant.ru itself is plain static HTML with 0 trackers and no cookie banners."
         },
         {
           "icon": "device",
-          "title": "Crafted Atmosphere",
-          "text": "Distinct visual direction, tactile audio, and responsive ergonomics built for both mobile and desktop."
+          "title": "Built to Its Own Material",
+          "text": "No copy-paste skins: woodcut plates for Porubezhye, green pawnshop felt for Proba 999, phosphor CRT consoles for Night Airlock-7."
         }
       ],
       "buttons": {
@@ -382,7 +382,7 @@
         "wipLabel": "WORK IN PROGRESS"
       },
       "footer": {
-        "note": "Static site with zero trackers or cookies",
+        "note": "Static site with 0 trackers or cookies",
         "copiedToast": "Copied support@velavant.ru"
       },
       "supportPage": {
@@ -420,7 +420,7 @@
         "faqItems": [
           {
             "q": "Do Velavant's Android and PC games require an internet connection?",
-            "a": "No. Our mobile and PC releases (Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Prismforge, Proba 999, and Night Airlock-7) run 100% offline with no required logins or persistent server checks. Our browser HTML5 games (Over the Brim, Shred Yard, Pickup Point Rush, Rune Board 8×8, Gear Bastion) run on web game platforms."
+            "a": "No. Our mobile and PC releases (Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Prismforge, Proba 999, and Night Airlock-7) run fully offline with no required logins or persistent server checks. Our browser HTML5 games (Over the Brim, Shred Yard, Pickup Point Rush, Rune Board 8×8, Gear Bastion) run on web game platforms."
           },
           {
             "q": "Where are save files stored and how do I keep my progress?",
@@ -428,7 +428,7 @@
           },
           {
             "q": "How do Velavant games handle monetization and advertising?",
-            "a": "We avoid pay-to-win mechanics, lootboxes, and stamina paywalls. Advertising and other fair monetization options may be used in studio titles to support development, always kept reasonable and non-intrusive."
+            "a": "We avoid pay-to-win mechanics, lootboxes, and stamina locks. Advertising and other fair monetization options may be used in studio titles to support development, always kept reasonable and non-intrusive."
           },
           {
             "q": "Where can I download Velavant games and which app stores carry them?",
@@ -443,7 +443,7 @@
         "moderationText": "For store review inquiries (RuStore, Huawei AppGallery, VK Play, Xiaomi GetApps, Samsung Galaxy Store, Google Play) or copyright matters, reach us directly at support@velavant.ru. Stable bilingual RU+EN legal URLs are listed below."
       },
       "pressPage": {
-        "lead": "Official Velavant studio logos in the Deep Indigo & Cold Steel palette, studio fact sheet, ready-to-use copy, and clean watermark-free game screenshots.",
+        "lead": "Official Velavant studio logos, studio fact sheet, ready-to-use press copy, and clean watermark-free game screenshots.",
         "factsEyebrow": "Fact Sheet",
         "factsTitle": "Studio at a Glance",
         "facts": [
@@ -451,17 +451,17 @@
           { "label": "Type", "value": "Independent Game & App Development Studio" },
           { "label": "Official Website", "value": "https://velavant.ru" },
           { "label": "Press Contact", "value": "support@velavant.ru" },
-          { "label": "Focus Genres", "value": "Turn-based tactics, noir deduction mysteries, tactile 3D puzzle boxes, dieselpunk road action, dispatch thrillers & HTML5 roguelites" },
-          { "label": "Principles", "value": "Fair play without pay-to-win, offline-first, distinct visual style" },
+          { "label": "Focus Genres", "value": "Turn-based tactics, noir deduction mysteries, 3D mechanical puzzle boxes, dieselpunk convoy action, dispatch thrillers & browser roguelites" },
+          { "label": "Principles", "value": "Single-player focus, offline Android & PC builds, bespoke visual materials for each world" },
           { "label": "Catalog (12 Titles)", "value": "Porubezhye · Crimson Dossier · Clockwork Vault · Trassa-0 · Prismforge · Proba 999 · Night Airlock-7 · Rune Board 8×8 · Gear Bastion · Over the Brim · Shred Yard · Pickup Point Rush" },
           { "label": "Platforms", "value": "Android · PC (Windows) · Web (HTML5)" }
         ],
         "boilerplateEyebrow": "Editorial Copy",
         "boilerplateTitle": "Ready-to-Use Descriptions",
         "shortTitle": "Short Description (1 paragraph)",
-        "shortText": "Velavant is an independent game studio for Android, PC, and Web crafting atmospheric tactical strategies, noir deduction mysteries, tactile 3D puzzle boxes, thrillers, and simulators with distinct visual style and fair design, with no pay-to-win.",
+        "shortText": "Velavant is a small independent studio making single-player games for Android, Windows, and web browsers. Its 12-title catalog spans Slavic hex tactics (Porubezhye), 1928 noir deduction (Crimson Dossier), 3D clockwork puzzle boxes, and a 1986 orbital dispatch thriller.",
         "longTitle": "Extended Description",
-        "longText": "Velavant (twin sails-wings reaching toward a four-pointed star) is an independent studio developing atmospheric games for Android, PC, and Web (HTML5). Each project emphasizes distinct visual identity, tight tactical, deductive, or tactile mechanics, and respect for player time without pay-to-win shortcuts, stamina timers, or intrusive monetization. The studio catalog spans 12 titles: Slavic turn-based tactics RPG Porubezhye, noir detective mystery Crimson Dossier, tactile 3D mechanical puzzle Clockwork Vault (Chasovoy Lar), dieselpunk road-shooter Trassa-0, optical build-roguelike Prismforge, 1995 forgery craft sim Proba 999, CRT dispatch thriller Night Airlock-7, and HTML5 titles Rune Board 8×8, Gear Bastion, Over the Brim, Shred Yard, and Pickup Point Rush.",
+        "longText": "Velavant is an independent studio focused on complete single-player games for Android, Windows, and HTML5. Rather than reusing one template, each game builds around its own physical world and core loop, without stamina locks or paid power shortcuts. Seven releases run offline on mobile and PC (Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Prismforge, Proba 999, Night Airlock-7), alongside five instant browser titles (Rune Board 8×8, Gear Bastion, Over the Brim, Shred Yard, and Pickup Point Rush).",
         "logosEyebrow": "Brand Assets",
         "logosTitle": "Studio Logos & Emblem",
         "logosNote": "Free to use in reviews, articles, videos, and store listings with credit to Velavant. Please keep original aspect ratios and colors intact.",

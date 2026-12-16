@@ -16,7 +16,12 @@ const {
 const { buildSite } = require("../scripts/build");
 const { validateDist } = require("../scripts/validate");
 const { createStaticServer } = require("../scripts/serve");
-const { hasActiveDownloads, getPlatformKeys, getStatusClass } = require("../src/templates/pages");
+const {
+  hasActiveDownloads,
+  getPlatformKeys,
+  getStatusClass,
+  sortActiveStores
+} = require("../src/templates/pages");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 
@@ -415,9 +420,8 @@ async function runTests() {
 
       assert.ok(cdRu.includes("На модерации в Huawei AppGallery · скоро в сторе"), "Empty/unsafe URL must keep AppGallery review badge");
       assert.ok(cdRu.includes("Готовится к релизу в RuStore"), "available:false with valid URL must keep RuStore soon badge");
-      assert.ok(cdRu.includes("store-badge-icon"), "Status badge should render store SVG icon");
-      const soonBadges = cdRu.match(/<span class="store-status-badge store-status-soon[^"]*"[^>]*>[\s\S]*?<\/span><\/span>/g) || [];
-      assert.ok(soonBadges.length > 0 && soonBadges.every((b) => !b.includes("store-status-dot")), "Soon badges with store icons should not render review status dot");
+      assert.ok(cdRu.includes("store-badge-icon"), "Status item should render store SVG icon");
+      assert.ok(!cdRu.includes("store-status-dot"), "Editorial status items should not render glowing status dots");
       assert.ok(!cdRu.includes("btn-store-appgallery") && !cdRu.includes("btn-store-rustore"), "Inactive or invalid store slots must not render buttons");
 
       const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: mutated });
@@ -441,20 +445,20 @@ async function runTests() {
       assert.ok(homeRu.body.includes("Crimson Dossier"));
       assert.ok(homeRu.body.includes("Часовой Ларь"));
       assert.ok(!homeRu.body.includes('data-game-card="subterra"'), "Subterra should stay hidden while in rework");
+      assert.ok(homeRu.body.includes("velavant_mark_flat.svg"), "Header should use matte flat SVG mark");
+      assert.ok(homeRu.body.includes('rel="preload" href="/assets/fonts/pt-serif-700.woff2"'), "Head should preload local PT Serif WOFF2");
+      assert.ok(homeRu.body.includes('rel="preload" href="/assets/fonts/alegreya-sans-400.woff2"'), "Head should preload local Alegreya Sans WOFF2");
+      assert.ok(!homeRu.body.includes("ambient-grid") && !homeRu.body.includes("hero-emblem-card") && !homeRu.body.includes("eyebrow-star"), "Home must be free of SaaS/AI slop markup");
       assert.ok(homeRu.body.includes("btn-store-rustore"), "Live Porubezhye RuStore button should render on home page");
-      assert.ok(homeRu.body.includes("btn-store-appgallery") && homeRu.body.includes("https://appgallery.huawei.com/app/C120199129"), "Live Crimson Dossier AppGallery button should render on home page");
-      assert.ok(homeRu.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
-      assert.ok(homeRu.body.includes("Готовится к публикации в Huawei AppGallery (Android)"));
-      assert.ok(homeRu.body.includes("На модерации в VK Play (ПК) · скоро в каталоге"));
-      assert.ok(homeRu.body.includes("На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге"));
-      assert.ok(homeRu.body.includes("Готовится к релизу в RuStore"));
+      assert.ok(homeRu.body.includes("btn-store-appgallery") && homeRu.body.includes("https://appgallery.huawei.com/app/C120199129"), "Live Crimson Dossier AppGallery link should render on home page");
+      assert.ok(homeRu.body.includes("На модерации: Huawei AppGallery · VK Play (ПК)"), "Spotlight should show compact quiet moderation status line");
       assert.ok(homeRu.body.includes("catalog-media-link"), "Catalog cards should link covers to project pages");
-      assert.ok(homeRu.body.includes('id="flagshipsStack"') && homeRu.body.includes('id="catalogAvailableGrid"') && homeRu.body.includes('id="comingSoonGrid"'), "Home should render Variant A flagship + 2-column catalog + coming-soon grids");
-      assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter buttons");
-      assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="flagship"'), "Porubezhye should be a flagship card");
-      assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="flagship"'), "Crimson Dossier should be a flagship card");
+      assert.ok(homeRu.body.includes('id="shelfDesktopMobile"') && homeRu.body.includes('id="shelfWeb"') && homeRu.body.includes('id="comingSoonGrid"'), "Home should render split Android/PC, Browser (HTML5), and Coming Soon shelves");
+      assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter tabs");
+      assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="spotlight"'), "Porubezhye should be the featured spotlight release");
+      assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="desktop"'), "Crimson Dossier should be in Android/PC shelf");
       assert.ok(homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"') && homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
-      assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="catalog"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="catalog"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="catalog"'), "Playable web titles should render in Catalog section");
+      assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="web"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="web"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="web"'), "Playable web titles should render in Browser (HTML5) shelf");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/over-the-brim") && homeRu.body.includes("https://playgama.ai/play/y6tpwk4wodsoto"), "Over the Brim itch.io and Playgama play links should render");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/shred-yard") && homeRu.body.includes("https://playgama.ai/play/2d2iglf7lzyt2x"), "Shred Yard itch.io and Playgama play links should render");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/pickup-point-rush"), "Pickup Point Rush itch.io play link should render");
@@ -468,25 +472,27 @@ async function runTests() {
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip"));
       assert.ok(homeRu.body.includes("Трасса-0") && homeRu.body.includes("Лучелом"));
       assert.ok(homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore link should be rendered");
+      // Verify RuStore comes before direct APK on Porubezhye spotlight (Primary CTA priority)
+      assert.ok(
+        homeRu.body.indexOf("https://www.rustore.ru/catalog/app/ru.porubezhye.game") <
+          homeRu.body.indexOf("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"),
+        "Official RuStore CTA must come before direct APK on Porubezhye spotlight"
+      );
 
       const homeEn = await httpGet(port, "/en/");
       assert.equal(homeEn.status, 200);
       assert.ok(homeEn.body.includes("Porubezhye"));
       assert.ok(homeEn.body.includes("Crimson Dossier"));
       assert.ok(homeEn.body.includes("Clockwork Vault"));
-      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Showing 12 of 12"), "EN home should render platform filter with EN status text");
+      assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Android &amp; PC"), "EN home should render platform filter tabs and Android & PC shelf");
       assert.ok(homeEn.body.includes("/assets/projects/trassa-0/cover_en.webp") && homeEn.body.includes("/assets/projects/prismforge/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
-      assert.ok(homeEn.body.includes("In Huawei AppGallery review · coming soon"));
-      assert.ok(homeEn.body.includes("Preparing for Huawei AppGallery release (Android)"));
-      assert.ok(homeEn.body.includes("In VK Play review (PC) · coming soon"));
-      assert.ok(homeEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
-      assert.ok(homeEn.body.includes("Preparing for RuStore release"));
+      assert.ok(homeEn.body.includes("In review: Huawei AppGallery · VK Play (PC)"));
       assert.ok(homeEn.body.includes("Download APK (Android, ~140 MB)"));
-      assert.ok(homeEn.body.includes("Download APK (Android, ~69 MB)"));
-      assert.ok(homeEn.body.includes("Download APK (Android, ~43 MB)"));
-      assert.ok(homeEn.body.includes("Download APK (Android, ~56 MB)"));
+      assert.ok(homeEn.body.includes("APK · 69 MB"));
+      assert.ok(homeEn.body.includes("APK · 43 MB"));
+      assert.ok(homeEn.body.includes("APK · 56 MB"));
 
       const proj = await httpGet(port, "/projects/porubezhye/");
       assert.equal(proj.status, 200);
@@ -674,6 +680,7 @@ async function runTests() {
       const press = await httpGet(port, "/press/");
       assert.equal(press.status, 200);
       assert.ok(press.body.includes("velavant_logo_1024.png") && press.body.includes("Deep Indigo"));
+      assert.ok(press.body.includes('class="facts-table"') && press.body.includes('class="palette-strip"'), "Press page should render left-aligned facts table and compact palette strip");
       assert.ok(!press.body.includes("Subterra"), "Press page should not list Subterra while in rework");
 
       const subProj = await httpGet(port, "/projects/subterra/");
@@ -691,7 +698,7 @@ async function runTests() {
     }
   });
 
-  test("availability and status helpers classify released, RC, and coming-soon projects consistently", () => {
+  test("availability, store priority, and anti-AI style invariants hold", () => {
     assert.equal(hasActiveDownloads({ stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), true);
     assert.equal(hasActiveDownloads({ stores: [{ available: true, url: "javascript:alert(1)" }] }), false);
     assert.equal(hasActiveDownloads({ stores: [{ available: false, url: "https://velavant.ru/a.apk" }] }), false);
@@ -699,12 +706,65 @@ async function runTests() {
     assert.equal(getStatusClass({ status: "in_dev", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), "status-rc");
     assert.equal(getStatusClass({ status: "released", stores: [] }), "status-indev");
     assert.deepEqual(getPlatformKeys({ platforms: ["Android", "PC", "Web (HTML5)"] }), ["android", "pc", "web"]);
+
+    // Official stores always outrank direct APK as the single Primary CTA
+    const sortedWithOfficial = sortActiveStores({
+      stores: [
+        { id: "apk-direct", type: "apk", available: true, primary: true, url: "https://velavant.ru/app.apk" },
+        { id: "rustore", type: "rustore", available: true, primary: false, url: "https://www.rustore.ru/catalog/app/test" }
+      ]
+    });
+    assert.equal(sortedWithOfficial[0].storeType, "rustore");
+    assert.equal(sortedWithOfficial[0].isPrimary, true);
+    assert.equal(sortedWithOfficial[1].storeType, "apk");
+    assert.equal(sortedWithOfficial[1].isPrimary, false);
+
+    // Direct APK is Primary only when no official store is live
+    const sortedApkOnly = sortActiveStores({
+      stores: [
+        { id: "apk-direct", type: "apk", available: true, primary: true, url: "https://velavant.ru/app.apk" },
+        { id: "rustore", type: "rustore", available: false, primary: false, url: "" }
+      ]
+    });
+    assert.equal(sortedApkOnly.length, 1);
+    assert.equal(sortedApkOnly[0].storeType, "apk");
+    assert.equal(sortedApkOnly[0].isPrimary, true);
+
+    // Anti-AI CSS invariants (zero blur, zero radial orbs, zero neon aura, zero bare 1fr grids, local WOFF2 fonts)
+    const cssRaw = fs.readFileSync(path.join(ROOT_DIR, "src", "styles", "main.css"), "utf8");
+    const css = cssRaw.replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.ok(!/backdrop-filter/i.test(css), "CSS must not use backdrop-filter blur");
+    assert.ok(!/radial-gradient/i.test(css), "CSS must not use radial-gradient orbs");
+    assert.ok(!/velavantAura/i.test(css), "CSS must not contain velavantAura animation");
+    assert.ok(!/background-clip:\s*text/i.test(css), "CSS must not use gradient text-clip");
+    assert.ok(!/grid-template-columns:\s*1fr\b/i.test(css), "CSS must use minmax(0, 1fr) instead of bare 1fr");
+    assert.ok(css.includes("/assets/fonts/pt-serif-700.woff2"), "CSS must self-host PT Serif WOFF2");
+    assert.ok(css.includes("/assets/fonts/alegreya-sans-400.woff2"), "CSS must self-host Alegreya Sans WOFF2");
+    assert.ok(css.includes("/assets/fonts/ibm-plex-mono-400.woff2"), "CSS must self-host IBM Plex Mono WOFF2");
+    assert.ok(css.includes("opacity: 0.048"), "CSS film grain overlay should be opacity 0.048");
   });
 
-  test("real project dist/ passes validateDist", () => {
+  test("real project dist/ passes validateDist and has zero em-dash in <title> tags", () => {
     buildSite({ rootDir: ROOT_DIR });
     const report = validateDist({ rootDir: ROOT_DIR });
     assert.equal(report.ok, true, `Real dist errors: ${report.errors.join("; ")}`);
+
+    const distPages = [
+      "index.html",
+      "en/index.html",
+      "press/index.html",
+      "support/index.html",
+      "privacy/index.html",
+      "terms/index.html",
+      "projects/porubezhye/index.html",
+      "privacy/porubezhye/index.html"
+    ];
+    for (const rel of distPages) {
+      const html = fs.readFileSync(path.join(ROOT_DIR, "dist", rel), "utf8");
+      const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+      assert.ok(titleMatch, `Missing <title> in ${rel}`);
+      assert.ok(!titleMatch[1].includes(" — "), `Unexpected em-dash in <title> of ${rel}: ${titleMatch[1]}`);
+    }
   });
 
   let passed = 0;

@@ -20,7 +20,6 @@ function renderLayout({
   const t = site.i18n[lang] || site.i18n.ru;
   const homeUrl = prefixPath(lang, "/");
   const releasesUrl = `${homeUrl}#releases`;
-  const inDevUrl = `${homeUrl}#in-dev`;
   const studioUrl = `${homeUrl}#studio`;
   const supportUrl = prefixPath(lang, "/support/");
   const pressUrl = prefixPath(lang, "/press/");
@@ -38,11 +37,13 @@ function renderLayout({
   ]
     .filter(Boolean)
     .join("\n  ");
-  const safeMark = sanitizeUrl(site.brandAssets.mark);
+
+  const safeMarkFlat = sanitizeUrl(
+    (site.brandAssets && site.brandAssets.markFlat) || "/assets/brand/velavant_mark_flat.svg"
+  );
 
   const navItems = [
     { id: "games", href: releasesUrl, label: t.nav.games },
-    { id: "indev", href: inDevUrl, label: t.nav.inDev },
     { id: "studio", href: studioUrl, label: t.nav.studio },
     { id: "support", href: supportUrl, label: t.nav.support },
     { id: "press", href: pressUrl, label: t.nav.press },
@@ -52,7 +53,8 @@ function renderLayout({
   const renderNavLinks = () =>
     navItems
       .map((item) => {
-        const current = activeNav === item.id ? ' aria-current="page"' : "";
+        const isCurrent = activeNav === item.id || (item.id === "games" && activeNav === "indev");
+        const current = isCurrent ? ' aria-current="page"' : "";
         return `<a href="${escapeHtml(sanitizeUrl(item.href))}"${current}>${escapeHtml(item.label)}</a>`;
       })
       .join("\n        ");
@@ -96,17 +98,18 @@ function renderLayout({
   <meta name="twitter:image:alt" content="${escapeHtml(safeOgAlt)}">
   <link rel="icon" type="image/png" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
   <link rel="apple-touch-icon" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
+  <link rel="preload" href="/assets/fonts/pt-serif-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/main.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">${escapeHtml(t.skipToContent)}</a>
-  <div class="ambient-grid" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="${escapeHtml(homeUrl)}" aria-label="${escapeHtml(t.aria.homeLink)}">
         <span class="brand-mark-wrap">
-          <img src="${escapeHtml(safeMark)}" alt="${escapeHtml(site.brand)}" width="38" height="38">
+          <img src="${escapeHtml(safeMarkFlat)}" alt="${escapeHtml(site.brand)}" width="34" height="34">
         </span>
         <span class="brand-wordmark">${escapeHtml(site.brand.toUpperCase())}</span>
       </a>

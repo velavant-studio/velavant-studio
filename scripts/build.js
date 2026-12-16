@@ -163,12 +163,12 @@ function buildSite(options = {}) {
       const html = renderLayout({
         site,
         lang,
-        title: `${loc.fullTitle || loc.title} — ${site.brand}`,
+        title: `${loc.fullTitle || loc.title} · ${site.brand}`,
         description: loc.shortDesc,
         canonicalPath: route,
         altRuPath: `/projects/${project.slug}/`,
         altEnPath: `/en/projects/${project.slug}/`,
-        ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${loc.fullTitle || loc.title} — ${site.brand}`),
+        ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${loc.fullTitle || loc.title} · ${site.brand}`),
         activeNav: hasActiveDownloads(project) ? "games" : "indev",
         bodyHtml: renderProjectPage(site, project, lang)
       });
@@ -185,12 +185,12 @@ function buildSite(options = {}) {
       renderLayout({
         site,
         lang,
-        title: `${t.nav.support} — ${site.brand}`,
+        title: `${t.nav.support} · ${site.brand}`,
         description: t.sections.contactsSub,
         canonicalPath: supportRoute,
         altRuPath: "/support/",
         altEnPath: "/en/support/",
-        ...resolveOgMeta(defaultOgImage, `${t.nav.support} — ${site.brand}`),
+        ...resolveOgMeta(defaultOgImage, `${t.nav.support} · ${site.brand}`),
         activeNav: "support",
         bodyHtml: renderSupportPage(site, projects, lang)
       })
@@ -202,12 +202,12 @@ function buildSite(options = {}) {
       renderLayout({
         site,
         lang,
-        title: `${t.nav.press} — ${site.brand}`,
+        title: `${t.nav.press} · ${site.brand}`,
         description: t.siteDescription,
         canonicalPath: pressRoute,
         altRuPath: "/press/",
         altEnPath: "/en/press/",
-        ...resolveOgMeta(defaultOgImage, `${t.nav.press} — ${site.brand}`),
+        ...resolveOgMeta(defaultOgImage, `${t.nav.press} · ${site.brand}`),
         activeNav: "press",
         bodyHtml: renderPressPage(site, projects, lang)
       })
@@ -220,12 +220,12 @@ function buildSite(options = {}) {
     renderLayout({
       site,
       lang: "ru",
-      title: `Privacy Policy / Политика конфиденциальности — ${site.brand}`,
+      title: `Privacy Policy / Политика конфиденциальности · ${site.brand}`,
       description: `Bilingual RU/EN Privacy Policy for ${site.brand} (${site.domain}) and studio games.`,
       canonicalPath: "/privacy/",
       altRuPath: "/privacy/#ru",
       altEnPath: "/privacy/#en",
-      ...resolveOgMeta(defaultOgImage, `Privacy Policy — ${site.brand}`),
+      ...resolveOgMeta(defaultOgImage, `Privacy Policy · ${site.brand}`),
       activeNav: "privacy",
       bodyHtml: renderPrivacyIndexPage(site, projects)
     })
@@ -245,12 +245,12 @@ function buildSite(options = {}) {
       renderLayout({
         site,
         lang: "ru",
-        title: `${privacyDocTitle} — Privacy Policy · ${site.brand}`,
+        title: `${privacyDocTitle} · Privacy Policy · ${site.brand}`,
         description: privDesc,
         canonicalPath: route,
         altRuPath: `${route}#ru`,
         altEnPath: `${route}#en`,
-        ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${project.en.title} — Privacy Policy · ${site.brand}`),
+        ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${project.en.title} · Privacy Policy · ${site.brand}`),
         activeNav: "privacy",
         bodyHtml: renderProjectPrivacyPage(site, project)
       })
@@ -263,12 +263,12 @@ function buildSite(options = {}) {
     renderLayout({
       site,
       lang: "ru",
-      title: `Terms of Use / Условия использования — ${site.brand}`,
+      title: `Terms of Use / Условия использования · ${site.brand}`,
       description: `Bilingual RU/EN Terms of Use for ${site.brand} (${site.domain}), games, applications, and official press kit.`,
       canonicalPath: "/terms/",
       altRuPath: "/terms/#ru",
       altEnPath: "/terms/#en",
-      ...resolveOgMeta(defaultOgImage, `Terms of Use — ${site.brand}`),
+      ...resolveOgMeta(defaultOgImage, `Terms of Use · ${site.brand}`),
       activeNav: "privacy",
       bodyHtml: renderTermsPage(site, projects)
     })

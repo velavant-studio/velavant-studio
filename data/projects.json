@@ -18,18 +18,6 @@
       "icon": "/assets/projects/porubezhye/icon.webp",
       "screenshots": [
         {
-          "src": "/assets/projects/porubezhye/01_menu.webp",
-          "aspect": "portrait",
-          "alt": {
-            "ru": "Порубежье: главное меню с живой заставкой Марены",
-            "en": "Porubezhye: main menu featuring animated Marena backdrop"
-          },
-          "caption": {
-            "ru": "Главное меню и дух вечной зимы Марены",
-            "en": "Main menu and Marena's eternal winter"
-          }
-        },
-        {
           "src": "/assets/projects/porubezhye/02_battle.webp",
           "aspect": "portrait",
           "alt": {
@@ -88,15 +76,42 @@
             "ru": "Былины и Бестиарий: 24 отряда и 12 примет",
             "en": "Lore & Bestiary: 24 units and 12 omens"
           }
+        },
+        {
+          "src": "/assets/projects/porubezhye/01_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье: главное меню с живой заставкой Марены",
+            "en": "Porubezhye: main menu featuring animated Marena backdrop"
+          },
+          "caption": {
+            "ru": "Главное меню и дух вечной зимы Марены",
+            "en": "Main menu and Marena's eternal winter"
+          }
         }
       ]
     },
     "stores": [
       {
+        "id": "rustore",
+        "type": "rustore",
+        "available": true,
+        "primary": true,
+        "url": "https://www.rustore.ru/catalog/app/ru.porubezhye.game",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
         "id": "apk-direct",
         "type": "apk",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
           "ru": "Скачать APK (Android, ~140 МБ)",
@@ -116,21 +131,6 @@
         "label": {
           "ru": "Huawei AppGallery",
           "en": "Huawei AppGallery"
-        }
-      },
-      {
-        "id": "rustore",
-        "type": "rustore",
-        "available": true,
-        "primary": true,
-        "url": "https://www.rustore.ru/catalog/app/ru.porubezhye.game",
-        "sublabel": {
-          "ru": "Скачать в",
-          "en": "Download on"
-        },
-        "label": {
-          "ru": "RuStore",
-          "en": "RuStore"
         }
       },
       {
@@ -221,15 +221,15 @@
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
       "statusLabel": "Релиз · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
-      "shortDesc": "Сказ о воеводе и Нави в духе русской книжной графики. Отстраивайте Острог, ведите дружину в гексовые бои 8×10 и раскрывайте 12 примет нечисти в 5 главах кампании. Без pay-to-win и таймеров энергии.",
+      "shortDesc": "На границе живых и Нави встал ледяной туман Марены. Отстройте Острог, соберите дружину и выучите 12 примет нечисти, прежде чем вывести воинов на гексовое поле 8×10. Пять глав одиночной кампании без интернета.",
       "longDesc": [
-        "Край острогов стоит на границе Нави и мира живых. Из-за реки ползёт ледяной туман, и следом идут орды нечисти: упыри, навки, волколаки, болотные колдуны и древние князья Нави.",
-        "Возглавьте дружину воеводы Долослава, укрепите Острог, соберите ратников и богатырей и защитите родную землю от вечной зимы Марены. Игра создана в традициях русской книжной иллюстрации, полностью работает без интернета и удобно управляется одной рукой в портретной ориентации."
+        "Край острогов стоит на рубеже Нави и мира живых. Из-за реки тянется стужа, а за ней идут упыри, навки, волколаки, болотные колдуны и древние князья Нави.",
+        "Вы ведёте дружину воеводы Долослава: ставите тын и вежи, куёте клинки, держите строй ратников и богатырей против вечной зимы. Рисунок держится традиций русской книжной иллюстрации, всё управление рассчитано на одну руку в портрете, а кампания проходит без сети."
       ],
       "tags": [
         "Гексовая тактика 8×10",
-        "Офлайн-кампания",
-        "Без pay-to-win",
+        "5 глав кампании",
+        "Офлайн",
         "Одной рукой"
       ],
       "storesNote": "Доступно в RuStore и как официальный APK с GitHub Releases · Публикация в Huawei AppGallery и VK Play в процессе",
@@ -237,23 +237,23 @@
       "features": [
         {
           "title": "Тактические битвы на гексах 8×10",
-          "text": "Пошаговый 3D-бой с динамической шкалой инициативы, кострами, телеграфируемыми умениями нечисти, ответными ударами и механикой «Ведание нечисти» (12 примет с обетами и оберегами)."
+          "text": "Пошаговый 3D-бой с динамической шкалой инициативы, кострами, видными заранее ударами нечисти, ответными выпадами и книгой примет «Ведание нечисти» (12 обетов и оберегов)."
         },
         {
-          "title": "24 вида 2.5D-анимированных отрядов",
-          "text": "12 воинов дружины (от Ратников и Лучников до Витязей, Кудесников и Святогоров) и 12 видов нечисти Нави, Леса и Воды с живыми боевыми позами и эффектами."
+          "title": "24 отряда в книжной графике",
+          "text": "12 воинов дружины (от Ратников и Лучников до Витязей, Кудесников и Святогоров) и 12 порождений Нави, Леса и Воды."
         },
         {
           "title": "Колесо умений и 11 школ",
-          "text": "Развивайте воеводу в 11 школах, открывайте абсолютную способность «Слово Перуна» и применяйте 13 чар двух кругов."
+          "text": "Развивайте воеводу в 11 школах, открывайте «Слово Перуна» и применяйте 13 чар двух кругов."
         },
         {
           "title": "Панорамная диорама Острога",
-          "text": "Возводите тын и вежи от осад, куйте оружие в кузне, проводите обряды в Капище и формируйте строй дружины."
+          "text": "Ставьте тын и вежи от осад, куйте оружие в кузне, проводите обряды в Капище и перестраивайте дружину между походами."
         },
         {
           "title": "Акт I с озвучкой (Пролог + 5 глав)",
-          "text": "Ночной пролог «Купальский брод» с 2.5D-летописью, 208 озвученных реплик, моральные развилки и итоговый «Свиток деяний»."
+          "text": "Ночной пролог «Купальский брод» с летописью, 208 озвученных реплик, моральные развилки и итоговый «Свиток деяний»."
         },
         {
           "title": "Вольная карта и Ратный двор",
@@ -271,7 +271,7 @@
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Разрешения Android",
@@ -288,15 +288,15 @@
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
       "statusLabel": "Released · Android / PC",
       "genre": "Turn-Based Slavic Tactics · Offline",
-      "shortDesc": "A dark Slavic folklore tactics game inspired by classic illustrated tales. Rebuild the Keep, lead your warband into 8×10 hex battles, and uncover 12 omens across a 5-chapter campaign. No pay-to-win or stamina paywalls.",
+      "shortDesc": "Marena's icy fog has crossed the river. Rebuild the timber Keep, muster your warband, and learn 12 folklore omens before stepping onto the 8×10 hex field. Five chapters of offline single-player tactics.",
       "longDesc": [
-        "A frontier of wooden fortresses stands on the border between the living world and Nav. Icy mist creeps across the river, bringing hordes of mythological creatures: upyrs, navkas, volkolaks, swamp warlocks, and ancient princes of Nav.",
-        "Lead Voivode Doloslav's warband, fortify your Ostrog, recruit warriors and bogatyrs, and defend your homeland from Marena's eternal winter. Built for effortless one-handed portrait play with zero stamina timers, no pay-to-win, and full offline support."
+        "A frontier of log fortresses guards the border between the living world and Nav. Behind the creeping winter march upyrs, navkas, volkolaks, swamp warlocks, and ancient princes of the underworld.",
+        "Take command of Voivode Doloslav's druzhina: raise palisades, forge blades, and hold the line with warriors and bogatyrs. Drawn in the tradition of illustrated Slavic folktales, built for one-handed portrait play without an internet connection."
       ],
       "tags": [
         "8×10 Hex Tactics",
-        "Offline Campaign",
-        "No Pay-to-Win",
+        "5-Chapter Campaign",
+        "Offline",
         "One-Hand Play"
       ],
       "storesNote": "Available on RuStore and as an official APK via GitHub Releases · Huawei AppGallery & VK Play releases in progress",
@@ -304,19 +304,19 @@
       "features": [
         {
           "title": "Tactical 8×10 Hex Battles",
-          "text": "Classic turn-based 3D combat with an initiative timeline, campfires, telegraphed enemy skills, counterattacks, and the 12-omen Folklore system."
+          "text": "Turn-based 3D skirmishes with an initiative timeline, campfires, telegraphed enemy strikes, counterattacks, and the 12-omen Folklore system."
         },
         {
           "title": "24 Animated 2.5D Units",
-          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with expressive combat poses and visual effects."
+          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with hand-drawn combat stances."
         },
         {
           "title": "Skill Wheel & 11 Schools",
-          "text": "Customize your hero across 11 skill schools, unlock the ultimate Word of Perun, and master 13 spells across two magic circles."
+          "text": "Shape your voivode across 11 skill schools, unlock the Word of Perun, and cast 13 spells from two magic circles."
         },
         {
           "title": "Panoramic Ostrog Fortress",
-          "text": "Build palisades and watchtowers against sieges, forge weapons, perform rituals at the sanctuary, and command your garrison."
+          "text": "Raise palisades and watchtowers against sieges, forge weapons, hold sanctuary rites, and drill your garrison."
         },
         {
           "title": "Act I Story Campaign",
@@ -324,7 +324,7 @@
         },
         {
           "title": "Free Map & Proving Grounds",
-          "text": "Procedural campaigns with weekly runs and 3 hero classes, plus Quick Skirmish and 10 handcrafted tactical puzzles."
+          "text": "Procedural campaigns with weekly runs and 3 hero classes, plus Quick Skirmish and 10 tactical puzzles by Elder Vedagor."
         }
       ],
       "systemRequirements": [
@@ -338,7 +338,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "Android Permissions",
@@ -401,20 +401,20 @@
             "en": "Crimson Dossier: confrontation with Clara Weiss and presenting evidence"
           },
           "caption": {
-            "ru": "Очная ставка: ломайте алиби подозреваемых и слушайте 140 озвученных реплик",
-            "en": "Confrontation: break suspect alibis with 140 voiced lines"
+            "ru": "Очная ставка: ломайте алиби подозреваемых и слушайте ~130 озвученных реплик",
+            "en": "Confrontation: break suspect alibis across ~130 voiced lines"
           }
         },
         {
           "src": "/assets/projects/crimson-dossier/04_minigame_clock.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Багровое досье (Crimson Dossier): тактильная мини-игра вскрытия часов в стиле гравюры",
-            "en": "Crimson Dossier: engraved brass clockwork tactile mini-game"
+            "ru": "Багровое досье (Crimson Dossier): мини-игра вскрытия часов в стиле гравюры",
+            "en": "Crimson Dossier: engraved brass clockwork evidence inspection mini-game"
           },
           "caption": {
-            "ru": "20 тактильных мини-игр в стиле гравюры 1920-х: часы, замки, конверты, векселя",
-            "en": "20 engraved 1920s tactile mini-games: clocks, locks, envelopes, and notes"
+            "ru": "20 вещдоков руками в стиле гравюры 1920-х: часы, замки, конверты, векселя",
+            "en": "20 hands-on 1920s evidence puzzles: clocks, locks, envelopes, and promissory notes"
           }
         },
         {
@@ -445,17 +445,6 @@
     },
     "stores": [
       {
-        "id": "apk-direct",
-        "type": "apk",
-        "available": true,
-        "primary": true,
-        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk",
-        "label": {
-          "ru": "Скачать APK (Android, ~69 МБ)",
-          "en": "Download APK (Android, ~69 MB)"
-        }
-      },
-      {
         "id": "appgallery",
         "type": "appgallery",
         "available": true,
@@ -468,6 +457,17 @@
         "label": {
           "ru": "Huawei AppGallery",
           "en": "Huawei AppGallery"
+        }
+      },
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": false,
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~69 МБ)",
+          "en": "Download APK (Android, ~69 MB)"
         }
       },
       {
@@ -543,47 +543,47 @@
       }
     },
     "ru": {
-      "title": "Crimson Dossier",
-      "fullTitle": "Crimson Dossier: Алое досье",
+      "title": "Багровое досье (Crimson Dossier)",
+      "fullTitle": "Crimson Dossier: Багровое досье",
       "statusLabel": "Релиз v1.1.2 · Android",
       "genre": "Нуарный детектив-дедукция · Офлайн",
-      "shortDesc": "Мобильный нуар-детектив 1928–1936 гг. в духе The Case of the Golden Idol и Return of the Obra Dinn. 9 запутанных дел, 140 озвученных реплик, 20 тактильных мини-игр и Доска заговора «Алая Пломба». Полностью офлайн и без подсказок-спойлеров.",
+      "shortDesc": "Девять закрытых дел 1928–1936 годов, сшитых одной тайной сетью «Алая Пломба». Свидетели врут, подсказок нет: вскрывайте тайники, сличайте протоколы и сами вписывайте имена виновных в свиток вердикта. Около 130 озвученных реплик, без интернета.",
       "longDesc": [
-        "1928–1936 годы. За чередой закрытых убийств, поддельных векселей и таинственных исчезновений скрывается тайная сеть «Алая Пломба». В «Crimson Dossier / Алое досье» нет готовых ответов в диалогах: вы сами осматриваете места преступлений, вскрываете тайники, сличаете протоколы и вручную собираете картину ночи в свитках вердикта.",
-        "Кампания объединяет 9 самостоятельных расследований в трёх актах, 144 нуарные иллюстрации в книжно-гравюрной эстетике, 140 озвученных реплик сыщика и подозреваемых, 20 тактильных мини-игр и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Игра работает полностью без интернета и поддерживает режим «Чистый сыщик» без наводок."
+        "Архив 1928–1936 годов: убийства в запертых кабинетах, поддельные векселя и пропавшие свидетели. В «Багровом досье» диалоги не выдают готовых решений. Вы осматриваете комнаты, сверяете показания, вскрываете вещдоки руками и восстанавливаете ход ночи без угадайки.",
+        "Три акта кампании включают 9 самостоятельных расследований, 144 нуарные гравюры, ~130 озвученных реплик сыщика и подозреваемых, 20 головоломок с вещдоками и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Доступен режим «Чистый сыщик» без наводок."
       ],
       "tags": [
         "9 дел · 1928–1936",
-        "140 озвучек",
-        "20 мини-игр",
-        "100% офлайн"
+        "~130 озвучек",
+        "20 вещдоков",
+        "Офлайн"
       ],
       "storesNote": "Доступно в Huawei AppGallery и как официальная офлайн-сборка v1.1.2 (GitHub Releases) · Публикация в RuStore готовится",
-      "coverAlt": "Crimson Dossier (Алое досье): нуарный детектив-дедукция 1928–1936",
+      "coverAlt": "Crimson Dossier (Багровое досье): нуарный детектив-дедукция 1928–1936",
       "features": [
         {
           "title": "9 дел и Доска заговора «Алая Пломба»",
           "text": "Три акта расследований 1928–1936 годов, связанные единой Доской заговора из 9 узлов и финальным Мета-делом с тремя концовками."
         },
         {
-          "title": "Честная дедукция без спойлеров",
-          "text": "В духе Golden Idol и Obra Dinn: восстанавливайте хронологию, мотивы и виновников в свитках вердикта с защитой от слепого перебора и режимом «Чистый сыщик»."
+          "title": "Дедукция без спойлеров",
+          "text": "Как в Golden Idol и Obra Dinn, здесь нужно самим собрать хронологию, мотивы и имена в свитке вердикта. Защита от слепого перебора и режим «Чистый сыщик» не дают угадать ответ наугад."
         },
         {
-          "title": "140 озвученных реплик и 13 тем",
-          "text": "Все 27 подозреваемых в 9 делах и сыщик говорят уникальными голосами в очных ставках и прологах под авторский нуарный саундтрек."
+          "title": "~130 озвученных реплик и 13 тем",
+          "text": "Все 27 подозреваемых в 9 делах и сам сыщик говорят разными голосами в очных ставках и прологах под нуарный саундтрек."
         },
         {
-          "title": "20 тактильных мини-игр",
-          "text": "Вскрывайте тайники, собирайте разорванные векселя, очищайте часы от сажи, подбирайте шифры и исследуйте конверты с виброоткликом."
+          "title": "20 вещдоков руками",
+          "text": "Вскрывайте тайники, склеивайте порванные векселя, счищайте сажу с карманных часов, подбирайте шифры и проверяйте конверты с виброоткликом."
         },
         {
-          "title": "144 нуарные гравюры и адаптивный интерфейс",
-          "text": "Эстетика стола детектива: тёмное дерево, состаренная бумага, латунь и сургуч. Поддерживаются портрет, ландшафт и крупный шрифт до 200%."
+          "title": "144 нуарные гравюры и адаптивный экран",
+          "text": "Стол детектива из тёмного дерева, старой бумаги, латуни и сургуча. Поддерживаются портрет, альбомный режим и крупный шрифт до 200%."
         },
         {
-          "title": "100% офлайн и 0 разрешений",
-          "text": "Без обязательного интернета, pay-to-win и учётных записей. Весь прогресс хранится локально на устройстве."
+          "title": "Полный офлайн и 0 разрешений",
+          "text": "Без интернета, учётных записей и сбора данных. Все протоколы и заметки хранятся локально на устройстве."
         }
       ],
       "systemRequirements": [
@@ -597,7 +597,7 @@
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Разрешения Android",
@@ -605,7 +605,7 @@
         },
         {
           "label": "Язык игры",
-          "value": "Русский (текст и 140 озвученных реплик)"
+          "value": "Русский (текст и ~130 озвученных реплик)"
         }
       ]
     },
@@ -614,43 +614,43 @@
       "fullTitle": "Crimson Dossier: Noir Deduction Mystery",
       "statusLabel": "Release v1.1.2 · Android",
       "genre": "Noir Deduction Detective · Offline",
-      "shortDesc": "A 1928–1936 mobile noir deduction game inspired by The Case of the Golden Idol and Return of the Obra Dinn. 9 cases, 140 voiced lines, 20 tactile mini-games, and the Crimson Seal conspiracy board. 100% offline with zero spoiler hand-holding.",
+      "shortDesc": "Nine closed files from 1928–1936 tied together by a shadow network called the Crimson Seal. Witnesses lie, hints stay off: crack compartments, cross-check statements, and fill in every verdict scroll yourself. ~130 voiced lines, offline.",
       "longDesc": [
-        "1928–1936. Behind a trail of locked-room murders, forged promissory notes, and disappearances lurks a clandestine network known as the Crimson Seal. In Crimson Dossier, you never pick pre-chewed dialogue answers: you inspect crime scenes, crack secret compartments, cross-check witness protocols, and assemble each verdict scroll yourself.",
-        "The full campaign spans 9 interconnected cases across three acts, 144 noir woodcut-inspired illustrations, 140 Russian-voiced lines for suspects and detective prologues, 20 tactile physical mini-games, and a Conspiracy Board leading into a 3-ending Meta-Case. Runs 100% offline with a Pure Detective no-hints mode."
+        "Case archive, 1928–1936: locked-room murders, forged promissory notes, and vanished witnesses. Crimson Dossier never hands out answers in dialogue menus. You examine rooms, compare testimonies, work physical evidence by hand, and rebuild each night's chain of events.",
+        "Three acts bring 9 standalone cases, 144 noir woodcut illustrations, ~130 Russian-voiced lines for suspects and detective prologues, 20 hands-on evidence puzzles, and a Conspiracy Board leading into a 3-ending Meta-Case. Includes a no-hints Pure Detective mode."
       ],
       "tags": [
         "9 Cases · 1928–1936",
-        "140 Voiced Lines",
-        "20 Mini-Games",
-        "100% Offline"
+        "~130 Voiced Lines",
+        "20 Evidence Puzzles",
+        "Offline"
       ],
       "storesNote": "Available on Huawei AppGallery and as an official offline v1.1.2 APK (GitHub Releases) · RuStore release coming soon",
       "coverAlt": "Crimson Dossier: 1928–1936 noir deduction detective game",
       "features": [
         {
           "title": "9 Cases & Crimson Seal Conspiracy Board",
-          "text": "Three acts of 1928–1936 investigations tied together by a 9-node Conspiracy Board and a finale Meta-Case with three distinct endings."
+          "text": "Three acts of 1928–1936 investigations linked by a 9-node Conspiracy Board and a finale Meta-Case with three separate endings."
         },
         {
           "title": "Pure Deduction Without Spoilers",
-          "text": "Inspired by Golden Idol and Obra Dinn: reconstruct timelines, motives, and culprits on verdict scrolls with brute-force protection and Pure Detective mode."
+          "text": "In the vein of Golden Idol and Obra Dinn, you reconstruct timelines, motives, and culprits on verdict scrolls with brute-force protection and Pure Detective mode."
         },
         {
-          "title": "140 Voiced Lines & 13 Noir Tracks",
-          "text": "All 27 suspects across 9 cases and the detective feature distinct Russian voiceover across confrontations and prologues."
+          "title": "~130 Voiced Lines & 13 Noir Tracks",
+          "text": "All 27 suspects across 9 cases and the detective speak in separate Russian voices across confrontations and prologues."
         },
         {
-          "title": "20 Tactile Investigation Mini-Games",
-          "text": "Reassemble torn promissory notes, inspect soot-covered clocks, open sealed envelopes, and crack ciphers with subtle haptic feedback."
+          "title": "20 Hands-On Evidence Puzzles",
+          "text": "Piece together torn promissory notes, wipe soot from pocket watches, open wax-sealed envelopes, and crack ciphers with haptic feedback."
         },
         {
           "title": "144 Noir Illustrations & Accessible UI",
-          "text": "Dark wood, aged paper, brass, and crimson wax seal art direction with full portrait/landscape layout and up to 200% font scaling."
+          "text": "Dark wood, aged paper, brass, and crimson wax seal presentation with portrait/landscape support and up to 200% font scaling."
         },
         {
-          "title": "100% Offline & Zero Permissions",
-          "text": "No internet required, no pay-to-win, no accounts, and zero permissions. Every save stays strictly on your device."
+          "title": "Offline Play & 0 Permissions",
+          "text": "No internet required, no accounts, and 0 Android permissions. Every case save stays strictly on your device."
         }
       ],
       "systemRequirements": [
@@ -664,7 +664,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "Android Permissions",
@@ -672,7 +672,7 @@
         },
         {
           "label": "In-game Language",
-          "value": "Russian (UI & 140 voiced lines)"
+          "value": "Russian (UI & ~130 voiced lines)"
         }
       ]
     },
@@ -905,46 +905,46 @@
     },
     "ru": {
       "title": "Часовой Ларь",
-      "fullTitle": "Часовой Ларь: Тактильный 3D-пазл",
+      "fullTitle": "Часовой Ларь: Механическая 3D-головоломка",
       "statusLabel": "Релиз v1.2.1 · ПК / Android",
-      "genre": "Тактильная 3D-головоломка · Офлайн",
-      "shortDesc": "Санкт-Петербург, 1899 год. В тихой мастерской пропавшего часовщика Воронова остались четыре антикварные механические шкатулки. Вращайте ларцы на 360°, тяните латунные засовы, просвечивайте скрытые шестерни Янтарным Моноклем и раскройте тайну эфирного кристалла.",
+      "genre": "Камерная 3D-головоломка · Офлайн",
+      "shortDesc": "Петербург, 1899 год. Часовщик Воронов исчез, оставив на столе четыре запертых ларца из берёзы и латуни. Крутите шкатулки в руках, двигайте засовы по пазам и смотрите сквозь стенки в Янтарный Монокль.",
       "longDesc": [
-        "Санкт-Петербург, 1899 год. На рабочем столе пропавшего петербургского часовщика Александра Петровича Воронова при свете керосиновой лампы стоят четыре ювелирных механических ларца. Каждый хранит запертый механизм, потайные шестерни и письмо-улику, ведущее к разгадке исчезновения мастера.",
-        "Камерная тактильная 3D-головоломка от первого лица, вдохновлённая классическими механическими шкатулками-диорамами. Здесь нет таймеров, навязчивых подсветок и «пиксель-хантинга»: вы сами осматриваете стыки карельской берёзы и старой латуни, тянете задвижки вдоль пазов, подбираете ключи и наводите Янтарный Монокль, чтобы увидеть скрытый механизм внутри корпуса."
+        "При свете керосиновой лампы на верстаке мастера Александра Воронова стоят четыре антикварных ларца. Внутри каждого спрятаны скрытые шестерни, запорные штифты и письмо-улика, шаг за шагом раскрывающее тайну эфирного кристалла.",
+        "Камерная 3D-головоломка от первого лица без таймеров и навязчивых подсветок. Вы сами осматриваете стыки карельской берёзы и потемневшей латуни, ведёте задвижки вдоль пазов, подбираете ключи и поднимаете Янтарный Монокль, чтобы разглядеть механизм внутри корпуса."
       ],
       "tags": [
         "4 главы-шкатулки",
         "Янтарный Монокль",
-        "ASMR-механизмы",
-        "100% офлайн · 6+"
+        "Звук мастерской",
+        "Офлайн · 6+"
       ],
       "storesNote": "Официальный APK v1.2.1 доступен напрямую · На модерации в VK Play (ПК), готовится релиз в Huawei AppGallery и RuStore",
       "coverAlt": "Часовой Ларь: антикварная 3D-шкатулка с латунным механизмом и эфирным кристаллом",
       "features": [
         {
-          "title": "4 уникальные 3D-шкатулки из Blender",
-          "text": "«Дорожный Хронометр», «Шкатулка Гравёра», «Астролябия Воронова» и «Сердце Маятника»: авторские диорамы из дерева, латуни и янтаря со своими замками, барабанами, кольцами и резонаторами."
+          "title": "Четыре ларца с разными механизмами",
+          "text": "«Дорожный Хронометр», «Шкатулка Гравёра», «Астролябия Воронова» и «Сердце Маятника». У каждого свои засовы, кодовые барабаны, поворотные кольца, резонаторы и письмо-улика внутри."
         },
         {
           "title": "Оптический Янтарный Монокль",
-          "text": "Переключайтесь в режим янтарной линзы, чтобы просвечивать стенки ларца, отслеживать пути внутренних штифтов, скрытые шестерни и гравированные римские руны."
+          "text": "Переключайтесь на янтарную линзу, чтобы просвечивать стенки ларца, отслеживать пути внутренних штифтов, скрытые шестерни и гравированные римские руны."
         },
         {
-          "title": "Тактильное взаимодействие и ASMR-звук",
-          "text": "Плавное вращение на 360° и приближение, весомые щелчки засовов, скрип дерева, звон ключей и 28 аутентичных звуков часовой мастерской."
+          "title": "Механика замков и звук мастерской",
+          "text": "Плавное вращение на 360°, тактильный ход латунных засовов, скрип дерева, звон ключей и 28 живых звуков часовой мастерской."
         },
         {
           "title": "Журнал писем и бережные подсказки",
-          "text": "Открывайте иллюстрированные письма-улики с гравюрами в Журнале; при желании доступна ненавязчивая 3-ступенчатая система подсказок по кнопке «?»."
+          "text": "Открывайте иллюстрированные письма-улики с гравюрами в Журнале; если застряли, доступна ненавязчивая 3-ступенчатая подсказка по кнопке «?»."
         },
         {
-          "title": "Честная одиночная кампания без спешки",
-          "text": "45–60 минут камерного вдумчивого прохождения, 100% офлайн, 0 системных разрешений, без таймеров энергии, pay-to-win и агрессивной монетизации."
+          "title": "Камерная кампания без спешки",
+          "text": "45–60 минут спокойного разбора механизмов без интернета, таймеров и системных разрешений Android."
         },
         {
-          "title": "Комфортная игра на ПК и подготовка Android",
-          "text": "Плавная работа на 60 FPS под Windows x64 с мышью (орбита, зум и перетаскивание деталей) и подготовленный тач-профиль под смартфоны Android."
+          "title": "Готовая версия для Android и сборка для ПК",
+          "text": "Для Android уже доступен APK v1.2.1 с управлением касаниями (орбита, зум и ход засовов), а версия для Windows x64 с мышью проходит модерацию в VK Play."
         }
       ],
       "systemRequirements": [
@@ -966,7 +966,7 @@
         },
         {
           "label": "Подключение",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Язык игры и рейтинг",
@@ -976,46 +976,46 @@
     },
     "en": {
       "title": "Clockwork Vault",
-      "fullTitle": "Clockwork Vault (Chasovoy Lar): Tactile 3D Puzzle",
+      "fullTitle": "Clockwork Vault (Chasovoy Lar): Mechanical 3D Puzzle",
       "statusLabel": "Release v1.2.1 · PC / Android",
-      "genre": "Tactile 3D Puzzle Box · Offline",
-      "shortDesc": "Saint Petersburg, 1899. Inside the quiet workshop of vanished watchmaker A. P. Voronov sit four intricate mechanical puzzle boxes. Orbit each diorama in 360°, slide brass latches, peer inside through the Amber Monocle, and uncover the secret of the ether crystal.",
+      "genre": "3D Mechanical Puzzle Box · Offline",
+      "shortDesc": "Saint Petersburg, 1899. Watchmaker A. P. Voronov vanished, leaving four locked birch-and-brass chests on his desk. Turn each box in 360°, slide latches along their tracks, and look straight through the wood with the Amber Monocle.",
       "longDesc": [
-        "Saint Petersburg, 1899. Under the warm glow of a kerosene lamp in missing watchmaker Alexander Voronov's workshop rest four handcrafted mechanical puzzle boxes. Every chest conceals interlocking gears, hidden compartments, and an illustrated letter shedding light on the master's disappearance.",
-        "Clockwork Vault (Chasovoy Lar) is a chamber-scale first-person tactile 3D puzzle inspired by classic mechanical box dioramas. With no timers or hand-holding highlights, you examine carved birch and aged brass seams yourself, pull latches along physical grooves, turn keys, and engage the optical Amber Monocle to reveal concealed mechanisms within."
+        "Under a warm kerosene lamp in the quiet workshop sit four intricate puzzle boxes. Each chest conceals hidden gear trains, sliding pins, and an illustrated clue letter piecing together the mystery of the ether crystal.",
+        "Clockwork Vault (Chasovoy Lar) is a calm first-person 3D mechanical puzzle with no countdowns or flashing hints. Examine carved birch and aged brass seams yourself, pull bolts along physical grooves, fit keys, and raise the Amber Monocle to trace concealed inner locks."
       ],
       "tags": [
         "4 Puzzle Boxes",
         "Amber Monocle",
-        "ASMR Clockwork",
-        "100% Offline · 6+"
+        "Workshop Audio",
+        "Offline · 6+"
       ],
       "storesNote": "Official Android APK v1.2.1 available directly · In VK Play (PC) review, Huawei AppGallery and RuStore coming soon",
       "coverAlt": "Clockwork Vault: antique brass-and-wood 3D puzzle box with glowing ether crystal",
       "features": [
         {
           "title": "4 Handcrafted 3D Diorama Boxes",
-          "text": "Traveling Chronometer, Engraver's Box, Voronov's Astrolabe, and Heart of the Pendulum: custom Blender PBR boxes with unique latches, code drums, rotating rings, and resonators."
+          "text": "Traveling Chronometer, Engraver's Box, Voronov's Astrolabe, and Heart of the Pendulum. Each chest features its own latches, code drums, rotating rings, resonators, and letter inside."
         },
         {
           "title": "Optical Amber Monocle",
-          "text": "Activate the amber lens to peer right through wooden panels, inspect internal gear trains, trace hidden pin paths, and uncover engraved Roman numerals."
+          "text": "Raise the amber lens to peer right through wooden panels, inspect internal gear trains, trace hidden pin paths, and read engraved Roman numerals."
         },
         {
-          "title": "Tactile Controls & ASMR Clockwork Audio",
-          "text": "Smooth 360° orbit and zoom paired with 28 crisp mechanical audio cues: brass clicks, turning tumblers, key locks, and a quiet workshop music box."
+          "title": "Hands-On Locks & Workshop Soundscape",
+          "text": "Smooth 360° orbit and zoom paired with 28 crisp mechanical sounds: brass clicks, turning tumblers, key locks, and a quiet music box."
         },
         {
           "title": "Illustrated Letter Journal & Gentle Hints",
-          "text": "Collect four engraved clue letters in your Journal, with an optional non-intrusive 3-step hint system whenever you want a gentle nudge."
+          "text": "Collect four engraved clue letters in your Journal, with an optional 3-step hint button whenever you want a quiet nudge."
         },
         {
-          "title": "Fair Standalone Campaign",
-          "text": "45–60 minutes of unhurried deduction, 100% offline, with zero system permissions, no energy timers, and no pay-to-win mechanics."
+          "title": "Unhurried Standalone Campaign",
+          "text": "45–60 minutes of focused mechanical deduction offline, with 0 system permissions and no timers."
         },
         {
-          "title": "Smooth PC Play & Upcoming Android",
-          "text": "Stable 60 FPS on Windows x64 with precise mouse orbit, zoom, and latch dragging, plus a dedicated touch layout prepared for Android."
+          "title": "Live Android Build & PC Edition",
+          "text": "Play now via the direct v1.2.1 Android APK built for touch orbit, zoom, and latch dragging, while the Windows x64 mouse edition is in VK Play review."
         }
       ],
       "systemRequirements": [
@@ -1037,7 +1037,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "In-game Language & Rating",
@@ -1109,7 +1109,7 @@
           },
           "caption": {
             "ru": "6 разных бронетягачей: Бурлак и быстрый таранник Клин открыты со старта",
-            "en": "6 distinct armored rigs: Burlak & agile rammer Klin unlocked at start"
+            "en": "6 asymmetric armored rigs: Burlak & agile rammer Klin unlocked at start"
           }
         },
         {
@@ -1121,7 +1121,7 @@
           },
           "caption": {
             "ru": "8 контрастных биомов от ржавой промзоны и янтарных штолен до льдов S7",
-            "en": "8 distinct biomes from rusted furnaces and amber mines to icy Sector 7"
+            "en": "8 contrasting biomes from rusted furnaces and amber mines to icy Sector 7"
           }
         },
         {
@@ -1252,44 +1252,44 @@
       "title": "Трасса-0",
       "fullTitle": "Трасса-0: Бронеконвой",
       "statusLabel": "Релиз v1.3.0 · Android (APK)",
-      "genre": "Дизельпанк road-shooter · Конструктор 4×3 · Офлайн",
-      "shortDesc": "Контактный дизельпанк road-shooter для одной руки. Выбирайте из 6 бронетягачей, тюнингуйте кузов (19 покрасок и обвесы), собирайте палубу 4×3 со Сварными Химерами и штурмуйте 8 биомов с Титанами. 60 FPS и ноль доната.",
+      "genre": "Дизельпанк-боевик на трассе · Конструктор 4×3 · Офлайн",
+      "shortDesc": "Трасса-0 перекрыта Правлением, но последний бронеконвой идёт на прорыв. Соберите грузовик на палубе 4×3, сваривайте пушки в Химеры и пробивайтесь через 8 биомов с Титанами одной рукой.",
       "longDesc": [
-        "Трасса-0 закрыта по приказу Правления. Последний бронеконвой с живым Янтарным Стержнем идёт на прорыв через 8 контрастных биомов: промтракты, ржавые шлаковые печи, янтарные штольни, грозовые виадуки и ледяные разломы. Управляйте тягачом одной рукой в портретном формате: маневрируйте по 8 полосам, выходите на встречку за ×1.5 добычи, сшибайте обломки в бильярд и перелетайте минные поля с автовозов-трамплинов.",
-        "Выбирайте из 6 асимметричных машин (Бурлак и быстрый таранник Клин доступны со старта), настраивайте внешний вид в Гараже (19 покрасок, полосы, носовые обвесы и трофеи боссов) и перестраивайте кузов на палубе 4×3 из 28 модулей, 12 Сварных Химер, 4 Концернов, 10 Прототипов и 5 штурманов. Уже после 1-го рейса открываются Разведка биомов и «Свалка-Спринт», а вся кампания и эндгейм работают 100% офлайн."
+        "В кузове живой Янтарный Стержень, впереди 8 полос ржавой промзоны, шлаковых печей, янтарных штолен, грозовых виадуков и ледяных разломов. Ведите тягач одной рукой в портрете: уходите на встречку за ×1.5 добычи, сшибайте горящие обломки в бильярд и прыгайте через минные поля с автовозов-трамплинов.",
+        "На выбор 6 разных машин (Бурлак и таранник Клин открыты со старта), гаражный тюнинг с 19 покрасками, полосами и трофеями боссов, плюс сборка палубы 4×3 из 28 модулей, 12 Сварных Химер, 4 Концернов, 10 Прототипов и 5 штурманов. Уже после 1-го рейса открываются Разведка биомов и «Свалка-Спринт», всё без сети."
       ],
       "tags": [
         "Конструктор 4×3",
         "6 машин и Тюнинг",
-        "Одной рукой · 60 FPS",
-        "100% офлайн"
+        "Одной рукой",
+        "Офлайн"
       ],
       "storesNote": "Официальная подписанная сборка Velavant (v1.3.0, APK 59 МБ) с GitHub Releases · На модерации в Huawei AppGallery, черновик готов в RuStore",
-      "coverAlt": "Трасса-0: Бронеконвой. Дизельпанк road-shooter с конструктором бронетягача 4×3",
+      "coverAlt": "Трасса-0: Бронеконвой. Дизельпанк-боевик на трассе с конструктором бронетягача 4×3",
       "features": [
         {
           "title": "6 бронетягачей и Тюнинг прямо в Гараже",
-          "text": "Бурлак и таранник Клин открыты с 1-й минуты, ещё 4 уникальных шасси открываются по ходу кампании. 19 покрасок корпуса, полосы, клыки/отвалы и ручной выбор трофеев Титанов видны и в диораме, и в бою."
+          "text": "Бурлак и таранник Клин открыты с первой минуты, ещё 4 асимметричных шасси открываются по кампании. 19 покрасок, полосы, клыки-отвалы и трофеи Титанов видны и в гараже, и на трассе."
         },
         {
           "title": "Конструктор палубы 4×3 и 12 Сварных Химер",
           "text": "28 модулей с физикой центра тяжести и Огневыми Цепями, 12 свариваемых гибридов-Химер, 4 Инженерных Концерна (2/4/6), 10 Контрабандных Прототипов и эволюции стволов прямо в бою."
         },
         {
-          "title": "Живая 8-полосная трасса и 8 контрастных биомов",
-          "text": "Разные карты от ржавой Промзоны и Янтарных штолен до ледяного разлома S7 + ранняя Разведка биомов после 1-го рейса, бильярд обломков, автовозы-трамплины и погони с Бронепоездом."
+          "title": "8-полосная трасса и 8 контрастных биомов",
+          "text": "От ржавой Промзоны и Янтарных штолен до ледяного разлома S7: ранняя Разведка биомов после 1-го рейса, бильярд обломков, автовозы-трамплины и погони с Бронепоездом."
         },
         {
           "title": "5 штурманов, Рация 2.0 и Немезида",
-          "text": "Нанимайте штурманов с уникальными пассивками, модами Шквала и квестами, слушайте 108 озвученных реплик по рации и мстите рейдеру-Немезиде, вернувшемуся с копией вашей лучшей пушки."
+          "text": "Нанимайте штурманов со своими навыками, модами Шквала и личными заданиями, слушайте 108 озвученных реплик по рации и мстите рейдеру-Немезиде, вернувшемуся с копией вашей лучшей пушки."
         },
         {
-          "title": "6 эндгейм-режимов и оффлайн-коды T0-XXXX",
+          "title": "6 эндгейм-режимов и коды билдов T0-XXXX",
           "text": "Градус Безумия (1–20), 5-минутный рогалик-драфт «Свалка-Спринт», 18 Контрактов-Пазлов, Босс-Раш, Стрельбище, Дуэль с Призраком своего билда, Рейс Дня и Музей Трофеев с Джукбоксом."
         },
         {
-          "title": "60 FPS, доступность и честный офлайн",
-          "text": "Удобное управление одной рукой (Правша/Левша), 3 палитры дальтоников, масштаб шрифта до 130%, 3 слота сохранений, 0 рекламы, 0 доната и 0 сетевых разрешений."
+          "title": "Одной рукой, без сети и с настройкой экрана",
+          "text": "Хват для правши и левши, 3 палитры для дальтоников, шрифт до 130%, 3 слота сохранений, без рекламы и сетевых разрешений."
         }
       ],
       "systemRequirements": [
@@ -1303,7 +1303,7 @@
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Разрешения Android",
@@ -1319,20 +1319,20 @@
       "title": "Trassa-0",
       "fullTitle": "Trassa-0: Armored Convoy",
       "statusLabel": "Release v1.3.0 · Android (APK)",
-      "genre": "Dieselpunk Road-Shooter · 4×3 Deck Builder · Offline",
-      "shortDesc": "One-handed dieselpunk road-shooter & armored truck builder. Choose from 6 rigs, customize with 19 paints & body gear, engineer a 4×3 deck with 12 Welded Chimeras, and conquer 8 contrasting biomes. 60 FPS, zero IAP, 100% offline.",
+      "genre": "Dieselpunk Convoy Action · 4×3 Rig Builder · Offline",
+      "shortDesc": "Highway Zero is sealed by the Directorate, yet the last armored convoy is making a break for it. Wire weapons onto a 4×3 truck deck, weld guns into Chimeras, and smash through 8 Titan-guarded biomes one-handed.",
       "longDesc": [
-        "Highway Zero is sealed by the Directorate. The last armored convoy carrying a live Amber Core breaks through 8 distinct biomes: rusted smelter yards, amber mines, storm viaducts, and cryo rifts. Drive one-handed in portrait view across 8 lanes: risk oncoming lanes for ×1.5 scrap, play flaming wreck billiards, and launch off carrier ramps over mines and boss lasers.",
-        "Pick from 6 asymmetric trucks (Burlak and agile rammer Klin unlocked from minute one), customize your rig in the Garage (19 hull paints, stripes, nose gear, and boss trophies), and build on a 4×3 deck with 28 modules, 12 Welded Chimeras, 4 Concerns, 10 Prototypes, and 5 navigators. Early Biome Recon and Scrap Sprint open after your very first run, 100% offline."
+        "With a live Amber Core strapped to the bed, push through 8 lanes of rusted smelter yards, amber shafts, storm viaducts, and cryo rifts. Steer one-handed in portrait view: weave into oncoming traffic for ×1.5 scrap, knock flaming wrecks like billiards, and launch off carrier ramps over minefields.",
+        "Choose from 6 asymmetric rigs (Burlak and agile rammer Klin unlocked from minute one), customize your hull in the Garage (19 paints, stripes, nose gear, and boss trophies), and assemble a 4×3 deck from 28 modules, 12 Welded Chimeras, 4 Concerns, 10 Prototypes, and 5 navigators. Biome Recon and Scrap Sprint open right after your first run, completely offline."
       ],
       "tags": [
         "4×3 Rig Builder",
         "6 Trucks & Tuning",
-        "One-Hand · 60 FPS",
-        "100% Offline"
+        "One-Hand Play",
+        "Offline"
       ],
       "storesNote": "Official signed Velavant build (v1.3.0, 59 MB APK) via GitHub Releases · In Huawei AppGallery review, RuStore draft ready",
-      "coverAlt": "Trassa-0: Armored Convoy. Dieselpunk road-shooter with 4×3 armored rig builder",
+      "coverAlt": "Trassa-0: Armored Convoy. Dieselpunk highway action with 4×3 armored rig builder",
       "features": [
         {
           "title": "6 Armored Rigs & Live Garage Tuning",
@@ -1344,19 +1344,19 @@
         },
         {
           "title": "8 Contrasting Biomes & Contact Physics",
-          "text": "Distinct road palettes from rusted furnaces and amber shafts to icy Sector 7 with early Biome Recon after run 1, flaming wreck billiards, 2D ramp jumps, and Armored Train chases."
+          "text": "Road zones from rusted furnaces and amber shafts to icy Sector 7 with early Biome Recon after run 1, flaming wreck billiards, 2D ramp jumps, and Armored Train chases."
         },
         {
           "title": "5 Navigators, Live Radio & Nemesis",
-          "text": "Recruit cabin navigators with unique passives, Overdrive mods, and quests, hear 108 Russian-voiced radio lines, and hunt down Nemesis raiders wielding copies of your top weapon."
+          "text": "Recruit cabin navigators with individual skills, Overdrive mods, and quests, hear 108 Russian-voiced radio lines, and hunt down Nemesis raiders wielding copies of your top gun."
         },
         {
           "title": "6 Endgame Modes & T0-XXXX Codes",
-          "text": "Madness Heat (1–20), 5-minute Scrap Sprint draft roguelite, 18 Puzzle Contracts, Boss Rush, Shooting Range, Champion Ghost Duel, deterministic Daily Runs, Trophy Museum & Jukebox."
+          "text": "Madness Heat (1–20), 5-minute Scrap Sprint draft roguelite, 18 Puzzle Contracts, Boss Rush, Shooting Range, Champion Ghost Duel, Daily Runs, Trophy Museum & Jukebox."
         },
         {
-          "title": "60 FPS, Accessibility & True Offline",
-          "text": "One-hand ergonomics (Left/Right presets), 3 colorblind palettes, up to 130% UI font scaling, 3 save slots, zero ads, zero IAP, and zero network permissions."
+          "title": "One-Hand Ergonomics & Offline Play",
+          "text": "Left/Right hand layouts, 3 colorblind palettes, up to 130% UI font scaling, 3 save slots, no ads, no IAP, and 0 network permissions."
         }
       ],
       "systemRequirements": [
@@ -1370,7 +1370,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "Android Permissions",
@@ -1410,8 +1410,8 @@
             "en": "Prismforge. Last Light cascade shot: prism split, mirror bounce, and Ruby shatter for -253 damage"
           },
           "caption": {
-            "ru": "Каскад «Последнего света»: 100% точный прогноз и тройной рубиновый залп",
-            "en": "Last Light cascade: 100% exact preview and triple Ruby burst"
+            "ru": "Каскад «Последнего света»: точный расчёт луча и тройной рубиновый залп",
+            "en": "Last Light cascade: exact pre-shot forecast and triple Ruby burst"
           }
         },
         {
@@ -1422,8 +1422,8 @@
             "en": "Prismforge: Sphere 5 boss Archon of Light on the Twin Spark frame with dual emitters and damage thresholds"
           },
           "caption": {
-            "ru": "Архонт Света и Двойная Искра: 5 уникальных Оправ и пороги боссов",
-            "en": "Archon of Light & Twin Spark: 5 distinct Frames and boss thresholds"
+            "ru": "Архонт Света и Двойная Искра: 5 Оправ и пороги урона боссов",
+            "en": "Archon of Light & Twin Spark: 5 Frames and boss thresholds"
           }
         },
         {
@@ -1448,18 +1448,6 @@
           "caption": {
             "ru": "16 Реликвий Излучателя, меняющих правила сборки на весь забег",
             "en": "16 Emitter Relics that bend the optical rules of your run"
-          }
-        },
-        {
-          "src": "/assets/projects/prismforge/05_tutorial.webp",
-          "aspect": "portrait",
-          "alt": {
-            "ru": "Лучелом. Уровень-учитель Латунный Манекен с пошаговым обучением руками одной рукой на 9:16",
-            "en": "Prismforge. Brass Dummy hands-on tutorial designed for one-handed 9:16 portrait play"
-          },
-          "caption": {
-            "ru": "30-секундный Уровень-учитель и хват одной рукой с затвором 0.25 с",
-            "en": "30-second hands-on tutorial and one-hand ergonomics with a 0.25s shutter"
           }
         }
       ]
@@ -1579,43 +1567,43 @@
       "fullTitle": "Лучелом (Prismforge)",
       "statusLabel": "Релиз v1.0.0 · Android (APK)",
       "genre": "Оптический билд-рогалик · 9:16 одной рукой · Офлайн",
-      "shortDesc": "Офлайн оптический билд-рогалик в эстетике ювелирной обсерватории. Расставляйте кристаллы на гекс-оправе, расщепляйте лучи и рискуйте расколом «Последнего света» ради залпа. 72 кристалла, 5 Оправ, 10 уровней Затмения, 60 FPS и 0 разрешений.",
+      "shortDesc": "Расставьте кристаллы в латунной астролябии, сверьте точный расчёт лучей до выстрела и решите: сберечь камень или взорвать его «Последним светом» ради решающего залпа. 72 кристалла, 5 Оправ, офлайн.",
       "longDesc": [
-        "Собирайте смертоносные оптические схемы внутри латунной астролябии: перетаскивайте и поворачивайте кристаллы одной рукой, наблюдайте 100% точный прогноз урона и расколов до выстрела, затем зажимайте затвор ПУСК на 0.25 с и смотрите, как хрустальный каскад разносит Стража.",
-        "Главная дилемма каждого хода: поберечь кристалл ради премии «Чистый луч» или сознательно взорвать сердце сборки «Последним светом» и потом решать судьбу Скола в Мастерской (Спаять, Распылить или Перековать). В игре 5 Сфер, 5 Оправ, 72 кристалла, 16 Реликвий, Затмение A0–A10, Ежедневный забег и Бесконечная Сфера без рекламы и интернета."
+        "Вы строите оптические схемы на гекс-оправе из 19 гнёзд одной рукой: поворачиваете призмы и зеркала, видите каждое отражение и раскол заранее, а затем зажимаете затвор ПУСК на четверть секунды и запускаете хрустальный каскад по Стражу.",
+        "В каждом ходе есть выбор: получить премию «Чистый луч» или сознательно разбить ключевой кристалл, а после боя решить судьбу Скола в Мастерской (Спаять, Распылить или Перековать). Внутри 5 Сфер, 16 Реликвий, Затмение A0–A10, Ежедневный забег и Бесконечная Сфера без рекламы и интернета."
       ],
       "tags": [
         "Оптический рогалик",
         "72 кристалла · 5 Оправ",
-        "Одной рукой · 60 FPS",
-        "100% офлайн"
+        "Одной рукой",
+        "Офлайн"
       ],
       "storesNote": "Официальная подписанная сборка Velavant (v1.0.0, 32 МБ APK) через GitHub Releases · На модерации в Huawei AppGallery, готовится к RuStore",
-      "coverAlt": "Лучелом (Prismforge): оптический билд-рогалик в стиле ювелирной обсерватории",
+      "coverAlt": "Лучелом (Prismforge): оптический билд-рогалик внутри латунной астролябии",
       "features": [
         {
-          "title": "100% точный прогноз до выстрела",
-          "text": "Каждое отражение, цветной перекрёсток, Призматический Аккорд и будущий раскол кристалла видны заранее. Затвор удержания 0.25 с и мгновенный СБРОС полностью исключают случайные промахи пальцем."
+          "title": "Точный расчёт луча до выстрела",
+          "text": "Каждое отражение, цветной перекрёсток, Призматический Аккорд и будущий раскол видны заранее. Удержание затвора 0.25 с и мгновенный СБРОС защищают от случайного нажатия."
         },
         {
           "title": "Механика «Последнего света» и 3 пути Скола",
-          "text": "Рискните кристаллом ради мощного залпа сейчас или берегите его до Босса. После боя любой Скол можно Спаять, Распылить на Люмены и запас или Перековать в редкий образец."
+          "text": "Пожертвуйте кристаллом ради мощного залпа сейчас или берегите его до Босса. После боя любой Скол можно Спаять, Распылить на Люмены и запас или Перековать в редкий образец."
         },
         {
           "title": "3 равноценных архетипа без глухих иммунитетов",
-          "text": "Комбинируйте Отражения, цветной Спектр и взрывной «Последний свет» на гекс-оправе из 19 гнёзд. Ни один страж не ломает сборку глухим иммунитетом к цвету."
+          "text": "Комбинируйте Отражения, цветной Спектр и взрывной «Последний свет» на оправе из 19 гнёзд. Ни один страж не ломает сборку глухим иммунитетом к цвету."
         },
         {
           "title": "72 кристалла, 5 Оправ и 16 Реликвий",
-          "text": "От классической Астролябии и Зеркального Обода до двухлучевой Двойной Искры, Хрупкой Филиграни и Фокус-Призмы: каждая Оправа меняет геометрию задач."
+          "text": "От классической Астролябии и Зеркального Обода до двухлучевой Двойной Искры, Хрупкой Филиграни и Фокус-Призмы. Каждая Оправа задаёт свою геометрию поля."
         },
         {
           "title": "Затмение A0–A10, Забег дня и Бесконечная Сфера",
-          "text": "Пройдите 5 Сфер (20 боёв), откройте 10 ступеней Затмения с нарастающим давлением, соревнуйтесь на офлайн-сиде дня и проверяйте пределы билда в Сфере 6+."
+          "text": "Пройдите 5 Сфер (20 боёв), откройте 10 ступеней Затмения с нарастающим давлением, проверьте сборку в ежедневном забеге без сети и уйдите в Сферу 6+."
         },
         {
-          "title": "60 FPS, доступность 200% и 0 разрешений",
-          "text": "Компактный APK 32 МБ, честный атомарный автосейв после каждого действия, масштаб шрифта до 200%, 30-секундный Уровень-учитель и 0 сетевых разрешений."
+          "title": "Компактная сборка, шрифт 200% и 0 разрешений",
+          "text": "APK весит ~32 МБ, автосохранение срабатывает после каждого хода, шрифт увеличивается до 200%, а обучение занимает полминуты. Без сети и разрешений Android."
         }
       ],
       "systemRequirements": [
@@ -1629,7 +1617,7 @@
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Разрешения Android",
@@ -1646,31 +1634,31 @@
       "fullTitle": "Prismforge (Luchelom)",
       "statusLabel": "Release v1.0.0 · Android (APK)",
       "genre": "Optical Build Roguelike · One-Hand 9:16 · Offline",
-      "shortDesc": "Offline optical build-roguelike set inside a gilded observatory. Place and rotate crystals on a hex frame, split beams, and risk Last Light shatters for massive cascades. 72 crystals, 5 Frames, 10 Eclipse tiers, 60 FPS, and zero permissions.",
+      "shortDesc": "Arrange crystals inside a brass astrolabe, read the exact beam calculation before committing, and decide whether to keep a gem intact or shatter it in a Last Light burst. 72 crystals, 5 Frames, offline.",
       "longDesc": [
-        "Engineer lethal light circuits inside a brass astrolabe: drag and tap-rotate crystals one-handed, read a 100% exact damage and shatter preview before committing, then hold the 0.25s shutter to unleash a crystalline cascade across the board.",
-        "Every turn poses a sharp risk-reward dilemma: protect your centerpiece for a Clean Beam bonus or intentionally shatter it in a Last Light burst, then choose each Shard's fate in the Workshop (Solder, Dust, or Reforge). Includes 5 Spheres, 5 Frames, 72 crystals, 16 Relics, Eclipse A0–A10, offline Daily Runs, and Endless Sphere with zero ads or tracking."
+        "Build lethal light circuits across a 19-socket hex frame with one hand: drag and tap-rotate prisms and mirrors, inspect every bounce and shatter ahead of time, then hold the 0.25s shutter to fire a crystalline cascade across the Guardian.",
+        "Every turn sets up a clean dilemma: keep your centerpiece intact for a Clean Beam bonus or break it on purpose and decide each Shard's fate in the Workshop (Solder, Dust, or Reforge). Includes 5 Spheres, 16 Relics, Eclipse A0–A10, Daily Runs, and Endless Sphere with no ads or tracking."
       ],
       "tags": [
         "Optical Roguelike",
         "72 Crystals · 5 Frames",
-        "One-Hand · 60 FPS",
-        "100% Offline"
+        "One-Hand Play",
+        "Offline"
       ],
       "storesNote": "Official signed Velavant build (v1.0.0, 32 MB APK) via GitHub Releases · In Huawei AppGallery review, preparing for RuStore",
-      "coverAlt": "Prismforge: optical build-roguelike set in a gilded observatory",
+      "coverAlt": "Prismforge: optical build-roguelike set inside a brass astrolabe",
       "features": [
         {
-          "title": "100% Exact Pre-Shot Preview",
-          "text": "Every bounce, color intersection, Prismatic Chord, and crystal shatter is calculated with exact parity before firing. A 0.25s hold shutter and instant Reset eliminate accidental misclicks."
+          "title": "Exact Pre-Shot Forecast",
+          "text": "Every reflection, color intersection, Prismatic Chord, and crystal shatter is computed exactly before firing. A 0.25s hold shutter and instant Reset prevent accidental misclicks."
         },
         {
           "title": "Last Light Risk & 3 Shard Fates",
-          "text": "Sacrifice a key crystal for an explosive burst now or preserve it for the Sphere Boss. Between fights, Solder, Dust, or Reforge any Shard into higher-tier optics."
+          "text": "Sacrifice a key crystal for an explosive burst now or preserve it for the Sphere Boss. Between fights, Solder, Dust, or Reforge any Shard into higher-grade optics."
         },
         {
-          "title": "3 Balanced Archetypes, Zero Hard Immunities",
-          "text": "Combine Reflections, Prismatic Spectrum, and Last Light overload across a 19-socket hex frame without frustrating color-immune dead ends."
+          "title": "3 Balanced Archetypes, No Hard Immunities",
+          "text": "Combine Reflections, Prismatic Spectrum, and Last Light overload across a 19-socket hex frame without color-immune dead ends."
         },
         {
           "title": "72 Crystals, 5 Frames & 16 Relics",
@@ -1678,11 +1666,11 @@
         },
         {
           "title": "Eclipse A0–A10, Daily Run & Endless Sphere",
-          "text": "Conquer 5 Spheres (20 encounters), climb 10 escalating Eclipse difficulty tiers, play deterministic offline Daily seeds, and push builds into Sphere 6+."
+          "text": "Conquer 5 Spheres (20 encounters), climb 10 escalating Eclipse difficulty levels, play offline Daily Runs, and push builds into Sphere 6+."
         },
         {
-          "title": "60 FPS, 200% Font Scale & Zero Permissions",
-          "text": "Compact 32 MB APK, atomic autosave on every action, 200% UI font scaling, a 30-second hands-on tutorial, and zero Android permissions."
+          "title": "Compact APK, 200% Font Scale & 0 Permissions",
+          "text": "Lightweight 32 MB APK, instant autosave after every turn, 200% UI font scaling, a 30-second hands-on tutorial, and 0 Android permissions."
         }
       ],
       "systemRequirements": [
@@ -1696,7 +1684,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "Android Permissions",
@@ -1953,24 +1941,24 @@
       "title": "Проба 999",
       "fullTitle": "Проба 999: Симулятор мастера подделок 1995",
       "statusLabel": "Релиз v1.3.2 · Android / ПК",
-      "genre": "Тактильный нуар-симулятор · Офлайн",
-      "shortDesc": "Постсоветский нуар-симулятор подпольного мастера в ломбарде 1995 года: собирайте подделки из компромиссных материалов, бейте клеймо «999» ради ×3 выручки и выживите в дуэли проверок.",
+      "genre": "Нуар-симулятор мастера подделок · Офлайн",
+      "shortDesc": "Приволжск, осень 1995 года. Под зелёной лампой ломбарда вы собираете фальшивые слитки и часы из неидеальных металлов, бьёте клеймо «999» ради ×3 выручки и держите удар на проверке скупщика.",
       "longDesc": [
-        "Приволжск, осень 1995 года. За зелёным сукном под жёлтой лампой вы изготавливаете поддельные банковские слитки, царские червонцы, золотые печатки, швейцарские часы и антикварные реликвии для 10 колоритных покупателей и боссов.",
-        "Идеального рецепта не существует: свинец держит вес, но мнётся на напильнике; сталь звенит, но тянется к магниту; воск спасает от кислоты, но плавится зажигалкой и светится в УФ. Кампания охватывает 3 акта (15 дней, 45 заказов, 3 концовки), 8 подпольных уловок и 47 ASMR-звуков. Полностью офлайн."
+        "За зелёным сукном перед вами 10 колоритных покупателей и боссов, которым нужны банковские слитки, царские червонцы, золотые печатки и швейцарские часы. Идеального рецепта не существует: свинец держит вес, но мнётся на напильнике; сталь звенит, но тянется к магниту; воск спасает от кислоты, но плавится зажигалкой и светится в УФ.",
+        "Кампания охватывает 3 акта (15 дней, 45 заказов, 3 концовки), 8 подпольных уловок, 112+ озвученных реплик клиентов 90-х и 36 живых звуков инструментов верстака. Работает на Android и ПК без интернета."
       ],
       "tags": [
-        "Крафт руками",
+        "Верстак 1995",
+        "112+ озвуч. реплик",
         "Дуэль проверок",
-        "3 акта · 1995",
-        "100% офлайн"
+        "Офлайн"
       ],
       "storesNote": "Официальные сборки v1.3.2 (Android APK и ПК Windows) доступны напрямую; также на itch.io · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
       "coverAlt": "Проба 999: нуарный стол скупщика 1995 года с зелёной лампой, весами и золотым портсигаром",
       "features": [
         {
-          "title": "Физический конфликт материалов",
-          "text": "Выбирайте сердечник (латунь, свинец, сталь, бронза), сыпьте дробь на живых чашечных весах, наносите позолоту, точечный воск по 3 зонам, обжигайте горелкой и бейте клеймо «Б/П», «585» или «999»."
+          "title": "Слитки, весы и конфликт материалов",
+          "text": "Выбирайте сердечник (латунь, свинец, сталь, бронза), ловите тактильный баланс дроби на живых чашечных весах, кладите позолоту и воск по 3 зонам, обжигайте горелкой и бейте клеймо «Б/П», «585» или «999»."
         },
         {
           "title": "9 проверок и 4 перехвата",
@@ -1981,8 +1969,8 @@
           "text": "Пройдите путь от «Подвала у рынка» через «Скупку у вокзала» до «Закрытого аукциона авторитетов» (15 дней, 45 заказов, 3 босса и 3 концовки)."
         },
         {
-          "title": "Лавка уловок и 47 ASMR-звуков",
-          "text": "8 постоянных и расходных предметов (кварцевый песок, серная мазь, лак «Анти-УФ», конверт в ОБЭП) и сочный тактильный звук каждого инструмента."
+          "title": "Лавка уловок, 112+ реплик и живой звук",
+          "text": "Восемь постоянных и расходных предметов (кварцевый песок, серная мазь, лак «Анти-УФ», конверт в ОБЭП), 112+ озвученных реплик клиентов и 36 живых звуков напильника, весов, горелки и клейма."
         }
       ],
       "systemRequirements": [
@@ -1992,7 +1980,7 @@
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Разрешения Android",
@@ -2000,7 +1988,7 @@
         },
         {
           "label": "Язык и возраст",
-          "value": "Русский · 16+"
+          "value": "Русский (текст и 112+ озвученных реплик) · 16+"
         }
       ]
     },
@@ -2008,36 +1996,36 @@
       "title": "Proba 999",
       "fullTitle": "Proba 999: 1995 Underground Forger Simulator",
       "statusLabel": "Release v1.3.2 · Android / PC",
-      "genre": "Tactile Noir Crafting Sim · Offline",
-      "shortDesc": "A post-Soviet 1995 pawnshop noir simulator: forge gold bars, coins, and luxury watches from compromised materials, risk the 999 hallmark for ×3 payout, and survive tense inspection duels.",
+      "genre": "Noir Forgery Workbench Sim · Offline",
+      "shortDesc": "Privolzhsk, autumn 1995. Under a green pawnshop lamp, build counterfeit gold bars and luxury watches from flawed metals, strike the 999 hallmark for ×3 payout, and survive the buyer's inspection duel.",
       "longDesc": [
-        "Privolzhsk, autumn 1995. Under a green desk lamp, you hand-craft counterfeit gold bars, imperial coins, signet rings, Swiss watches, and antique relics for 10 eccentric buyers and underworld bosses.",
-        "Every material is a trade-off: lead matches weight but fails the file; steel rings true but betrays you to the magnet; wax blocks acid yet melts under flame and glows in UV light. Features a 3-act campaign (15 days, 45 orders, 3 endings), 8 shop tricks, and 47 ASMR sounds, 100% offline."
+        "Across the felt desk sit 10 eccentric buyers and underworld bosses looking for bank bars, imperial gold coins, signet rings, and Swiss watches. Every metal is a compromise: lead holds weight yet fails the file; steel rings clean yet sticks to the magnet; wax resists acid yet melts over a lighter and glows under UV.",
+        "Includes a 3-act campaign (15 days, 45 orders, 3 endings), 8 shop tricks, 112+ Russian-voiced client lines, and 36 workbench tool sounds. Runs offline on Android and Windows."
       ],
       "tags": [
-        "Hands-On Crafting",
+        "1995 Workbench",
+        "112+ Voiced Lines",
         "Inspection Duels",
-        "3 Acts · 1995 Noir",
-        "100% Offline"
+        "Offline"
       ],
       "storesNote": "Official v1.3.2 builds (Android APK & Windows PC) via direct download; also on itch.io · In Huawei AppGallery & VK Play review, RuStore release coming soon",
       "coverAlt": "Proba 999: 1995 noir pawnshop desk with green banker's lamp, brass scales, and gold case",
       "features": [
         {
-          "title": "Material Trade-Offs & Hands-On Craft",
-          "text": "Pick a metal core (brass, lead, steel, bronze), balance shot on live scales, swipe gold plating, apply zoned wax, scorch with a torch, and strike a hallmark (Unmarked, 585, or 999)."
+          "title": "Material Trade-Offs on the Workbench",
+          "text": "Pick a metal core (brass, lead, steel, bronze), pour shot onto live balance scales, swipe gold plating, apply zoned wax, scorch with a torch, and strike a hallmark (Unmarked, 585, or 999)."
         },
         {
           "title": "9 Inspection Tests & 4 Counter-Tricks",
-          "text": "Scales, acid, magnet, loupe, file, ring test, UV lamp, lighter, and scent. Stamping 999 multiplies payouts up to ×3 but triggers a hidden boss check you must disrupt with lamp dimmers, switched weights, or smoke."
+          "text": "Scales, acid, magnet, loupe, file, ring test, UV lamp, lighter, and scent. Stamping 999 triples payouts up to ×3 yet triggers a hidden check you can disrupt with lamp dimmers, switched weights, or cigarette smoke."
         },
         {
           "title": "3-Act Campaign & 10 Characters",
           "text": "Climb from the Market Basement to the Station Pawnshop and the Underground Boss Auction across 15 days, 45 orders, 3 bosses, and 3 endings."
         },
         {
-          "title": "Trick Shop & 47 ASMR Sounds",
-          "text": "Unlock 8 tools and consumables including anti-UV lacquer, sulfur paste, quartz grit, and bribes, backed by tactile tool audio."
+          "title": "Trick Shop, 112+ Lines & Tool Audio",
+          "text": "Unlock 8 tools and consumables including anti-UV lacquer, sulfur paste, quartz grit, and bribes, backed by 112+ voiced client lines and 36 crisp tool sounds."
         }
       ],
       "systemRequirements": [
@@ -2047,7 +2035,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "Android Permissions",
@@ -2055,7 +2043,7 @@
         },
         {
           "label": "Language & Rating",
-          "value": "Russian · 16+"
+          "value": "Russian (UI & 112+ voiced lines) · 16+"
         }
       ]
     },
@@ -2306,23 +2294,23 @@
       "fullTitle": "Ночной шлюз-7: Тактический триллер диспетчера 1986",
       "statusLabel": "Релиз v1.2.2 · Android / ПК",
       "genre": "Ретро-футуристичный тактический триллер · Офлайн",
-      "shortDesc": "Асимметричный тактический триллер диспетчера орбитальной станции 1986 года: управляйте шиной питания, гермодверями и рацией за ЭЛТ-пультом без оружия, где спасение одного отсека бьёт по соседнему экипажу.",
+      "shortDesc": "Ноябрь 1986 года, станция «Орбита-7». Вы за ЭЛТ-пультом СКД-84 без оружия: пять перемычек питания на шесть отсеков, рация и датчики без лиц. Подадите ток в один шлюз, и в соседнем распахнутся двери.",
       "longDesc": [
-        "Ноябрь 1986 года, орбитальная станция «Орбита-7». Вы дежурите за пультом СКД-84. Оружия нет: под рукой лишь 4–5 перемычек шины питания на 6+ цепей, клапаны стравливания воздуха, отзыв ключ-карт и радиоэфир с автопаузой.",
-        "Внутренние двери без тока уходят в Failsafe (распахиваются), а внешние шлюзы встают в Fail-secure (клинит). Сканер видит лишь число меток и ID карты, без лиц людей. Внутри 8 ночных смен, 12 судеб экипажа, 5 финалов, «Бесконечная вахта», 6 сценариев «Чёрные ящики», Архив и 334 озвученные реплики на русском."
+        "На ночной вахте под рукой только шина питания с жёстким лимитом перемычек, аварийные клапаны стравливания, отзыв ключ-карт и радиоэфир с автопаузой. Внутренние гермодвери без тока распахиваются настежь (нормально открытые), а внешние шлюзы намертво клинит (нормально закрытые).",
+        "Сканер показывает лишь число живых меток и номер пропуска, но не лица людей. Внутри 8 ночных смен, 12 судеб экипажа, 5 финалов, «Бесконечная вахта», 6 сценариев «Чёрные ящики», Архив и 334 озвученные реплики на русском."
       ],
       "tags": [
         "ЭЛТ-пульт 1986",
         "334 озвуч. реплики",
         "8 смен · 5 финалов",
-        "100% офлайн"
+        "Офлайн"
       ],
       "storesNote": "Официальные сборки v1.2.2 (интерактивный инструктаж, RU/EN интерфейс + 334 реплики озвучки) доступны на itch.io и напрямую · На модерации в VK Play и Huawei AppGallery",
       "coverAlt": "Ночной шлюз-7: ЭЛТ-терминал диспетчера орбитальной станции Орбита-7 с перемычками питания",
       "features": [
         {
-          "title": "Тактика ЭЛТ-пульта СКД-84",
-          "text": "Жёсткий дефицит перемычек, асимметрия гермодверей (Failsafe / Fail-secure), задымление, утечки O₂, перегрузки конденсатора и крышка аварийного стравливания."
+          "title": "Шина питания и пульт СКД-84",
+          "text": "Жёсткий дефицит перемычек, нормально открытые внутренние двери против клинящих внешних шлюзов, задымление, утечки O₂, перегрузки конденсатора и крышка аварийного сброса."
         },
         {
           "title": "Разоблачение без радара лиц",
@@ -2344,7 +2332,7 @@
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (100% офлайн)"
+          "value": "Не требуется (офлайн)"
         },
         {
           "label": "Разрешения Android",
@@ -2361,23 +2349,23 @@
       "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7): 1986 Dispatcher Thriller",
       "statusLabel": "Release v1.2.2 · Android / PC",
       "genre": "Retro-Futuristic Tactical Thriller · Offline",
-      "shortDesc": "An asymmetric 1986 orbital station dispatcher thriller: manage scarce power bus jumpers, Failsafe/Fail-secure bulkheads, and radio comms from an unarmed CRT console where saving one deck endangers another.",
+      "shortDesc": "November 1986, orbital station Orbita-7. You sit unarmed at the SKD-84 CRT console: five power jumpers for six compartments, a crackling radio, and sensors without faces. Power one bulkhead and the next bay springs open.",
       "longDesc": [
-        "November 1986, orbital station Orbita-7. Sitting at the SKD-84 night shift console without weapons, you juggle 4–5 power jumpers across 6+ circuits, airlock vent valves, keycard revocations, and auto-paused radio calls.",
-        "Internal doors fail open (Failsafe) without power while exterior airlocks jam shut (Fail-secure), and sensors report only life-sign counts and badge IDs, never faces. Features 8 story shifts, 12 crew fates, 5 endings, Endless Watch, 6 Black Box scenarios, and 334 Russian-voiced radio lines."
+        "All you have on night watch is a tight power bus, emergency airlock vent valves, keycard revocation, and auto-paused radio calls. Cut power and interior doors spring wide open while outer airlocks lock shut.",
+        "Sensors report only life-sign counts and badge IDs, never who is standing behind the steel. Includes 8 story shifts, 12 crew fates, 5 endings, Endless Watch, 6 Black Box scenarios, and 334 Russian-voiced radio lines."
       ],
       "tags": [
         "1986 CRT Console",
         "334 Voiced Lines",
         "8 Shifts · 5 Endings",
-        "100% Offline"
+        "Offline"
       ],
       "storesNote": "Official v1.2.2 builds (interactive briefing, English & Russian UI/subtitles + 334 voiced lines) available on itch.io and direct download · In VK Play & Huawei AppGallery review",
       "coverAlt": "Night Airlock-7: retro green phosphor orbital station dispatcher console with power bus jumpers",
       "features": [
         {
           "title": "SKD-84 CRT Console Tactics",
-          "text": "Tight power bus limits, asymmetric Failsafe/Fail-secure doors, smoke, O₂ leaks, capacitor overloads, and a guarded emergency venting cover."
+          "text": "Scarce power bus jumpers, interior doors that open without power against outer airlocks that lock shut, smoke, O₂ leaks, capacitor overloads, and a guarded vent cover."
         },
         {
           "title": "Deduction Without Face Radars",
@@ -2399,7 +2387,7 @@
         },
         {
           "label": "Connection",
-          "value": "Not required (100% offline)"
+          "value": "Not required (offline)"
         },
         {
           "label": "Android Permissions",
@@ -2458,8 +2446,8 @@
           "src": "/assets/projects/rune-blast/03_themes.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Рунная Доска 8×8: выбор из 6 тем оформления доски без paywall",
-            "en": "Rune Board 8×8: 6 unlockable board themes with no paywalls"
+            "ru": "Рунная Доска 8×8: выбор из 6 тем оформления доски без платных замков",
+            "en": "Rune Board 8×8: 6 unlockable board themes earned through play"
           },
           "caption": {
             "ru": "6 тем доски (Резной дуб, Зимний терем, Малахит и др.)",
@@ -2555,13 +2543,13 @@
     },
     "ru": {
       "title": "Рунная Доска 8×8",
-      "fullTitle": "Рунная Доска 8×8: Тактильная рунная головоломка",
+      "fullTitle": "Рунная Доска 8×8: Деревянная головоломка с рунами",
       "statusLabel": "Скоро · Web HTML5",
-      "genre": "Тактильная головоломка 8×8 · HTML5",
-      "shortDesc": "Тактильная HTML5-головоломка 8×8 на резной дубовой доске: укладывайте самоцветные руны без поворота, сжигайте линии с древесно-каменным ASMR и заряжайте удар «Молота Перуна» 3×3.",
+      "genre": "Головоломка 8×8 · HTML5",
+      "shortDesc": "Деревянная головоломка 8×8 в кованой бронзе: раскладывайте самоцветные руны без поворота, раскалывайте ряды под перезвон камня и гуслей и заряжайте удар «Молота Перуна» 3×3.",
       "longDesc": [
-        "На дубовой доске в кованой бронзовой оправе вы размещаете по 3 рунные фигуры из полированного янтаря, малахита, лазурита, граната и аметиста. Смещённый touch-offset не даёт пальцу закрыть фигуру на смартфоне, а собранные ряды и столбцы раскалываются с искрами и гусельной пентатоникой.",
-        "Серии комбо заряжают «Молот Перуна» для спасительного удара по зоне 3×3. Внутри два режима (Классика с лидербордом и суточное «Приключение дня» D1–D7), 6 открываемых тем доски и 8 достижений на русском, английском и турецком языках."
+        "На резной дубовой доске вам выходят по три рунные фигуры из янтаря, малахита, лазурита, граната и аметиста. На смартфоне фигура приподнята над пальцем и не закрывает клетки, а собранные ряды и столбцы осыпаются золотыми искрами.",
+        "Серии линий заряжают кованый «Молот Перуна», пробивающий любую зону 3×3 в тесном раскладе. Внутри два режима (Классика с таблицей рекордов и «Приключение дня» D1–D7), 6 открываемых тем доски и 8 достижений на русском, английском и турецком языках."
       ],
       "tags": [
         "Головоломка 8×8",
@@ -2573,8 +2561,8 @@
       "coverAlt": "Рунная Доска 8×8: резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
       "features": [
         {
-          "title": "Тактильная укладка 8×8 и touch-offset",
-          "text": "Честный спавнер троек без тупиков, подсветка замыкаемых линий, комбо-множитель до ×5.0 и удобный сдвиг фигуры над пальцем для игры одной рукой."
+          "title": "Укладка 8×8 одной рукой",
+          "text": "Раздача фигур без невозможных тупиков, подсветка замыкаемых линий, комбо-множитель до ×5.0 и приподнятая над пальцем фигура для точного попадания на телефоне."
         },
         {
           "title": "«Молот Перуна» 3×3",
@@ -2582,10 +2570,10 @@
         },
         {
           "title": "Классика и «Приключение дня» (D1–D7)",
-          "text": "Бесконечный режим на рекорд плюс суточные испытания с единым сидом и авторскими раскладами на сбор янтаря."
+          "text": "Бесконечный режим на рекорд плюс ежедневные расклады на сбор янтаря с общим заданием для всех игроков."
         },
         {
-          "title": "6 тем доски и 8 достижений без paywall",
+          "title": "6 тем доски и 8 достижений без платных замков",
           "text": "«Резной дуб», «Берестяной свет», «Обсидиан кузни», «Зимний терем», «Малахит» и «Золото Порубежья» открываются за игровые успехи."
         }
       ],
@@ -2610,13 +2598,13 @@
     },
     "en": {
       "title": "Rune Board 8×8",
-      "fullTitle": "Rune Board 8×8: Tactile Wood & Gem Puzzle",
+      "fullTitle": "Rune Board 8×8: Carved Oak & Gem Puzzle",
       "statusLabel": "Coming Soon · Web HTML5",
-      "genre": "Tactile 8×8 Block Puzzle · HTML5",
-      "shortDesc": "A tactile 8×8 puzzle on a carved oak board: place gemstone rune pieces without rotation, clear lines with wood-and-stone ASMR, and charge the 3×3 Perun's Hammer smash.",
+      "genre": "8×8 Block Puzzle · HTML5",
+      "shortDesc": "Carved oak 8×8 puzzle framed in forged bronze: set gemstone rune shapes without rotation, shatter lines to stone chimes and gusli chords, and charge the 3×3 Perun's Hammer smash.",
       "longDesc": [
-        "Arrange sets of three rune shapes carved from amber, malachite, lapis, garnet, and amethyst across a bronze-trimmed oak grid. Mobile touch-offset keeps your finger from hiding the piece, while cleared rows and columns shatter with golden sparks and pentatonic chimes.",
-        "Combo streaks charge Perun's Hammer to smash any 3×3 area in tight spots. Includes Classic Endless mode with leaderboards, Daily Adventure (D1–D7 seeded puzzles), 6 unlockable board themes, and 8 achievements in RU, EN, and TR."
+        "Place sets of three rune pieces cut from amber, malachite, lapis, garnet, and amethyst across a wooden grid. On mobile, each piece floats cleanly above your thumb so cells stay visible, while cleared rows and columns burst into warm sparks.",
+        "Combo streaks charge Perun's Hammer to smash any 3×3 area in tight spots. Includes Classic Endless mode with leaderboards, Daily Adventure (D1–D7 daily boards), 6 unlockable board themes, and 8 achievements in RU, EN, and TR."
       ],
       "tags": [
         "8×8 Block Puzzle",
@@ -2628,8 +2616,8 @@
       "coverAlt": "Rune Board 8×8: carved oak puzzle board with gemstone runes and Perun's Hammer strike",
       "features": [
         {
-          "title": "Tactile 8×8 Grid & Touch-Offset",
-          "text": "Fair deadlock-aware piece spawning, line-clear previews, combo multipliers up to ×5.0, and one-handed mobile drag offset."
+          "title": "One-Hand 8×8 Placement",
+          "text": "Deadlock-free piece deals, line-clear previews, combo multipliers up to ×5.0, and thumb-lifted dragging so your finger never hides the grid."
         },
         {
           "title": "3×3 Perun's Hammer",
@@ -2637,7 +2625,7 @@
         },
         {
           "title": "Classic & Daily Adventure (D1–D7)",
-          "text": "Chase high scores in Endless mode or solve seeded daily amber-collection layouts to build a streak."
+          "text": "Chase high scores in Endless mode or solve shared daily amber-collection layouts to keep a streak alive."
         },
         {
           "title": "6 Themes & 8 Achievements",
@@ -2797,14 +2785,14 @@
       "fullTitle": "Шестерни и Волны: Дизельпанк автобаттлер-рогалик",
       "statusLabel": "Скоро · Web HTML5",
       "genre": "2D Дизельпанк-автобаттлер · HTML5",
-      "shortDesc": "2D дизельпанк-рогалик, где вы собираете живую цепь из вращающихся латунных и стальных шестерён на верстаке 5×5, сливаете турели до 4 уровня и отражаете 20 волн хлам-ботов и боссов.",
+      "shortDesc": "Собирайте живую цепь из латунных и стальных шестерён на клёпаном верстаке 5×5, объединяйте турели до 4-го уровня и держите оборону против 20 волн хлам-ботов и четырёх боссов.",
       "longDesc": [
-        "Между волнами на клёпаном верстаке 5×5 вы выстраиваете механическую передачу от центрального Приводного Мотора через латунные (скорость RPM), стальные (урон DMG) и овердрайв-шестерни (крит ×2.2) к четырём архетипам турелей: Гвоздемёту, Пиломёту, Тесла-катушке и Крио-соплу.",
-        "Объединяйте одинаковые модули в тиры вплоть до 4 уровня, выбирайте один из 12 боевых перков между волнами, прокачивайте 6 постоянных улучшений в Мастерской за кристаллы и защитите бастион в 20 волнах кампании с 4 боссами и в Бесконечном режиме 21+."
+        "Между волнами вы выстраиваете механическую передачу от центрального Приводного Мотора. Латунные шестерни ускоряют стрельбу, стальные поднимают урон, а разгонные дают крит ×2.2 четырём типам турелей: Гвоздемёту, Пиломёту, Тесла-катушке и Крио-соплу.",
+        "Сливайте одинаковые модули до 4-го уровня, выбирайте один из 12 боевых навыков между волнами, тратьте кристаллы на 6 постоянных улучшений в Мастерской и пройдите 20 волн кампании с выходом в Бесконечный режим 21+."
       ],
       "tags": [
         "Цепь шестерён 5×5",
-        "Мерж до 4 уровня",
+        "Слияние до ур. 4",
         "20 волн · 4 босса",
         "RU / EN / TR"
       ],
@@ -2813,19 +2801,19 @@
       "features": [
         {
           "title": "Физическая сцепка шестерён 5×5",
-          "text": "Вращение передаётся от центрального Мотора по графу сцепления. Латунные, стальные и овердрайв-шестерни реально разгоняют и усиливают соседние турели."
+          "text": "Вращение передаётся от центрального Мотора по цепи зубьев. Латунные, стальные и разгонные шестерни реально ускоряют и усиливают соседние турели."
         },
         {
-          "title": "4 архетипа турелей и мерж до 4 уровня",
-          "text": "Гвоздемёт, пробивной Пиломёт, цепная Тесла-катушка и замедляющее Крио-сопло с тактикой расстановки и возвратом 70% золота при утилизации."
+          "title": "4 типа турелей и слияние до ур. 4",
+          "text": "Гвоздемёт, пробивной Пиломёт, цепная Тесла-катушка и замедляющее Крио-сопло с тактикой расстановки и возвратом 70% золота при разборе."
         },
         {
           "title": "20 волн, 4 босса и Бесконечный режим",
           "text": "Сразитесь с Тараном «Крушитель», Маткой «Улей», Крио-Джаггернаутом и Титаном «Оверлорд», а затем покоряйте волны 21+ на рекорд."
         },
         {
-          "title": "Перки, Мастерская и скорость 2×",
-          "text": "12 боевых перков в забеге, 6 постоянных апгрейдов в Мастерской, ежедневные награды (Д1–Д7), ускорение боя 1×/2× и поддержка RU/EN/TR."
+          "title": "Навыки, Мастерская и скорость 2×",
+          "text": "12 боевых навыков в забеге, 6 постоянных улучшений в Мастерской, ежедневные награды (Д1–Д7), ускорение боя 1×/2× и поддержка RU/EN/TR."
         }
       ],
       "systemRequirements": [
@@ -2852,10 +2840,10 @@
       "fullTitle": "Gear Bastion: Dieselpunk Gear-Chain Autobattler",
       "statusLabel": "Coming Soon · Web HTML5",
       "genre": "2D Dieselpunk Autobattler · HTML5",
-      "shortDesc": "A 2D dieselpunk roguelite where you wire spinning brass and steel gear chains on a 5×5 workbench, merge turrets up to Tier 4, and hold back 20 waves of scrap-bots and bosses.",
+      "shortDesc": "Wire spinning brass and steel gear chains on a riveted 5×5 workbench, merge turrets up to Tier 4, and hold the bastion against 20 waves of scrap-bots and four bosses.",
       "longDesc": [
-        "Between waves on a riveted 5×5 workbench, build a mechanical transmission from the central Drive Motor through brass (RPM), steel (DMG), and overdrive (×2.2 crit) gears into four turret archetypes: Nailgun, Sawblade, Tesla Coil, and Cryo Nozzle.",
-        "Merge matching modules up to Tier 4, draft from 12 run perks between waves, invest crystals into 6 permanent Workshop upgrades, and survive a 20-wave campaign with 4 bosses plus Endless Wave 21+."
+        "Between waves, route mechanical power from the central Drive Motor through brass (fire rate), steel (damage), and overdrive (×2.2 crit) cogs into four turret archetypes: Nailgun, Sawblade, Tesla Coil, and Cryo Nozzle.",
+        "Merge matching modules up to Tier 4, pick from 12 run perks between waves, invest crystals into 6 permanent Workshop upgrades, and survive a 20-wave campaign with Endless Wave 21+ beyond."
       ],
       "tags": [
         "5×5 Gear Chains",
@@ -2868,10 +2856,10 @@
       "features": [
         {
           "title": "Live 5×5 Gear Transmission",
-          "text": "Torque propagates from the central Motor through meshed gears. Brass, steel, and overdrive cogs directly boost adjacent turret fire rate, damage, and crits."
+          "text": "Torque travels from the central Motor through meshed teeth. Brass, steel, and overdrive cogs directly boost adjacent turret fire rate, damage, and crits."
         },
         {
-          "title": "4 Turret Archetypes & 4 ур. Merging",
+          "title": "4 Turret Archetypes & Tier-4 Merging",
           "text": "Combine Nailgun, piercing Sawblade, chaining Tesla Coil, and slowing Cryo Nozzle with 70% gold salvage flexibility."
         },
         {
@@ -2979,7 +2967,7 @@
           },
           "caption": {
             "ru": "Гараж и перки: 4 пикапа с разной длиной кузова и устойчивостью",
-            "en": "Garage & Perks: 4 unique pickups with distinct bed width and handling"
+            "en": "Garage & Perks: 4 pickups with different bed widths and handling"
           }
         },
         {
@@ -3096,10 +3084,10 @@
       "fullTitle": "Выше борта: 2D физическая аркада перевозки и роглайт-упаковки",
       "statusLabel": "Доступна · Web HTML5",
       "genre": "2D физическая аркада · Роглайт · HTML5",
-      "shortDesc": "Сложи в кузов пикапа трёхметровую башню из мандаринов, амфор, бочек и гусей, стяни её стропами и удержи равновесие на горном серпантине, срезая лишний груз Ножом в слоу-мо.",
+      "shortDesc": "Сложи в кузов пикапа трёхметровую башню из мандаринов, амфор, бочек и гусей, стяни её стропами и удержи равновесие на горном серпантине, сбрасывая лишний верх Ножом в замедлении.",
       "longDesc": [
-        "На солнечном приморском перроне у вас есть жёлтый пикап, 14 живых грузов и 2–4 цветные стропы. Чем выше башня над бортом, тем выше множитель выручки, но на крутых подъёмах, шатких мостках и ветреном виадуке масса реально раскачивает подвеску, а соседние грузы дают бонусы или конфликтуют.",
-        "В критическую секунду включите тактический Нож в замедлении 0.25× и перережьте одну стропу, сбросив верхний балласт ради спасения кузова. Пройдите смену из 6 рейсов от Утра до Сумерек, улучшайте пикап в Лавке механика и открывайте 4 машины с постоянными перками в Гараже."
+        "На солнечном приморском перроне у тебя жёлтый пикап, 14 капризных грузов и от двух до четырёх цветных строп. Чем выше башня над бортом, тем больше выручка, но на крутых подъёмах, шатких мостках и ветреном виадуке тяжесть по-настоящему раскачивает рессоры, а соседние ящики дают бонусы или ссорятся.",
+        "Если кузов пошёл в крен, включай Нож в замедлении 0.25× и одним движением срезай верхнюю стропу, чтобы спасти основной груз. Пройди смену из 6 рейсов от Утра до Сумерек, чини и усиливай машину в Лавке механика и открой 4 пикапа с постоянными навыками в Гараже."
       ],
       "tags": [
         "2D-физика башни",
@@ -3116,15 +3104,15 @@
         },
         {
           "title": "Тактический Нож 0.25× и цветные стропы",
-          "text": "Стягивайте башню 2–4 стропами перед стартом, а при угрозе переворота замедляйте время и отсекайте лишний верх одним тапом."
+          "text": "Стяни башню цветными стропами перед выездом, а при угрозе переворота замедляй время и отсекай лишний верх одним касанием."
         },
         {
           "title": "Синергии соседства и смена из 6 рейсов",
-          "text": "14 архетипов грузов, развилки маршрутов от Утра и Грозы до Заката с фарами, плюс 9 улучшений в Лавке механика между рейсами."
+          "text": "14 типов грузов, развилки маршрутов от Утра и Грозы до Заката с фарами, плюс 9 улучшений в Лавке механика между рейсами."
         },
         {
-          "title": "4 пикапа и Гараж без пэйволлов",
-          "text": "Открывайте Горный Багги, Фермерский Тягач и Магистральный Борт за единую валюту Штампов. Адаптив 9:16 и 16:9 на RU/EN/TR."
+          "title": "4 пикапа и Гараж без платных замков",
+          "text": "Открывай Горный Багги, Фермерский Тягач и Магистральный Борт за Штампы. Адаптив 9:16 и 16:9 на RU / EN / TR."
         }
       ],
       "systemRequirements": [
@@ -3228,8 +3216,8 @@
             "en": "Shred Yard: Goliath-MkV boss between twin toothed rollers, jam gauge, and 6 workshop upgrade branches"
           },
           "caption": {
-            "ru": "Тир 5 и босс «Голиаф-МкV»: клин валов, Реверс и 6 веток цеха",
-            "en": "Tier 5 Boss Goliath-MkV: roller jam, Reverse burst, and 6 upgrade branches"
+            "ru": "Класс 5 и босс «Голиаф-МкV»: клин валов, Реверс и 6 веток цеха",
+            "en": "Class 5 Boss Goliath-MkV: roller jam, Reverse burst, and 6 upgrade branches"
           }
         },
         {
@@ -3241,7 +3229,7 @@
           },
           "caption": {
             "ru": "Живой хруст металла: сноп искр, авто-тигель и жар ×1.6",
-            "en": "Tactile metal crunch: flying sparks, auto-crucible smelting, and Heat ×1.6"
+            "en": "Heavy metal crunch: flying sparks, auto-crucible smelting, and Heat ×1.6"
           }
         },
         {
@@ -3369,36 +3357,36 @@
       "title": "Шредер-Магнат",
       "fullTitle": "Шредер-Магнат: физический HTML5-тайкун переработки металла",
       "statusLabel": "Доступна · Web HTML5",
-      "genre": "Active-Incremental · Физический тайкун · HTML5",
-      "shortDesc": "Хватай старые телевизоры, двигатели, сейфы и бронемехов электромагнитом, дожимай слабой гранью в зубастые валы, срывай клин Реверсом и отливай слитки в раскалённом тигле.",
+      "genre": "Физический кликер-тайкун · HTML5",
+      "shortDesc": "Хватай старые телевизоры, двигатели, сейфы и бронемехов электромагнитом, прижимай слабый шов к зубастым валам, пробивай клин Реверсом и отливай слитки в раскалённом тигле.",
       "longDesc": [
-        "В графитово-оранжевом цехе переработки металла вращаются два массивных встречных вала. Наводите лом электромагнитом жёлтой меткой прямо в зубья для ×2.5 рубки, срывайте затор тяжелых узлов мощным импульсом «Реверс + Разгон», пока стружка сама сыплется в плавильный тигель и разгоняет Белый жар.",
-        "Пройдите 5 тиров лома и 5 боссов стыка от Холодильника «Монолит-64» до ядра шагохода «Голиаф-МкV», прокачайте 6 веток цеха до 35 уровня и откройте престиж «Новый цех» с 7 перками и 3 инженерными доктринами."
+        "В цехе переработки металла крутятся два тяжёлых встречных вала. Веди лом электромагнитом жёлтой меткой прямо в зубья ради ×2.5 скорости рубки, срывай затор импульсом «Реверс + Разгон», пока стружка сама сыплется в тигель и разжигает Белый жар.",
+        "Пройди 5 классов лома и 5 боссов от холодильника «Монолит-64» до ядра шагохода «Голиаф-МкV», раскачай 6 веток цеха до 35-го уровня и открой престиж «Новый цех» с 7 навыками и 3 инженерными доктринами."
       ],
       "tags": [
-        "ASMR-хруст и искры",
+        "Хруст металла и искры",
         "Магнит и Реверс",
         "5 боссов · 6 веток",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.3.0 (~180 КБ) с живым CC0-фоли доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.3.0 (~180 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Шредер-Магнат: два зубастых стальных вала дробят бронемеха над раскалённым тиглем",
       "features": [
         {
-          "title": "Тактильный хруст, магнит и Реверс",
-          "text": "Направляйте слабый шов лома электромагнитом, ловите hit-stop и снопы искр, а при перегрузке пробивайте клин бесплатным Реверсом."
+          "title": "Магнит, слабый шов и Реверс",
+          "text": "Дожимай слабый шов электромагнитом, чувствуй жёсткую отдачу валов и снопы искр, а при перегрузке пробивай клин бесплатным Реверсом."
         },
         {
-          "title": "100% авто-плавка и Белый жар",
-          "text": "Никакого ручного сбора мелочи: вся стружка сама падает в тигель, умножает доход и отливает слитки даже в офлайне до 4 часов."
+          "title": "Авто-плавка и Белый жар",
+          "text": "Никакого ручного сбора мелочи. Вся стружка сама летит в тигель, умножает доход и отливает слитки даже пока вкладка закрыта (до 4 часов)."
         },
         {
-          "title": "5 тиров, 5 боссов и 6 веток цеха",
-          "text": "От бытового хлама до «Сейфа-Бастиона» и «Голиафа-МкV». Улучшения Зубьев, Момента, Оборотов, Магнита, Тигля и Автоцеха до ур. 35."
+          "title": "5 классов лома, 5 боссов и 6 веток цеха",
+          "text": "От старой техники до «Сейфа-Бастиона» и «Голиафа-МкV». Улучшай Зубья, Момент, Обороты, Магнит, Тигель и Автоцех до 35-го уровня."
         },
         {
-          "title": "Престиж «Новый цех» и ультралёгкий вес",
-          "text": "Ежедневные контракты за Чертежи, 3 инженерные доктрины, живые CC0-звуки металла и вес бандла ~180 КБ без принудительной рекламы."
+          "title": "«Новый цех» и мгновенный старт",
+          "text": "Ежедневные контракты за Чертежи, 3 инженерные доктрины, живой скрежет металла и загрузка в браузере за секунду (~180 КБ) без навязанной рекламы."
         }
       ],
       "systemRequirements": [
@@ -3424,36 +3412,36 @@
       "title": "Shred Yard",
       "fullTitle": "Shred Yard: Industrial Physics Shredder Tycoon",
       "statusLabel": "Live · Web HTML5",
-      "genre": "Active-Incremental · Physics Tycoon · HTML5",
+      "genre": "Hands-On Physics Tycoon · HTML5",
       "shortDesc": "Grab vintage TVs, V8 engines, bank safes, and armored mechs with an electromagnet, press their weak seams into twin toothed rollers, break jams with Reverse, and smelt molten ingots.",
       "longDesc": [
-        "Inside a graphite-and-amber recycling plant, twin heavy counter-rotating steel rollers crush 5 tiers of composite scrap. Aim weak seams with the electromagnet for ×2.5 shredding speed and trigger Reverse + Overdrive to shatter heavy jams while shavings pour automatically into the molten crucible.",
-        "Conquer 5 tier bosses from the Monolith-64 Fridge to the Goliath-MkV Mech Core, upgrade 6 workshop systems up to level 35, and unlock New Workshop prestige with 7 Blueprint perks and 3 engineering doctrines."
+        "Inside a graphite-and-amber recycling plant, twin heavy counter-rotating steel rollers crush 5 classes of composite scrap. Aim weak seams with the electromagnet for ×2.5 shredding speed and trigger Reverse + Overdrive to shatter heavy jams while shavings pour automatically into the molten crucible.",
+        "Conquer 5 scrap bosses from the Monolith-64 Fridge to the Goliath-MkV Mech Core, upgrade 6 workshop systems up to level 35, and unlock New Workshop prestige with 7 Blueprint perks and 3 engineering doctrines."
       ],
       "tags": [
-        "ASMR Crunch & Sparks",
+        "Metal Crunch & Sparks",
         "Magnet & Reverse",
         "5 Bosses · 6 Branches",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.3.0 (~180 KB) with CC0 metal foley is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.3.0 (~180 KB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Shred Yard: twin toothed industrial shredder rollers crushing an armored mech above a molten crucible",
       "features": [
         {
-          "title": "Tactile Magnet Press & Reverse Burst",
-          "text": "Align yellow weak seams into the teeth for crisp hit-stop and sparks, and smash through heavy overloads with a free Reverse impulse."
+          "title": "Magnet Press, Weak Seams & Reverse",
+          "text": "Align yellow weak seams into the teeth for heavy roller bite and flying sparks, then smash through overloads with a free Reverse impulse."
         },
         {
-          "title": "100% Auto-Smelting & White Heat",
-          "text": "Zero tedious shard pickup: shavings fall straight into the crucible to stack heat multipliers and smelt ingots, plus 4h offline yield."
+          "title": "Auto-Smelting & White Heat",
+          "text": "No tedious shard pickup: shavings fall straight into the crucible to stack heat multipliers and pour ingots, plus 4h offline yield."
         },
         {
-          "title": "5 Scrap Tiers, 5 Bosses & 6 Branches",
-          "text": "Progress from appliances to Bastion Safe and Goliath-MkV while leveling Teeth, Torque, RPM, Magnet, Crucible, and Auto-Line to lv. 35."
+          "title": "5 Scrap Classes, 5 Bosses & 6 Branches",
+          "text": "Progress from appliances to Bastion Safe and Goliath-MkV while leveling Teeth, Torque, Speed, Magnet, Crucible, and Auto-Line to lv. 35."
         },
         {
-          "title": "New Workshop Prestige & ~180 KB Footprint",
-          "text": "Daily Blueprint contracts, 3 doctrines, layered CC0 metal foley, 144 FPS Zero-GC physics, and zero forced mid-action ads."
+          "title": "New Workshop Prestige & ~180 KB Load",
+          "text": "Daily Blueprint contracts, 3 doctrines, crisp metal foley, silky physics, and instant browser loading (~180 KB) with no forced mid-action ads."
         }
       ],
       "systemRequirements": [
@@ -3526,7 +3514,7 @@
             "en": "Pickup Point Rush: Shift 1 on 9:16 mobile. Grandpa Stepan waiting for slot A1 with scanned parcel ready for one-handed handover"
           },
           "caption": {
-            "ru": "Тактильная выдача одной рукой на 9:16: полка, лазерный скан и чек смены",
+            "ru": "Выдача одной рукой на 9:16: полка, лазерный скан и чек смены",
             "en": "One-handed 9:16 mobile rhythm: shelf pickup, laser scan, and shift receipt"
           }
         },
@@ -3641,12 +3629,12 @@
       "genre": "Ритм-менеджер · Симулятор ПВЗ · HTML5",
       "shortDesc": "Встань за берёзовую стойку ПВЗ #07: сканируй ячейки A1–D5, разруливай примерочные и за 2 секунды лови подмены на возврате, от кирпича вместо смартфона до сорванной пломбы.",
       "longDesc": [
-        "Вдохновлённый Good Pizza, Great Pizza и Papers, Please уютный симулятор пункта выдачи у дома. Клиенты выкрикивают коды полок, посылки летят под сочный «пик!» сканера, в примерочных звенят шторки, а на полу растёт свежая поставка.",
-        "Никакого автопилота: каждый подозрительный возврат нужно вручную сверить с эталоном по весу, штрихкоду, пломбе, бирке или следам носки. Пройдите 15 смен и 3 босс-дня («День зарплаты», «1 Сентября», «Чёрная пятница»), прокачайте 9 улучшений ПВЗ до 20 ячеек и откройте бесконечную «Сверхурочную»."
+        "Бодрый симулятор пункта выдачи у дома в духе Good Pizza, Great Pizza и Papers, Please. Клиенты выкрикивают коды полок, посылки летят под звонкий «пик!» сканера, в примерочных звенят шторки, а на полу растёт новая поставка.",
+        "Никакого автопилота: каждый спорный возврат сверяй вручную с эталоном по весу, штрихкоду, пломбе, бирке или следам носки. Пройди 15 смен и 3 босс-дня («День зарплаты», «1 Сентября», «Чёрная пятница»), прокачай 9 улучшений ПВЗ до 20 ячеек и открой бесконечную «Сверхурочную»."
       ],
       "tags": [
         "15 смен · 3 босса",
-        "5 честных улик",
+        "5 улик на возврате",
         "9:16 и 16:9",
         "RU / EN / TR"
       ],
@@ -3654,19 +3642,19 @@
       "coverAlt": "ПВЗ в час пик: клиенты у стойки пункта выдачи и экран осмотра возврата с красным кирпичом в коробке от смартфона",
       "features": [
         {
-          "title": "5 честных улик без авто-детектора",
-          "text": "Вручную проверяйте возвраты против карточки эталона: кирпич по весу, чужой штрихкод, сорванная пломба, срезанная бирка и следы носки."
+          "title": "5 улик без авто-детектора",
+          "text": "Вручную проверяй возвраты по карточке эталона: кирпич по весу, чужой штрихкод, сорванная пломба, срезанная бирка и следы носки."
         },
         {
-          "title": "Защита от мискликов в час пик",
-          "text": "Кнопка «ОТКАЗ» разнесена от «ПРИНЯТЬ» и срабатывает коротким удержанием со штампом. Никаких случайных штрафов в спешке."
+          "title": "Защита от случайного нажатия в час пик",
+          "text": "Кнопка «ОТКАЗ» разнесена от «ПРИНЯТЬ» и срабатывает коротким удержанием со штампом. Никаких обидных штрафов в спешке."
         },
         {
           "title": "15 смен, 3 босс-дня и «Сверхурочная»",
-          "text": "7 постоянных клиентов с характерами и перками, 9 улучшений (от 20 ячеек и 2-й примерочной до приказного стажёра) и бесконечный режим."
+          "text": "7 постоянных клиентов со своими характерами и бонусами, 9 улучшений (от 20 ячеек и 2-й примерочной до помощника-стажёра на выдаче) и бесконечный режим."
         },
         {
-          "title": "Вес ~0,81 МБ и 1-ручный хват 9:16",
+          "title": "Вес ~0,81 МБ и хват одной рукой 9:16",
           "text": "Мгновенный запуск в браузере с адаптивной вёрсткой для смартфона и ПК, тёплым lo-fi саундтреком и поддержкой RU / EN / TR."
         }
       ],
@@ -3697,7 +3685,7 @@
       "shortDesc": "Step behind the birch counter of Hub #07: scan shelf slots A1–D5, juggle fitting rooms, and catch return scams in 2 seconds, from bricks in smartphone boxes to torn security seals.",
       "longDesc": [
         "Inspired by Good Pizza, Great Pizza and Papers, Please, Pickup Point Rush puts you in charge of a bustling neighborhood parcel shop. Customers call out rack codes, scanners beep on combo streaks, fitting room curtains swish, and delivery vans pile boxes onto the floor.",
-        "Zero autopilot: manually cross-check every suspicious return against the reference card for weight, barcode, seal, tag, or wear clues. Clear 15 shifts and 3 Boss Days (Payday, Back to School, Black Friday), grow your hub across 9 upgrades up to 20 slots, and unlock endless Overtime mode."
+        "No autopilot: manually cross-check every suspicious return against the reference card for weight, barcode, seal, tag, or wear clues. Clear 15 shifts and 3 Boss Days (Payday, Back to School, Black Friday), grow your hub across 9 upgrades up to 20 slots, and unlock endless Overtime mode."
       ],
       "tags": [
         "15 Shifts · 3 Bosses",
@@ -3709,7 +3697,7 @@
       "coverAlt": "Pickup Point Rush: parcel counter regulars alongside a return inspection revealing a red brick inside a phone box",
       "features": [
         {
-          "title": "5 Honest Clues, Zero Auto-Detector",
+          "title": "5 Fraud Clues, No Auto-Detector",
           "text": "Manually inspect returns against the reference card: brick overweight, mismatched barcode, torn seal, missing tag, and worn-out dirt marks."
         },
         {

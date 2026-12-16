@@ -31,6 +31,10 @@
 !assets/brand/*.png
 !assets/brand/*.jpg
 !assets/brand/*.webp
+!assets/brand/*.svg
+!assets/fonts/
+!assets/fonts/*.woff2
+!assets/fonts/OFL.txt
 !assets/projects/
 !assets/projects/*/
 !assets/projects/*/*.webp

@@ -27,7 +27,13 @@ function sanitizeUrl(rawUrl) {
     trimmed.startsWith("./") ||
     trimmed.startsWith("../")
   ) {
-    if (trimmed.startsWith("//")) return "";
+    if (trimmed.startsWith("//") || trimmed.includes("\\")) return "";
+    try {
+      const parsed = new URL(trimmed, "https://velavant.local");
+      if (parsed.origin !== "https://velavant.local") return "";
+    } catch {
+      return "";
+    }
     return trimmed;
   }
 

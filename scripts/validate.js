@@ -74,7 +74,7 @@ function validateDist(options = {}) {
   const site = options.site || readJsonFile(path.join(dataDir, "site.json"), { rootDir, forbiddenPatterns });
   const projects = options.projects || readJsonFile(path.join(dataDir, "projects.json"), { rootDir, forbiddenPatterns });
 
-  // 1. Required root files
+  // 1. Required root files & local self-hosted fonts/brand mark
   const requiredFiles = [
     "CNAME",
     ".nojekyll",
@@ -82,7 +82,14 @@ function validateDist(options = {}) {
     "sitemap.xml",
     "404.html",
     "assets/main.css",
-    "assets/site.js"
+    "assets/site.js",
+    "assets/brand/velavant_mark_flat.svg",
+    "assets/fonts/pt-serif-400.woff2",
+    "assets/fonts/pt-serif-700.woff2",
+    "assets/fonts/alegreya-sans-400.woff2",
+    "assets/fonts/alegreya-sans-500.woff2",
+    "assets/fonts/alegreya-sans-700.woff2",
+    "assets/fonts/ibm-plex-mono-400.woff2"
   ];
   for (const rel of requiredFiles) {
     const abs = path.join(distDir, rel);
@@ -135,8 +142,36 @@ function validateDist(options = {}) {
     /google-analytics\.com/i,
     /mc\.yandex\.ru/i,
     /connect\.facebook\.net/i,
-    /<script[^>]+src=["']https?:\/\//i
+    /fonts\.googleapis\.com/i,
+    /fonts\.gstatic\.com/i,
+    /<script[^>]+src=["']https?:\/\//i,
+    /<link[^>]+rel=["']stylesheet["'][^>]+href=["']https?:\/\//i
   ];
+
+  // Check CSS has zero external CDN imports and all @font-face urls resolve locally in dist
+  const cssPath = path.join(distDir, "assets", "main.css");
+  if (fs.existsSync(cssPath)) {
+    const cssContent = fs.readFileSync(cssPath, "utf8");
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com|@import\s+url\(["']?https?:/i.test(cssContent)) {
+      errors.push("Forbidden external font/CSS CDN reference in assets/main.css");
+    }
+    const fontBlocks = cssContent.match(/@font-face\s*\{[^}]*\}/gi) || [];
+    for (const block of fontBlocks) {
+      const urlRe = /url\(\s*["']?([^"')]+)["']?\s*\)/gi;
+      let fm;
+      while ((fm = urlRe.exec(block)) !== null) {
+        const fontUrl = fm[1].trim();
+        if (/^(?:https?:)?\/\//i.test(fontUrl) || !fontUrl.startsWith("/assets/fonts/")) {
+          errors.push(`Non-local @font-face url in assets/main.css: ${fontUrl}`);
+        } else {
+          const cleanFontRel = fontUrl.split(/[?#]/)[0].replace(/^\/+/, "");
+          if (!fs.existsSync(path.join(distDir, cleanFontRel))) {
+            errors.push(`Missing local font referenced in assets/main.css: ${fontUrl}`);
+          }
+        }
+      }
+    }
+  }
 
   for (const htmlFile of htmlFiles) {
     const relName = path.relative(distDir, htmlFile).replace(/\\/g, "/");
