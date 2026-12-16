@@ -12,7 +12,7 @@
     "effectiveDateEn": "December 5, 2026",
     "operatorRu": "Независимая студия разработки Velavant (Велавант), Российская Федерация",
     "operatorEn": "Velavant Independent Development Studio, Russian Federation",
-    "responseTimeRu": "обычно 1–3 рабочих дня (по юридическим запросам — до 10 рабочих дней)",
+    "responseTimeRu": "обычно 1–3 рабочих дня (по юридическим запросам до 10 рабочих дней)",
     "responseTimeEn": "typically 1–3 business days (up to 10 business days for formal legal requests)",
     "storesList": [
       "RuStore",
@@ -45,7 +45,7 @@
     "ru": {
       "htmlLang": "ru",
       "locale": "ru_RU",
-      "siteTitle": "Velavant — Независимая студия разработки игр и приложений",
+      "siteTitle": "Velavant · Независимая студия разработки игр и приложений",
       "siteDescription": "Официальный сайт студии Velavant. Атмосферные инди-игры для Android, ПК и Web: Порубежье, Crimson Dossier, Часовой Ларь, Трасса-0, Проба 999, Ночной шлюз-7 и веб-проекты.",
       "skipToContent": "Перейти к содержанию",
       "nav": {
@@ -58,7 +58,7 @@
         "terms": "Условия"
       },
       "aria": {
-        "homeLink": "Velavant — Главная",
+        "homeLink": "Velavant · Главная",
         "mainNav": "Основная навигация",
         "langSwitch": "Выбор языка",
         "openMenu": "Открыть меню",
@@ -72,7 +72,7 @@
         "eyebrow": "Независимая студия разработки · velavant.ru",
         "titleMain": "Игры с характером.",
         "titleAccent": "Без лишнего шума.",
-        "lead": "Создаём атмосферные тактические стратегии, нуарные детективы, тактильные 3D-головоломки и триллеры с выразительным визуальным стилем, выверенным ритмом и честным отношением к игроку — без pay-to-win, таймеров энергии и агрессивной монетизации.",
+        "lead": "Создаём атмосферные тактические стратегии, нуарные детективы, тактильные 3D-головоломки и триллеры с выразительным визуальным стилем, выверенным ритмом и честным отношением к игроку. Без pay-to-win, таймеров энергии и агрессивной монетизации.",
         "ctaPrimary": "Смотреть релизы",
         "ctaSecondary": "Поддержка и Privacy",
         "trust": [
@@ -80,7 +80,7 @@
           "Честный офлайн-приоритет",
           "Политики RU / EN для сторов"
         ],
-        "emblemAlt": "Логотип студии Velavant — два паруса-крыла и четырёхлучевая звезда",
+        "emblemAlt": "Логотип студии Velavant: два паруса-крыла и четырёхлучевая звезда",
         "emblemLeft": "INDIE GAME STUDIO",
         "emblemRight": "VELAVANT.RU"
       },
@@ -90,7 +90,7 @@
         "releasesNote": "Официальные APK и ПК-сборки, статус публикации в сторах и двуязычные политики проектов",
         "inDevEyebrow": "Скоро в сторах и в разработке",
         "inDevTitle": "Скоро на площадках",
-        "inDevNote": "Веб-проекты и новые игры в подготовке к выходу — без пустых кнопок скачивания",
+        "inDevNote": "Веб-проекты и новые игры в подготовке к выходу, без пустых кнопок скачивания",
         "studioEyebrow": "О студии",
         "studioTitle": "Принципы Velavant",
         "contactsEyebrow": "Поддержка и пресс-кит",
@@ -167,11 +167,11 @@
       },
       "supportPage": {
         "directTitle": "Прямая почта поддержки",
-        "directSub": "Отвечаем лично — без ботов и автоответчиков. Срок ответа: обычно 1–3 рабочих дня.",
+        "directSub": "Отвечаем лично, без ботов и автоответчиков. Срок ответа: обычно 1–3 рабочих дня.",
         "bugEyebrow": "Сообщить об ошибке",
         "bugTitle": "Как оформить багрепорт",
         "bugNote": "Чем точнее исходные данные, тем быстрее мы воспроизведём и исправим проблему в ближайшем обновлении.",
-        "bugTemplateSubject": "[Багрепорт] Название игры — краткое описание",
+        "bugTemplateSubject": "[Багрепорт] Название игры: краткое описание",
         "bugTemplateCta": "Отправить багрепорт на почту",
         "bugSteps": [
           {
@@ -192,7 +192,7 @@
           {
             "step": "04",
             "title": "Скриншот или видео",
-            "text": "Приложите снимок экрана — это помогает сразу увидеть проблему с интерфейсом, боем или сохранением."
+            "text": "Приложите снимок экрана: это помогает сразу увидеть проблему с интерфейсом, боем или сохранением."
           }
         ],
         "faqEyebrow": "Частые вопросы",
@@ -239,9 +239,9 @@
         "boilerplateEyebrow": "Тексты для публикаций",
         "boilerplateTitle": "Готовые описания студии",
         "shortTitle": "Короткое описание (1 абзац)",
-        "shortText": "Velavant — независимая студия разработки игр для Android, ПК и Web, создающая атмосферные тактические стратегии, нуарные детективы, тактильные 3D-головоломки, триллеры и симуляторы с авторским визуальным стилем и честным геймплеем без pay-to-win.",
+        "shortText": "Velavant (Велавант) является независимой студией разработки игр для Android, ПК и Web. Создаём атмосферные тактические стратегии, нуарные детективы, тактильные 3D-головоломки, триллеры и симуляторы с авторским визуальным стилем и честным геймплеем без pay-to-win.",
         "longTitle": "Развёрнутое описание",
-        "longText": "Velavant (Велавант — два паруса-крыла, устремлённые к четырёхлучевой звезде) — независимая студия разработки игр для Android, ПК и Web (HTML5). В основе каждого проекта — выразительная авторская визуальная эстетика, глубокие тактические, дедуктивные и тактильные механики и уважение к времени игрока: без pay-to-win, таймеров энергии и навязчивой монетизации. В актуальном каталоге студии — 12 проектов: славянская тактика «Порубежье», нуарный детектив Crimson Dossier, тактильный 3D-пазл «Часовой Ларь», дизельпанк-экшен «Трасса-0», оптический билд-рогалик «Лучелом», симулятор подделок «Проба 999», диспетчерский триллер «Ночной шлюз-7», а также веб-игры «Рунная Доска 8×8», «Шестерни и Волны», «Выше борта», «Шредер-Магнат» и «ПВЗ в час пик».",
+        "longText": "Velavant (Велавант: два паруса-крыла, устремлённые к четырёхлучевой звезде) разрабатывает игры для Android, ПК и Web (HTML5). В основе каждого проекта лежат выразительная авторская визуальная эстетика, глубокие тактические, дедуктивные и тактильные механики и уважение к времени игрока: без pay-to-win, таймеров энергии и навязчивой монетизации. В актуальном каталоге студии 12 проектов: славянская тактика «Порубежье», нуарный детектив Crimson Dossier, тактильный 3D-пазл «Часовой Ларь», дизельпанк-экшен «Трасса-0», оптический билд-рогалик «Лучелом», симулятор подделок «Проба 999», диспетчерский триллер «Ночной шлюз-7», а также веб-игры «Рунная Доска 8×8», «Шестерни и Волны», «Выше борта», «Шредер-Магнат» и «ПВЗ в час пик».",
         "logosEyebrow": "Brand Assets",
         "logosTitle": "Логотипы и знак студии",
         "logosNote": "Разрешено свободное использование в обзорах, новостях, видеороликах и каталогах магазинов с упоминанием Velavant. Не искажайте пропорции и не перекрашивайте знак.",
@@ -253,10 +253,10 @@
         "mediaTitle": "Скриншоты и справки по играм",
         "mediaNote": "Нажмите на кадр для просмотра в полном размере; все изображения свободны от водяных знаков.",
         "pressContactTitle": "Нужен комментарий, интервью или пресс-билд?",
-        "pressContactText": "Напишите на support@velavant.ru — вышлем дополнительные материалы, ключевые арты в исходном разрешении или сборку для обзора."
+        "pressContactText": "Напишите на support@velavant.ru, и мы вышлем дополнительные материалы, ключевые арты в исходном разрешении или сборку для обзора."
       },
       "notFound": {
-        "title": "404 — Страница не найдена · Velavant",
+        "title": "404 · Страница не найдена · Velavant",
         "eyebrow": "Ошибка 404",
         "heading": "Страница не найдена",
         "text": "Похоже, эта ссылка устарела или указана с опечаткой. Вы можете вернуться на главную витрину или открыть политики конфиденциальности."
@@ -265,7 +265,7 @@
     "en": {
       "htmlLang": "en",
       "locale": "en_US",
-      "siteTitle": "Velavant — Independent Game & App Development Studio",
+      "siteTitle": "Velavant · Independent Game & App Development Studio",
       "siteDescription": "Official website of Velavant Studio. Atmospheric indie games for Android, PC, and Web: Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Proba 999, Night Airlock-7, and HTML5 titles.",
       "skipToContent": "Skip to content",
       "nav": {
@@ -278,7 +278,7 @@
         "terms": "Terms"
       },
       "aria": {
-        "homeLink": "Velavant — Home",
+        "homeLink": "Velavant · Home",
         "mainNav": "Primary navigation",
         "langSwitch": "Language switch",
         "openMenu": "Open menu",
@@ -292,7 +292,7 @@
         "eyebrow": "Independent Game Studio · velavant.ru",
         "titleMain": "Games with character.",
         "titleAccent": "Zero clutter.",
-        "lead": "We craft atmospheric tactical strategies, noir deduction mysteries, tactile 3D puzzle boxes, and thrillers with distinct visual style, tight pacing, and fair design — no pay-to-win, no stamina timers, no aggressive monetization.",
+        "lead": "We craft atmospheric tactical strategies, noir deduction mysteries, tactile 3D puzzle boxes, and thrillers with distinct visual style, tight pacing, and fair design. No pay-to-win, no stamina timers, no aggressive monetization.",
         "ctaPrimary": "Explore Releases",
         "ctaSecondary": "Support & Privacy",
         "trust": [
@@ -300,7 +300,7 @@
           "Offline-first craft",
           "RU / EN store policies"
         ],
-        "emblemAlt": "Velavant studio emblem — twin sails-wings reaching toward a four-pointed star",
+        "emblemAlt": "Velavant studio emblem: twin sails-wings reaching toward a four-pointed star",
         "emblemLeft": "INDIE GAME STUDIO",
         "emblemRight": "VELAVANT.RU"
       },
@@ -310,7 +310,7 @@
         "releasesNote": "Official direct Android APK and PC builds, store review status, and bilingual legal pages",
         "inDevEyebrow": "Coming Soon & In Development",
         "inDevTitle": "Upcoming Titles",
-        "inDevNote": "HTML5 web releases and upcoming games preparing for launch — zero dead store buttons",
+        "inDevNote": "HTML5 web releases and upcoming games preparing for launch, with zero dead store buttons",
         "studioEyebrow": "About Studio",
         "studioTitle": "Velavant Principles",
         "contactsEyebrow": "Support & Press Kit",
@@ -387,11 +387,11 @@
       },
       "supportPage": {
         "directTitle": "Direct Support Email",
-        "directSub": "Direct human replies — no bots or ticket walls. Typical response time: 1–3 business days.",
+        "directSub": "Direct human replies, no bots or ticket walls. Typical response time: 1–3 business days.",
         "bugEyebrow": "Report an Issue",
         "bugTitle": "How to Submit a Bug Report",
         "bugNote": "Clear reproduction details help us locate and fix bugs in the next update much faster.",
-        "bugTemplateSubject": "[Bug Report] Game Title — Short Summary",
+        "bugTemplateSubject": "[Bug Report] Game Title: Short Summary",
         "bugTemplateCta": "Send Bug Report via Email",
         "bugSteps": [
           {
@@ -412,7 +412,7 @@
           {
             "step": "04",
             "title": "Screenshot or Clip",
-            "text": "Attach a screenshot whenever possible — it speeds up UI, combat, and save-state diagnostics."
+            "text": "Attach a screenshot whenever possible: it speeds up UI, combat, and save-state diagnostics."
           }
         ],
         "faqEyebrow": "FAQ",
@@ -459,9 +459,9 @@
         "boilerplateEyebrow": "Editorial Copy",
         "boilerplateTitle": "Ready-to-Use Descriptions",
         "shortTitle": "Short Description (1 paragraph)",
-        "shortText": "Velavant is an independent game studio for Android, PC, and Web crafting atmospheric tactical strategies, noir deduction mysteries, tactile 3D puzzle boxes, thrillers, and simulators with distinct visual style and fair design — no pay-to-win.",
+        "shortText": "Velavant is an independent game studio for Android, PC, and Web crafting atmospheric tactical strategies, noir deduction mysteries, tactile 3D puzzle boxes, thrillers, and simulators with distinct visual style and fair design, with no pay-to-win.",
         "longTitle": "Extended Description",
-        "longText": "Velavant — twin sails-wings reaching toward a four-pointed star — is an independent studio developing atmospheric games for Android, PC, and Web (HTML5). Each project emphasizes distinct visual identity, tight tactical, deductive, or tactile mechanics, and respect for player time without pay-to-win shortcuts, stamina timers, or intrusive monetization. The studio catalog spans 12 titles: Slavic turn-based tactics RPG Porubezhye, noir detective mystery Crimson Dossier, tactile 3D mechanical puzzle Clockwork Vault (Chasovoy Lar), dieselpunk road-shooter Trassa-0, optical build-roguelike Prismforge, 1995 forgery craft sim Proba 999, CRT dispatch thriller Night Airlock-7, and HTML5 titles Rune Board 8×8, Gear Bastion, Over the Brim, Shred Yard, and Pickup Point Rush.",
+        "longText": "Velavant (twin sails-wings reaching toward a four-pointed star) is an independent studio developing atmospheric games for Android, PC, and Web (HTML5). Each project emphasizes distinct visual identity, tight tactical, deductive, or tactile mechanics, and respect for player time without pay-to-win shortcuts, stamina timers, or intrusive monetization. The studio catalog spans 12 titles: Slavic turn-based tactics RPG Porubezhye, noir detective mystery Crimson Dossier, tactile 3D mechanical puzzle Clockwork Vault (Chasovoy Lar), dieselpunk road-shooter Trassa-0, optical build-roguelike Prismforge, 1995 forgery craft sim Proba 999, CRT dispatch thriller Night Airlock-7, and HTML5 titles Rune Board 8×8, Gear Bastion, Over the Brim, Shred Yard, and Pickup Point Rush.",
         "logosEyebrow": "Brand Assets",
         "logosTitle": "Studio Logos & Emblem",
         "logosNote": "Free to use in reviews, articles, videos, and store listings with credit to Velavant. Please keep original aspect ratios and colors intact.",
@@ -476,7 +476,7 @@
         "pressContactText": "Email support@velavant.ru and we will provide high-resolution key art, developer commentary, or a review build."
       },
       "notFound": {
-        "title": "404 — Page Not Found · Velavant",
+        "title": "404 · Page Not Found · Velavant",
         "eyebrow": "Error 404",
         "heading": "Page Not Found",
         "text": "This link may be outdated or mistyped. Return to the studio home page or browse our privacy policies."
