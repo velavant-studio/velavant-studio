@@ -114,8 +114,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~140 МБ)",
-          "en": "Download APK (Android, ~140 MB)"
+          "ru": "Скачать APK (Android, ~146 МБ)",
+          "en": "Download APK (Android, ~146 MB)"
         }
       },
       {
@@ -223,8 +223,8 @@
       "genre": "Пошаговая славянская тактика · Офлайн",
       "shortDesc": "На границе живых и Нави встал ледяной туман Марены. Отстройте Острог, соберите дружину и выучите 12 примет нечисти, прежде чем вывести воинов на гексовое поле 8×10. Пять глав одиночной кампании без интернета.",
       "longDesc": [
-        "Край острогов стоит на рубеже Нави и мира живых. Из-за реки тянется стужа, а за ней идут упыри, навки, волколаки, болотные колдуны и древние князья Нави.",
-        "Вы ведёте дружину воеводы Долослава: ставите тын и вежи, куёте клинки, держите строй ратников и богатырей против вечной зимы. Рисунок держится традиций русской книжной иллюстрации, всё управление рассчитано на одну руку в портрете, а кампания проходит без сети."
+        "Отстройте Острог, выведите дружину воеводы Долослава на гексы 8×10, раскройте 12 примет нечисти и подберите обереги под каждого врага. В бою костры сдерживают ледяную Мглу Нави, каждый удар порождений леса и болот виден заранее, а слабые места открываются прямо в ходе схватки.",
+        "Ставьте тын и вежи, куйте клинки, развивайте воеводу в Колесе умений и ведите ратников и богатырей сквозь пять глав одиночной кампании. Вся графика держится традиций русской книжной иллюстрации, управление рассчитано на одну руку в портрете, а игра работает полностью офлайн без рекламы и доната."
       ],
       "tags": [
         "Гексовая тактика 8×10",
@@ -253,7 +253,7 @@
         },
         {
           "title": "Акт I с озвучкой (Пролог + 5 глав)",
-          "text": "Ночной пролог «Купальский брод» с летописью, 208 озвученных реплик, моральные развилки и итоговый «Свиток деяний»."
+          "text": "Ночной пролог «Купальский брод» с летописью, 229 озвученных реплик, моральные развилки и итоговый «Свиток деяний»."
         },
         {
           "title": "Вольная карта и Ратный двор",
@@ -267,7 +267,7 @@
         },
         {
           "label": "Память",
-          "value": "От 2 ГБ ОЗУ · ~220 МБ свободного места"
+          "value": "От 2 ГБ ОЗУ · ~250 МБ свободного места"
         },
         {
           "label": "Интернет",
@@ -290,8 +290,8 @@
       "genre": "Turn-Based Slavic Tactics · Offline",
       "shortDesc": "Marena's icy fog has crossed the river. Rebuild the timber Keep, muster your warband, and learn 12 folklore omens before stepping onto the 8×10 hex field. Five chapters of offline single-player tactics.",
       "longDesc": [
-        "A frontier of log fortresses guards the border between the living world and Nav. Behind the creeping winter march upyrs, navkas, volkolaks, swamp warlocks, and ancient princes of the underworld.",
-        "Take command of Voivode Doloslav's druzhina: raise palisades, forge blades, and hold the line with warriors and bogatyrs. Drawn in the tradition of illustrated Slavic folktales, built for one-handed portrait play without an internet connection."
+        "Rebuild the timber Ostrog, lead Voivode Doloslav's druzhina onto the 8×10 hex battlefield, uncover 12 folklore omens, and craft charms tailored to each foe. Campfires hold back Marena's frost mist, enemy strikes are telegraphed in advance, and exploiting weaknesses turns the tide without costing a turn.",
+        "Raise palisades and watchtowers, forge blades, shape your hero across the 11-school Skill Wheel, and command warriors and bogatyrs through five single-player chapters. Hand-drawn in the tradition of Slavic book illustration, built for one-handed portrait play completely offline with zero ads or microtransactions."
       ],
       "tags": [
         "8×10 Hex Tactics",
@@ -320,7 +320,7 @@
         },
         {
           "title": "Act I Story Campaign",
-          "text": "Night prologue plus 5 chapters, 208 Russian-voiced dialogue lines, branching moral choices, and a final Chronicle of Deeds."
+          "text": "Night prologue plus 5 chapters, 229 Russian-voiced dialogue lines, branching moral choices, and a final Chronicle of Deeds."
         },
         {
           "title": "Free Map & Proving Grounds",
@@ -334,7 +334,7 @@
         },
         {
           "label": "Memory & Storage",
-          "value": "2 GB RAM · ~220 MB free space"
+          "value": "2 GB RAM · ~250 MB free space"
         },
         {
           "label": "Connection",

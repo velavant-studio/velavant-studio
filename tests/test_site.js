@@ -489,7 +489,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("In review: Huawei AppGallery · VK Play (PC)"));
-      assert.ok(homeEn.body.includes("Download APK (Android, ~140 MB)"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~146 MB)"));
       assert.ok(homeEn.body.includes("APK · 69 MB"));
       assert.ok(homeEn.body.includes("APK · 43 MB"));
       assert.ok(homeEn.body.includes("APK · 56 MB"));
