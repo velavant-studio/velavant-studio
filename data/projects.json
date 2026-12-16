@@ -2674,11 +2674,11 @@
           "src": "/assets/projects/gear-bastion/01_showcase.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Шестерни и Волны v0.7.0: ударная волна «Сброс пара» по боссу Матка «Улей» и перегретый верстак 5×5",
-            "en": "Gear Bastion v0.7.0: Steam Vent shockwave hitting Hive Mother boss over an overheated 5×5 gear grid"
+            "ru": "Шестерни и Волны: ударная волна «Сброс пара» по боссу Рой-Матка и перегретый верстак 5×5",
+            "en": "Gear Bastion: Steam Vent shockwave hitting Swarm Queen boss over an overheated 5×5 gear grid"
           },
           "caption": {
-            "ru": "Ударная волна «Сброс пара» срывает каст босса и отбрасывает рой",
+            "ru": "Ударная волна «Сброс пара» срывает атаку босса и отбрасывает рой",
             "en": "Steam Vent blast interrupts boss telegraphs and pushes back the swarm"
           }
         },
@@ -2686,24 +2686,24 @@
           "src": "/assets/projects/gear-bastion/02_arena.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Шестерни и Волны v0.7.0: цепные разряды Теслы и Крио-заряды 4 архетипов турелей по рою ботов",
-            "en": "Gear Bastion v0.7.0: chain Tesla arcs and Cryo blasts from four turret archetypes hitting bot swarms"
+            "ru": "Шестерни и Волны: босс Ледоруб, Бронещиты, Паросапёры и Ремдроны под огнём четырёх типов турелей",
+            "en": "Gear Bastion: Icebreaker boss, Shielders, Steam Sappers, and Mender drones under four turret types"
           },
           "caption": {
-            "ru": "4 архетипа турелей: цепные разряды Теслы, Крио, Пиломёт и Гвоздемёт",
-            "en": "4 turret archetypes: chain Tesla arcs, Cryo, Sawblade & Nailgun"
+            "ru": "6 классов хлам-ботов, 4 уникальных босса и 4 типа турелей на стене",
+            "en": "6 scrap-bot classes, 4 unique bosses, and 4 turret archetypes on the wall"
           }
         },
         {
           "src": "/assets/projects/gear-bastion/03_workbench.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Шестерни и Волны v0.7.0: верстак 5×5 в Разносе с проводимостью Теслы/Крио и рычагом «ПАР! ЖАР 73%»",
-            "en": "Gear Bastion v0.7.0: 5×5 workbench in Overdrive with Tesla/Cryo conduction and glowing Steam Vent lever"
+            "ru": "Шестерни и Волны: клёпаный верстак 5×5 в Разносе с проводимостью Теслы и Крио",
+            "en": "Gear Bastion: riveted 5×5 workbench in Overdrive with Tesla and Cryo metal conduction"
           },
           "caption": {
-            "ru": "Разнос выше ×2.0, проводимость металла и рычаг «ПАР! ЖАР»",
-            "en": "Overdrive past ×2.0, metal conduction, and the manual Steam Vent lever"
+            "ru": "Разнос выше ×2.0, проводимость металла через шестерню и утиль 70%",
+            "en": "Overdrive past ×2.0, metal conduction across gears, and 70% salvage"
           }
         }
       ]
@@ -2785,35 +2785,35 @@
       "fullTitle": "Шестерни и Волны: Дизельпанк автобаттлер-рогалик",
       "statusLabel": "Скоро · Web HTML5",
       "genre": "2D Дизельпанк-автобаттлер · HTML5",
-      "shortDesc": "Собирайте живую цепь из латунных и стальных шестерён на клёпаном верстаке 5×5, объединяйте турели до 4-го уровня и держите оборону против 20 волн хлам-ботов и четырёх боссов.",
+      "shortDesc": "Собирай живую цепь из латунных, стальных и форсажных шестерён на клёпаном верстаке 5×5, сбрасывай перегретый пар по боссам и держи бастион против 20 волн хлам-ботов.",
       "longDesc": [
-        "Между волнами вы выстраиваете механическую передачу от центрального Приводного Мотора. Латунные шестерни ускоряют стрельбу, стальные поднимают урон, а разгонные дают крит ×2.2 четырём типам турелей: Гвоздемёту, Пиломёту, Тесла-катушке и Крио-соплу.",
-        "Сливайте одинаковые модули до 4-го уровня, выбирайте один из 12 боевых навыков между волнами, тратьте кристаллы на 6 постоянных улучшений в Мастерской и пройдите 20 волн кампании с выходом в Бесконечный режим 21+."
+        "Между волнами ты выстраиваешь механическую передачу от центрального Приводного Мотора. Латунные шестерни ускоряют стрельбу, стальные поднимают урон, форсажные дают крит ×2.2, а Тесла и Крио передают стихийный заряд соседним пушкам через общую шестерню.",
+        "Разгоняй цепь выше ×2.0 ради жара и вовремя дёргай рычаг «Сброс пара», чтобы отбросить рой и сорвать атаку босса. Сливай модули до 4-го тира, открывай 3-ступенчатые узлы Мастерской и пробивай 20 волн кампании до Бесконечного режима 21+."
       ],
       "tags": [
         "Цепь шестерён 5×5",
-        "Слияние до ур. 4",
+        "Слияние и Разнос",
         "20 волн · 4 босса",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-сборка v0.6.1 на модерации в CrazyGames (готов билд v0.7.0) · черновик в Playgama и релиз в Яндекс Играх готовятся",
-      "coverAlt": "Шестерни и Волны: арена турелей против роботов и верстак 5×5 с вращающимися шестернями",
+      "storesNote": "Веб-версия проходит модерацию в CrazyGames · готовятся запуски в Playgama, Яндекс Играх и VK / ОК Играх",
+      "coverAlt": "Шестерни и Волны: арена турелей против босса Рой-Матка и клёпаный верстак 5×5 с вращающимися шестернями",
       "features": [
         {
-          "title": "Физическая сцепка шестерён 5×5",
-          "text": "Вращение передаётся от центрального Мотора по цепи зубьев. Латунные, стальные и разгонные шестерни реально ускоряют и усиливают соседние турели."
+          "title": "Живая сцепка шестерён, Разнос и Сброс пара",
+          "text": "Вращение идёт от Мотора по цепи зубьев. Разгон выше ×2.0 раскаляет котёл (+22% урона, риск клина), а рычаг «Сброс пара» отбрасывает рой и срывает атаки боссов."
         },
         {
-          "title": "4 типа турелей и слияние до ур. 4",
-          "text": "Гвоздемёт, пробивной Пиломёт, цепная Тесла-катушка и замедляющее Крио-сопло с тактикой расстановки и возвратом 70% золота при разборе."
+          "title": "4 типа турелей и проводимость металла",
+          "text": "Гвоздемёт, пробивной Пиломёт, цепная Тесла и Крио-сопло: Тесла и Крио заряжают соседние пушки через одну шестерню, а лишние детали возвращают 70% золота в утиле."
         },
         {
-          "title": "20 волн, 4 босса и Бесконечный режим",
-          "text": "Сразитесь с Тараном «Крушитель», Маткой «Улей», Крио-Джаггернаутом и Титаном «Оверлорд», а затем покоряйте волны 21+ на рекорд."
+          "title": "6 классов врагов, 4 босса и Бесконечный режим",
+          "text": "Противостой Ломовщикам, Бегунам, Громилам, Бронещитам, Паросапёрам и Ремдронам, одолей Парового Тарана, Рой-Матку, Ледоруба и Главный Пресс, а затем иди на рекорд 21+."
         },
         {
-          "title": "Навыки, Мастерская и скорость 2×",
-          "text": "12 боевых навыков в забеге, 6 постоянных улучшений в Мастерской, ежедневные награды (Д1–Д7), ускорение боя 1×/2× и поддержка RU/EN/TR."
+          "title": "12 боевых модулей и 3-ступенчатая Мастерская",
+          "text": "Выбирай боевые модули с честными компромиссами между волнами, прокачивай 6 узлов Мастерской, ускоряй бой 1×/2× и играй на русском, английском или турецком."
         }
       ],
       "systemRequirements": [
@@ -2827,7 +2827,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~1,2 МБ (мгновенный старт в браузере)"
+          "value": "~1,95 МБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -2840,35 +2840,35 @@
       "fullTitle": "Gear Bastion: Dieselpunk Gear-Chain Autobattler",
       "statusLabel": "Coming Soon · Web HTML5",
       "genre": "2D Dieselpunk Autobattler · HTML5",
-      "shortDesc": "Wire spinning brass and steel gear chains on a riveted 5×5 workbench, merge turrets up to Tier 4, and hold the bastion against 20 waves of scrap-bots and four bosses.",
+      "shortDesc": "Wire spinning brass, steel, and overdrive gear chains on a riveted 5×5 workbench, vent superheated steam to interrupt bosses, and hold the wall against 20 waves of scrap-bots.",
       "longDesc": [
-        "Between waves, route mechanical power from the central Drive Motor through brass (fire rate), steel (damage), and overdrive (×2.2 crit) cogs into four turret archetypes: Nailgun, Sawblade, Tesla Coil, and Cryo Nozzle.",
-        "Merge matching modules up to Tier 4, pick from 12 run perks between waves, invest crystals into 6 permanent Workshop upgrades, and survive a 20-wave campaign with Endless Wave 21+ beyond."
+        "Between waves, route mechanical torque from the central Drive Motor through brass (fire rate), steel (damage), and overdrive (×2.2 crit) cogs into four turret archetypes: Nailgun, Sawblade, Tesla Coil, and Cryo Nozzle, with 1-hop metal conduction sharing Shock and Cryo across shared gears.",
+        "Push chains past ×2.0 into Overdrive heat for +22% damage and pull the manual Steam Vent lever to knock back swarms and cancel boss telegraphs. Merge modules up to Tier 4, unlock 3-tier Workshop breakthroughs, and conquer 20 campaign waves plus Endless 21+."
       ],
       "tags": [
         "5×5 Gear Chains",
-        "Merge to Tier 4",
+        "Overdrive & Steam Vent",
         "20 Waves · 4 Bosses",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v0.6.1 is in CrazyGames review (v0.7.0 build ready) · Playgama draft & Yandex Games release in progress",
-      "coverAlt": "Gear Bastion: dieselpunk turret arena fighting robots alongside a 5×5 gear grid",
+      "storesNote": "Web build is in CrazyGames review · Playgama, Yandex Games & VK / OK Games launches coming soon",
+      "coverAlt": "Gear Bastion: dieselpunk turret arena fighting Swarm Queen alongside a riveted 5×5 gear workbench",
       "features": [
         {
-          "title": "Live 5×5 Gear Transmission",
-          "text": "Torque travels from the central Motor through meshed teeth. Brass, steel, and overdrive cogs directly boost adjacent turret fire rate, damage, and crits."
+          "title": "Live 5×5 Gears, Overdrive & Steam Vent",
+          "text": "Torque travels through meshed teeth. Pushing past ×2.0 heats the boiler (+22% damage, jam risk), while the manual Steam Vent blasts waves back and cancels boss telegraphs."
         },
         {
-          "title": "4 Turret Archetypes & Tier-4 Merging",
-          "text": "Combine Nailgun, piercing Sawblade, chaining Tesla Coil, and slowing Cryo Nozzle with 70% gold salvage flexibility."
+          "title": "4 Turret Archetypes & Metal Conduction",
+          "text": "Combine Nailgun, piercing Sawblade, chaining Tesla Coil, and Cryo Nozzle: Tesla and Cryo infuse adjacent turrets through a shared gear, with 70% gold salvage."
         },
         {
-          "title": "20 Waves, 4 Bosses & Endless Mode",
-          "text": "Face Crusher Ram, Hive Mother, Cryo-Juggernaut, and Titan Overlord, then push Endless waves 21+ for the leaderboard."
+          "title": "6 Enemy Classes, 4 Bosses & Endless Mode",
+          "text": "Counter Scrappers, Runners, Brutes, Shielders, Steam Sappers, and Mender drones; defeat Steam Ram, Swarm Queen, Icebreaker, and Grand Press, then push Endless 21+."
         },
         {
-          "title": "Perks, Workshop & 2× Speed",
-          "text": "12 in-run perks, 6 permanent Workshop upgrades, D1–D7 daily login rewards, 1×/2× battle speed, and RU/EN/TR localization."
+          "title": "12 Run Modules & 3-Tier Workshop",
+          "text": "Draft trade-off modules between waves, unlock 6 structural Workshop upgrades, toggle 1×/2× battle speed, and play in English, Russian, or Turkish."
         }
       ],
       "systemRequirements": [
@@ -2882,7 +2882,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~1.2 MB (instant browser play)"
+          "value": "~1.95 MB (instant browser play)"
         },
         {
           "label": "Languages & Rating",
