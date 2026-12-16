@@ -2095,12 +2095,12 @@
           "src": "/assets/projects/shlyuz-7/04_acpu_report.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Ночной шлюз-7: Акт приёмки вахты на перфоленте АЦПУ-84 в янтарной ЭЛТ-теме",
-            "en": "Night Airlock-7: Shift report on ACPU-84 fanfold paper in amber CRT theme"
+            "ru": "Ночной шлюз-7: Акт приёмки вахты на полосатой перфоленте АЦПУ-84 со штампами выговоров и ведомостью экипажа",
+            "en": "Night Airlock-7: Shift report on striped ACPU-84 fanfold paper with crew roster and reprimand stamps"
           },
           "caption": {
-            "ru": "Акт приёмки вахты АЦПУ-84 и 3 темы ЭЛТ-люминофора",
-            "en": "ACPU-84 shift report printouts and 3 CRT phosphor themes"
+            "ru": "Акт приёмки вахты 06:00 на перфоленте АЦПУ-84",
+            "en": "06:00 Shift Report printout on ACPU-84 fanfold paper"
           }
         },
         {
@@ -2294,7 +2294,7 @@
       "fullTitle": "Ночной шлюз-7: Тактический триллер диспетчера 1986",
       "statusLabel": "Релиз v1.2.2 · Android / ПК",
       "genre": "Ретро-футуристичный тактический триллер · Офлайн",
-      "shortDesc": "Ноябрь 1986 года, станция «Орбита-7». Вы за ЭЛТ-пультом СКД-84 без оружия: пять перемычек питания на шесть отсеков, рация и датчики без лиц. Подадите ток в один шлюз, и в соседнем распахнутся двери.",
+      "shortDesc": "Ноябрь 1986 года, станция «Орбита-7». Вы за ЭЛТ-пультом СКД-84 без оружия: четыре перемычки питания на шесть цепей, рация и датчики без лиц. Подадите ток в один отсек, и в соседнем распахнутся двери.",
       "longDesc": [
         "На ночной вахте под рукой только шина питания с жёстким лимитом перемычек, аварийные клапаны стравливания, отзыв ключ-карт и радиоэфир с автопаузой. Внутренние гермодвери без тока распахиваются настежь (нормально открытые), а внешние шлюзы намертво клинит (нормально закрытые).",
         "Сканер показывает лишь число живых меток и номер пропуска, но не лица людей. Внутри 8 ночных смен, 12 судеб экипажа, 5 финалов, «Бесконечная вахта», 6 сценариев «Чёрные ящики», Архив и 334 озвученные реплики на русском."
@@ -2349,7 +2349,7 @@
       "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7): 1986 Dispatcher Thriller",
       "statusLabel": "Release v1.2.2 · Android / PC",
       "genre": "Retro-Futuristic Tactical Thriller · Offline",
-      "shortDesc": "November 1986, orbital station Orbita-7. You sit unarmed at the SKD-84 CRT console: five power jumpers for six compartments, a crackling radio, and sensors without faces. Power one bulkhead and the next bay springs open.",
+      "shortDesc": "November 1986, orbital station Orbita-7. You sit unarmed at the SKD-84 CRT console: four power jumpers for six circuits, a crackling radio, and sensors without faces. Power one bay and the next bulkhead springs open.",
       "longDesc": [
         "All you have on night watch is a tight power bus, emergency airlock vent valves, keycard revocation, and auto-paused radio calls. Cut power and interior doors spring wide open while outer airlocks lock shut.",
         "Sensors report only life-sign counts and badge IDs, never who is standing behind the steel. Includes 8 story shifts, 12 crew fates, 5 endings, Endless Watch, 6 Black Box scenarios, and 334 Russian-voiced radio lines."
