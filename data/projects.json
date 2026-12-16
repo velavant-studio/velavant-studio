@@ -1703,7 +1703,7 @@
     "featured": true,
     "order": 6,
     "packageId": "com.proba999.game",
-    "version": "1.3.2",
+    "version": "1.3.3",
     "ageRating": "16+",
     "platforms": [
       "Android",
@@ -1785,8 +1785,8 @@
         "primary": true,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~43 МБ)",
-          "en": "Download APK (Android, ~43 MB)"
+          "ru": "Скачать APK (Android, ~48 МБ)",
+          "en": "Download APK (Android, ~48 MB)"
         }
       },
       {
@@ -1796,8 +1796,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~52 МБ)",
-          "en": "Download PC (Windows, ~52 MB)"
+          "ru": "Скачать для ПК (Windows, ~57 МБ)",
+          "en": "Download for PC (Windows, ~57 MB)"
         }
       },
       {
@@ -1939,26 +1939,26 @@
     },
     "ru": {
       "title": "Проба 999",
-      "fullTitle": "Проба 999: Симулятор мастера подделок 1995",
-      "statusLabel": "Релиз v1.3.2 · Android / ПК",
-      "genre": "Нуар-симулятор мастера подделок · Офлайн",
+      "fullTitle": "Проба 999: Ломбард и мастер подделок 1995",
+      "statusLabel": "Релиз v1.3.3 · Android / ПК",
+      "genre": "Нуар-симулятор ломбарда и мастера подделок · Офлайн",
       "shortDesc": "Приволжск, осень 1995 года. Под зелёной лампой ломбарда вы собираете фальшивые слитки и часы из неидеальных металлов, бьёте клеймо «999» ради ×3 выручки и держите удар на проверке скупщика.",
       "longDesc": [
         "За зелёным сукном перед вами 10 колоритных покупателей и боссов, которым нужны банковские слитки, царские червонцы, золотые печатки и швейцарские часы. Идеального рецепта не существует: свинец держит вес, но мнётся на напильнике; сталь звенит, но тянется к магниту; воск спасает от кислоты, но плавится зажигалкой и светится в УФ.",
-        "Кампания охватывает 3 акта (15 дней, 45 заказов, 3 концовки), 8 подпольных уловок, 112+ озвученных реплик клиентов 90-х и 36 живых звуков инструментов верстака. Работает на Android и ПК без интернета."
+        "Кампания охватывает 3 акта (15 дней, 45 заказов, 3 концовки), бесконечный режим с 5 модификаторами волн, 8 подпольных уловок, 102 озвученные реплики клиентов 90-х и 67 живых звуков инструментов верстака. Работает на Android и ПК без интернета."
       ],
       "tags": [
-        "Верстак 1995",
-        "112+ озвуч. реплик",
+        "Ломбард 1995",
+        "102 озвуч. реплики",
         "Дуэль проверок",
         "Офлайн"
       ],
-      "storesNote": "Официальные сборки v1.3.2 (Android APK и ПК Windows) доступны напрямую; также на itch.io · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
-      "coverAlt": "Проба 999: нуарный стол скупщика 1995 года с зелёной лампой, весами и золотым портсигаром",
+      "storesNote": "Официальные сборки v1.3.3 (Android APK и ПК Windows) доступны напрямую; также на itch.io · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
+      "coverAlt": "Проба 999: нуарный стол скупщика 1995 года с тёплой лампой на зелёном сукне, весами и золотым слитком 999",
       "features": [
         {
           "title": "Слитки, весы и конфликт материалов",
-          "text": "Выбирайте сердечник (латунь, свинец, сталь, бронза), ловите тактильный баланс дроби на живых чашечных весах, кладите позолоту и воск по 3 зонам, обжигайте горелкой и бейте клеймо «Б/П», «585» или «999»."
+          "text": "Выбирайте сердечник (латунь, свинец, сталь, бронза), ловите живой баланс дроби на чашечных весах, кладите позолоту и воск по 3 зонам, обжигайте горелкой и бейте клеймо «Б/П», «585» или «999»."
         },
         {
           "title": "9 проверок и 4 перехвата",
@@ -1969,8 +1969,8 @@
           "text": "Пройдите путь от «Подвала у рынка» через «Скупку у вокзала» до «Закрытого аукциона авторитетов» (15 дней, 45 заказов, 3 босса и 3 концовки)."
         },
         {
-          "title": "Лавка уловок, 112+ реплик и живой звук",
-          "text": "Восемь постоянных и расходных предметов (кварцевый песок, серная мазь, лак «Анти-УФ», конверт в ОБЭП), 112+ озвученных реплик клиентов и 36 живых звуков напильника, весов, горелки и клейма."
+          "title": "Лавка уловок, 102 реплики и живой звук",
+          "text": "Восемь постоянных и расходных предметов (кварцевый песок, серная мазь, лак «Анти-УФ», конверт в ОБЭП), 102 озвученные реплики клиентов и 67 живых звуков напильника, весов, горелки и клейма."
         }
       ],
       "systemRequirements": [
@@ -1988,28 +1988,28 @@
         },
         {
           "label": "Язык и возраст",
-          "value": "Русский (текст и 112+ озвученных реплик) · 16+"
+          "value": "Русский (текст и 102 озвученные реплики) · 16+"
         }
       ]
     },
     "en": {
       "title": "Proba 999",
-      "fullTitle": "Proba 999: 1995 Underground Forger Simulator",
-      "statusLabel": "Release v1.3.2 · Android / PC",
-      "genre": "Noir Forgery Workbench Sim · Offline",
+      "fullTitle": "Proba 999: 1995 Pawnshop & Forger Simulator",
+      "statusLabel": "Release v1.3.3 · Android / PC",
+      "genre": "Noir Pawnshop & Forgery Workbench Sim · Offline",
       "shortDesc": "Privolzhsk, autumn 1995. Under a green pawnshop lamp, build counterfeit gold bars and luxury watches from flawed metals, strike the 999 hallmark for ×3 payout, and survive the buyer's inspection duel.",
       "longDesc": [
         "Across the felt desk sit 10 eccentric buyers and underworld bosses looking for bank bars, imperial gold coins, signet rings, and Swiss watches. Every metal is a compromise: lead holds weight yet fails the file; steel rings clean yet sticks to the magnet; wax resists acid yet melts over a lighter and glows under UV.",
-        "Includes a 3-act campaign (15 days, 45 orders, 3 endings), 8 shop tricks, 112+ Russian-voiced client lines, and 36 workbench tool sounds. Runs offline on Android and Windows."
+        "Includes a 3-act campaign (15 days, 45 orders, 3 endings), an endless mode with 5 wave modifiers, 8 shop tricks, 102 Russian-voiced client lines, and 67 physical workbench tool sounds. Runs offline on Android and Windows."
       ],
       "tags": [
-        "1995 Workbench",
-        "112+ Voiced Lines",
+        "1995 Pawnshop",
+        "102 Voiced Lines",
         "Inspection Duels",
         "Offline"
       ],
-      "storesNote": "Official v1.3.2 builds (Android APK & Windows PC) via direct download; also on itch.io · In Huawei AppGallery & VK Play review, RuStore release coming soon",
-      "coverAlt": "Proba 999: 1995 noir pawnshop desk with green banker's lamp, brass scales, and gold case",
+      "storesNote": "Official v1.3.3 builds (Android APK & Windows PC) via direct download; also on itch.io · In Huawei AppGallery & VK Play review, RuStore release coming soon",
+      "coverAlt": "Proba 999: 1995 noir pawnshop desk with a warm banker's lamp on green felt, brass scales, and 999 gold ingot",
       "features": [
         {
           "title": "Material Trade-Offs on the Workbench",
@@ -2024,8 +2024,8 @@
           "text": "Climb from the Market Basement to the Station Pawnshop and the Underground Boss Auction across 15 days, 45 orders, 3 bosses, and 3 endings."
         },
         {
-          "title": "Trick Shop, 112+ Lines & Tool Audio",
-          "text": "Unlock 8 tools and consumables including anti-UV lacquer, sulfur paste, quartz grit, and bribes, backed by 112+ voiced client lines and 36 crisp tool sounds."
+          "title": "Trick Shop, 102 Lines & Tool Audio",
+          "text": "Unlock 8 tools and consumables including anti-UV lacquer, sulfur paste, quartz grit, and bribes, backed by 102 voiced client lines and 67 crisp workbench foley sounds."
         }
       ],
       "systemRequirements": [
@@ -2043,7 +2043,7 @@
         },
         {
           "label": "Language & Rating",
-          "value": "Russian (UI & 112+ voiced lines) · 16+"
+          "value": "Russian (UI & 102 voiced lines) · 16+"
         }
       ]
     },
