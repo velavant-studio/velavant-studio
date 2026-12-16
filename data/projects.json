@@ -401,8 +401,8 @@
             "en": "Crimson Dossier: confrontation with Clara Weiss and presenting evidence"
           },
           "caption": {
-            "ru": "Очная ставка: ломайте алиби подозреваемых и слушайте ~130 озвученных реплик",
-            "en": "Confrontation: break suspect alibis across ~130 voiced lines"
+            "ru": "Очная ставка: ломайте алиби подозреваемых и слушайте 131 озвученную реплику",
+            "en": "Confrontation: break suspect alibis across 131 voiced lines"
           }
         },
         {
@@ -466,8 +466,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~69 МБ)",
-          "en": "Download APK (Android, ~69 MB)"
+          "ru": "Скачать APK (Android, ~72 МБ)",
+          "en": "Download APK (Android, ~72 MB)"
         }
       },
       {
@@ -547,10 +547,10 @@
       "fullTitle": "Crimson Dossier: Багровое досье",
       "statusLabel": "Релиз v1.1.2 · Android",
       "genre": "Нуарный детектив-дедукция · Офлайн",
-      "shortDesc": "Девять закрытых дел 1928–1936 годов, сшитых одной тайной сетью «Алая Пломба». Свидетели врут, подсказок нет: вскрывайте тайники, сличайте протоколы и сами вписывайте имена виновных в свиток вердикта. Около 130 озвученных реплик, без интернета.",
+      "shortDesc": "Девять закрытых дел 1928–1936 годов, сшитых одной тайной сетью «Алая Пломба». Свидетели врут, подсказок нет: вскрывайте тайники, сличайте протоколы и сами вписывайте имена виновных в свиток вердикта. 131 озвученная реплика, без интернета.",
       "longDesc": [
         "Архив 1928–1936 годов: убийства в запертых кабинетах, поддельные векселя и пропавшие свидетели. В «Багровом досье» диалоги не выдают готовых решений. Вы осматриваете комнаты, сверяете показания, вскрываете вещдоки руками и восстанавливаете ход ночи без угадайки.",
-        "Три акта кампании включают 9 самостоятельных расследований, 144 нуарные гравюры, ~130 озвученных реплик сыщика и подозреваемых, 20 головоломок с вещдоками и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Доступен режим «Чистый сыщик» без наводок."
+        "Три акта кампании включают 9 самостоятельных расследований, 144 нуарные гравюры, 131 озвученную реплику сыщика и подозреваемых, 20 головоломок с вещдоками и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Доступен режим «Чистый сыщик» без наводок."
       ],
       "tags": [
         "9 дел · 1928–1936",
@@ -570,7 +570,7 @@
           "text": "Как в Golden Idol и Obra Dinn, здесь нужно самим собрать хронологию, мотивы и имена в свитке вердикта. Защита от слепого перебора и режим «Чистый сыщик» не дают угадать ответ наугад."
         },
         {
-          "title": "~130 озвученных реплик и 13 тем",
+          "title": "131 озвученная реплика и 13 тем",
           "text": "Все 27 подозреваемых в 9 делах и сам сыщик говорят разными голосами в очных ставках и прологах под нуарный саундтрек."
         },
         {
@@ -593,7 +593,7 @@
         },
         {
           "label": "Размер и память",
-          "value": "APK ~69 МБ · ~150 МБ свободного места"
+          "value": "APK ~72 МБ · ~150 МБ свободного места"
         },
         {
           "label": "Интернет",
@@ -605,7 +605,7 @@
         },
         {
           "label": "Язык игры",
-          "value": "Русский (текст и ~130 озвученных реплик)"
+          "value": "Русский (текст и 131 озвученная реплика)"
         }
       ]
     },
@@ -614,7 +614,7 @@
       "fullTitle": "Crimson Dossier: Noir Deduction Mystery",
       "statusLabel": "Release v1.1.2 · Android",
       "genre": "Noir Deduction Detective · Offline",
-      "shortDesc": "Nine closed files from 1928–1936 tied together by a shadow network called the Crimson Seal. Witnesses lie, hints stay off: crack compartments, cross-check statements, and fill in every verdict scroll yourself. ~130 voiced lines, offline.",
+      "shortDesc": "Nine closed files from 1928–1936 tied together by a shadow network called the Crimson Seal. Witnesses lie, hints stay off: crack compartments, cross-check statements, and fill in every verdict scroll yourself. 131 voiced lines, offline.",
       "longDesc": [
         "Case archive, 1928–1936: locked-room murders, forged promissory notes, and vanished witnesses. Crimson Dossier never hands out answers in dialogue menus. You examine rooms, compare testimonies, work physical evidence by hand, and rebuild each night's chain of events.",
         "Three acts bring 9 standalone cases, 144 noir woodcut illustrations, ~130 Russian-voiced lines for suspects and detective prologues, 20 hands-on evidence puzzles, and a Conspiracy Board leading into a 3-ending Meta-Case. Includes a no-hints Pure Detective mode."
@@ -660,7 +660,7 @@
         },
         {
           "label": "Download & Storage",
-          "value": "~69 MB APK · ~150 MB free space"
+          "value": "~72 MB APK · ~150 MB free space"
         },
         {
           "label": "Connection",
@@ -672,7 +672,7 @@
         },
         {
           "label": "In-game Language",
-          "value": "Russian (UI & ~130 voiced lines)"
+          "value": "Russian (UI & 131 voiced lines)"
         }
       ]
     },
@@ -684,7 +684,7 @@
     "featured": false,
     "order": 3,
     "packageId": "com.velavant.chasovoylar",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "ageRating": "6+",
     "platforms": [
       "PC",
@@ -778,8 +778,8 @@
         "primary": true,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~99 МБ)",
-          "en": "Download APK (Android, ~99 MB)"
+          "ru": "Скачать APK (Android, ~102 МБ)",
+          "en": "Download APK (Android, ~102 MB)"
         }
       },
       {
@@ -852,8 +852,8 @@
         "store": "rustore",
         "tone": "soon",
         "label": {
-          "ru": "Готовится к публикации в RuStore (Android, v1.2.1)",
-          "en": "Preparing for RuStore release (Android, v1.2.1)"
+          "ru": "Готовится к публикации в RuStore (Android, v1.2.2)",
+          "en": "Preparing for RuStore release (Android, v1.2.2)"
         }
       }
     ],
@@ -879,8 +879,8 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Текущая сборка «Часового Ларя» v1.2.1 полностью автономна: 0 системных разрешений, без учётных записей, сетевых запросов и сторонних трекеров. Весь прогресс глав и настроек хранится локально на устройстве.",
-        "en": "The current v1.2.1 release of Clockwork Vault (Chasovoy Lar) is 100% offline: 0 system permissions, no accounts, no network requests, and no third-party tracking SDKs. Chapter progress and settings are stored strictly locally on your device."
+        "ru": "Текущая сборка «Часового Ларя» v1.2.2 полностью автономна: 0 системных разрешений, без учётных записей, сетевых запросов и сторонних трекеров. Весь прогресс глав и настроек хранится локально на устройстве.",
+        "en": "The current v1.2.2 release of Clockwork Vault (Chasovoy Lar) is 100% offline: 0 system permissions, no accounts, no network requests, and no third-party tracking SDKs. Chapter progress and settings are stored strictly locally on your device."
       },
       "permissions": {
         "ru": [
@@ -906,7 +906,7 @@
     "ru": {
       "title": "Часовой Ларь",
       "fullTitle": "Часовой Ларь: Механическая 3D-головоломка",
-      "statusLabel": "Релиз v1.2.1 · ПК / Android",
+      "statusLabel": "Релиз v1.2.2 · ПК / Android",
       "genre": "Камерная 3D-головоломка · Офлайн",
       "shortDesc": "Петербург, 1899 год. Часовщик Воронов исчез, оставив на столе четыре запертых ларца из берёзы и латуни. Крутите шкатулки в руках, двигайте засовы по пазам и смотрите сквозь стенки в Янтарный Монокль.",
       "longDesc": [
@@ -919,7 +919,7 @@
         "Звук мастерской",
         "Офлайн · 6+"
       ],
-      "storesNote": "Официальный APK v1.2.1 доступен напрямую · На модерации в VK Play (ПК), готовится релиз в Huawei AppGallery и RuStore",
+      "storesNote": "Официальный APK v1.2.2 доступен напрямую · На модерации в VK Play (ПК), готовится релиз в Huawei AppGallery и RuStore",
       "coverAlt": "Часовой Ларь: антикварная 3D-шкатулка с латунным механизмом и эфирным кристаллом",
       "features": [
         {
@@ -944,7 +944,7 @@
         },
         {
           "title": "Готовая версия для Android и сборка для ПК",
-          "text": "Для Android уже доступен APK v1.2.1 с управлением касаниями (орбита, зум и ход засовов), а версия для Windows x64 с мышью проходит модерацию в VK Play."
+          "text": "Для Android уже доступен APK v1.2.2 с управлением касаниями (орбита, зум и ход засовов), а версия для Windows x64 с мышью проходит модерацию в VK Play."
         }
       ],
       "systemRequirements": [
@@ -962,7 +962,7 @@
         },
         {
           "label": "Android",
-          "value": "Android 8.0+ (arm64-v8a), APK ~99 МБ, 0 разрешений"
+          "value": "Android 8.0+ (arm64-v8a), APK ~102 МБ, 0 разрешений"
         },
         {
           "label": "Подключение",
@@ -977,7 +977,7 @@
     "en": {
       "title": "Clockwork Vault",
       "fullTitle": "Clockwork Vault (Chasovoy Lar): Mechanical 3D Puzzle",
-      "statusLabel": "Release v1.2.1 · PC / Android",
+      "statusLabel": "Release v1.2.2 · PC / Android",
       "genre": "3D Mechanical Puzzle Box · Offline",
       "shortDesc": "Saint Petersburg, 1899. Watchmaker A. P. Voronov vanished, leaving four locked birch-and-brass chests on his desk. Turn each box in 360°, slide latches along their tracks, and look straight through the wood with the Amber Monocle.",
       "longDesc": [
@@ -990,7 +990,7 @@
         "Workshop Audio",
         "Offline · 6+"
       ],
-      "storesNote": "Official Android APK v1.2.1 available directly · In VK Play (PC) review, Huawei AppGallery and RuStore coming soon",
+      "storesNote": "Official Android APK v1.2.2 available directly · In VK Play (PC) review, Huawei AppGallery and RuStore coming soon",
       "coverAlt": "Clockwork Vault: antique brass-and-wood 3D puzzle box with glowing ether crystal",
       "features": [
         {
@@ -1015,7 +1015,7 @@
         },
         {
           "title": "Live Android Build & PC Edition",
-          "text": "Play now via the direct v1.2.1 Android APK built for touch orbit, zoom, and latch dragging, while the Windows x64 mouse edition is in VK Play review."
+          "text": "Play now via the direct v1.2.2 Android APK built for touch orbit, zoom, and latch dragging, while the Windows x64 mouse edition is in VK Play review."
         }
       ],
       "systemRequirements": [
@@ -1033,7 +1033,7 @@
         },
         {
           "label": "Android",
-          "value": "Android 8.0+ (arm64-v8a), ~99 MB APK, 0 permissions"
+          "value": "Android 8.0+ (arm64-v8a), ~102 MB APK, 0 permissions"
         },
         {
           "label": "Connection",
@@ -1146,8 +1146,8 @@
         "primary": true,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~59 МБ)",
-          "en": "Download APK (Android, ~59 MB)"
+          "ru": "Скачать APK (Android, ~67 МБ)",
+          "en": "Download APK (Android, ~67 MB)"
         }
       },
       {
@@ -1299,7 +1299,7 @@
         },
         {
           "label": "Память",
-          "value": "От 2 ГБ ОЗУ · ~59 МБ APK (~120 МБ места)"
+          "value": "От 2 ГБ ОЗУ · ~67 МБ APK (~120 МБ места)"
         },
         {
           "label": "Интернет",
@@ -1366,7 +1366,7 @@
         },
         {
           "label": "Memory & Storage",
-          "value": "2 GB RAM · ~59 MB APK (~120 MB free space)"
+          "value": "2 GB RAM · ~67 MB APK (~120 MB free space)"
         },
         {
           "label": "Connection",
@@ -2407,7 +2407,7 @@
     "featured": true,
     "order": 8,
     "packageId": "web.velavant.rune_blast",
-    "version": "0.5.2",
+    "version": "0.6.0",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2557,7 +2557,7 @@
         "Приключение дня",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-сборки v0.5.2 готовы к выкладке в Яндекс Игры, Telegram Mini Apps и VK / ОК",
+      "storesNote": "Веб-сборки v0.6.0 готовы к выкладке в Яндекс Игры, Telegram Mini Apps и VK / ОК",
       "coverAlt": "Рунная Доска 8×8: резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
       "features": [
         {
@@ -2612,7 +2612,7 @@
         "Daily Adventure",
         "RU / EN / TR"
       ],
-      "storesNote": "Release v0.5.2 web builds are prepared for Yandex Games, Telegram Mini Apps, and VK / OK",
+      "storesNote": "Release v0.6.0 web builds are prepared for Yandex Games, Telegram Mini Apps, and VK / OK",
       "coverAlt": "Rune Board 8×8: carved oak puzzle board with gemstone runes and Perun's Hammer strike",
       "features": [
         {
@@ -2899,7 +2899,7 @@
     "flagship": false,
     "order": 10,
     "packageId": "web.velavant.vyshe_borta",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2978,8 +2978,8 @@
             "en": "Over the Brim: main menu with the vintage yellow pickup overlooking coastal hills"
           },
           "caption": {
-            "ru": "Главное меню сборки v1.0.1 для мобильного и ПК-браузера",
-            "en": "v1.0.1 main menu tailored for mobile 9:16 and desktop 16:9 play"
+            "ru": "Главное меню сборки v1.0.2 для мобильного и ПК-браузера",
+            "en": "v1.0.2 main menu tailored for mobile 9:16 and desktop 16:9 play"
           }
         }
       ]
@@ -3095,7 +3095,7 @@
         "14 грузов · 4 пикапа",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.1 (~1,14 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.0.2 (~1,68 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Выше борта: жёлтый горный пикап с высокой башней грузов на прибрежном серпантине",
       "features": [
         {
@@ -3126,7 +3126,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~1,14 МБ (мгновенный старт в браузере)"
+          "value": "~1,68 МБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -3150,7 +3150,7 @@
         "14 Cargoes · 4 Pickups",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.1 (~1.14 MB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.0.2 (~1.68 MB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Over the Brim: vintage yellow pickup hauling a towering strapped cargo pile up a coastal cliff road",
       "features": [
         {
@@ -3181,7 +3181,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~1.14 MB (instant browser play)"
+          "value": "~1.68 MB (instant browser play)"
         },
         {
           "label": "Languages & Rating",
@@ -3197,7 +3197,7 @@
     "flagship": false,
     "order": 11,
     "packageId": "web.velavant.shred_yard",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3248,12 +3248,12 @@
           "src": "/assets/projects/shred-yard/04_menu.webp",
           "aspect": "landscape",
           "alt": {
-            "ru": "Шредер-Магнат: стартовый экран цеха v1.3.0 с вращающимися валами и раскалённым тиглем",
-            "en": "Shred Yard: v1.3.0 industrial workshop title screen with spinning rollers and glowing crucible"
+            "ru": "Шредер-Магнат: стартовый экран цеха v1.4.0 с вращающимися валами и раскалённым тиглем",
+            "en": "Shred Yard: v1.4.0 industrial workshop title screen with spinning rollers and glowing crucible"
           },
           "caption": {
-            "ru": "Стартовый экран v1.3.0 с живым цехом для ПК 16:9 и мобильного 9:16",
-            "en": "v1.3.0 live workshop title screen adapted for 16:9 desktop & 9:16 mobile"
+            "ru": "Стартовый экран v1.4.0 с живым цехом для ПК 16:9 и мобильного 9:16",
+            "en": "v1.4.0 live workshop title screen adapted for 16:9 desktop & 9:16 mobile"
           }
         }
       ]
@@ -3369,7 +3369,7 @@
         "5 боссов · 6 веток",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.3.0 (~180 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.4.0 (~467 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Шредер-Магнат: два зубастых стальных вала дробят бронемеха над раскалённым тиглем",
       "features": [
         {
@@ -3386,7 +3386,7 @@
         },
         {
           "title": "«Новый цех» и мгновенный старт",
-          "text": "Ежедневные контракты за Чертежи, 3 инженерные доктрины, живой скрежет металла и загрузка в браузере за секунду (~180 КБ) без навязанной рекламы."
+          "text": "Ежедневные контракты за Чертежи, 3 инженерные доктрины, живой скрежет металла и загрузка в браузере за секунду (~467 КБ) без навязанной рекламы."
         }
       ],
       "systemRequirements": [
@@ -3400,7 +3400,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~180 КБ (мгновенный старт в браузере)"
+          "value": "~467 КБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -3424,7 +3424,7 @@
         "5 Bosses · 6 Branches",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.3.0 (~180 KB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.4.0 (~467 KB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Shred Yard: twin toothed industrial shredder rollers crushing an armored mech above a molten crucible",
       "features": [
         {
@@ -3440,8 +3440,8 @@
           "text": "Progress from appliances to Bastion Safe and Goliath-MkV while leveling Teeth, Torque, Speed, Magnet, Crucible, and Auto-Line to lv. 35."
         },
         {
-          "title": "New Workshop Prestige & ~180 KB Load",
-          "text": "Daily Blueprint contracts, 3 doctrines, crisp metal foley, silky physics, and instant browser loading (~180 KB) with no forced mid-action ads."
+          "title": "New Workshop Prestige & ~467 KB Load",
+          "text": "Daily Blueprint contracts, 3 doctrines, crisp metal foley, silky physics, and instant browser loading (~467 KB) with no forced mid-action ads."
         }
       ],
       "systemRequirements": [
@@ -3455,7 +3455,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~180 KB (instant browser play)"
+          "value": "~467 KB (instant browser play)"
         },
         {
           "label": "Languages & Rating",
@@ -3471,7 +3471,7 @@
     "flagship": false,
     "order": 12,
     "packageId": "web.velavant.pickup_rush",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3486,12 +3486,12 @@
           "src": "/assets/projects/pickup-rush/01_return_brick.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "ПВЗ в час пик: осмотр подозрительного возврата. В коробке от смартфона спрятан красный кирпич (708 г против эталона 347 г) и кнопка ОТКАЗ с удержанием",
-            "en": "Pickup Point Rush: manual return inspection revealing a red brick hidden inside a smartphone box (708 g vs 347 g reference) with hold-to-reject stamp"
+            "ru": "ПВЗ в час пик: осмотр подозрительного возврата. В коробке от смартфона спрятан красный кирпич (727 г против эталона 254 г) и кнопка ОТКАЗ с удержанием",
+            "en": "Pickup Point Rush: manual return inspection revealing a red brick hidden inside a smartphone box (727 g vs 254 g reference) with hold-to-reject stamp"
           },
           "caption": {
-            "ru": "Кирпич вместо смартфона: 708 г против 347 г эталона. Лови подмены вручную",
-            "en": "Brick inside a smartphone box: 708 g vs 347 g reference. Catch scams manually"
+            "ru": "Кирпич вместо смартфона: 727 г против 254 г эталона. Лови подмены вручную",
+            "en": "Brick inside a smartphone box: 727 g vs 254 g reference. Catch scams manually"
           }
         },
         {
@@ -3638,7 +3638,7 @@
         "9:16 и 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.1 (~0,81 МБ) доступна в браузере на itch.io (без рекламы) · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх и Playgama",
+      "storesNote": "Сборка v1.1.0 (~1,33 МБ) доступна в браузере на itch.io (без рекламы) · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх и Playgama",
       "coverAlt": "ПВЗ в час пик: клиенты у стойки пункта выдачи и экран осмотра возврата с красным кирпичом в коробке от смартфона",
       "features": [
         {
@@ -3654,7 +3654,7 @@
           "text": "7 постоянных клиентов со своими характерами и бонусами, 9 улучшений (от 20 ячеек и 2-й примерочной до помощника-стажёра на выдаче) и бесконечный режим."
         },
         {
-          "title": "Вес ~0,81 МБ и хват одной рукой 9:16",
+          "title": "Вес ~1,33 МБ и хват одной рукой 9:16",
           "text": "Мгновенный запуск в браузере с адаптивной вёрсткой для смартфона и ПК, тёплым lo-fi саундтреком и поддержкой RU / EN / TR."
         }
       ],
@@ -3669,7 +3669,7 @@
         },
         {
           "label": "Вес сборки",
-          "value": "~0,81 МБ (мгновенный старт в браузере)"
+          "value": "~1,33 МБ (мгновенный старт в браузере)"
         },
         {
           "label": "Языки и возраст",
@@ -3693,7 +3693,7 @@
         "9:16 & 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.1 (~0.81 MB) is playable in your browser on itch.io (ad-free) · in VK Games & OK review · Yandex Games and Playgama releases coming soon",
+      "storesNote": "Web build v1.1.0 (~1.33 MB) is playable in your browser on itch.io (ad-free) · in VK Games & OK review · Yandex Games and Playgama releases coming soon",
       "coverAlt": "Pickup Point Rush: parcel counter regulars alongside a return inspection revealing a red brick inside a phone box",
       "features": [
         {
@@ -3709,7 +3709,7 @@
           "text": "7 quirky regular customers with perks, 9 visual upgrades (20 slots, 2nd fitting room, helper intern who never judges returns), and endless high-score play."
         },
         {
-          "title": "~0.81 MB Instant Play on Mobile & PC",
+          "title": "~1.33 MB Instant Play on Mobile & PC",
           "text": "Loads in seconds with one-handed 9:16 mobile & 16:9 desktop layouts, warm lo-fi Rhodes groove, and RU / EN / TR languages."
         }
       ],
@@ -3724,7 +3724,7 @@
         },
         {
           "label": "Bundle Size",
-          "value": "~0.81 MB (instant browser play)"
+          "value": "~1.33 MB (instant browser play)"
         },
         {
           "label": "Languages & Rating",
