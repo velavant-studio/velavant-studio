@@ -600,7 +600,8 @@ async function runTests() {
           privCheck: "YaGames",
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "telegram",
-          hasAdsOrSdk: true
+          hasAdsOrSdk: true,
+          playgamaUrl: "https://playgama.ai/play/7bmzzizssrqiji"
         },
         {
           slug: "gear-bastion",
@@ -650,7 +651,8 @@ async function runTests() {
           privCheck: "velavant_bolt_sort_save_v3",
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "vk",
-          hasAdsOrSdk: true
+          hasAdsOrSdk: true,
+          playgamaUrl: "https://playgama.ai/play/hzdmwzw53uh7hz"
         },
         {
           slug: "sand-cascade",
@@ -660,7 +662,8 @@ async function runTests() {
           privCheck: "sand_cascade_save_v1",
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "vk",
-          hasAdsOrSdk: true
+          hasAdsOrSdk: true,
+          playgamaUrl: "https://playgama.ai/play/4wnbrczq4zlcc4"
         },
         {
           slug: "token-cascade",
@@ -670,7 +673,8 @@ async function runTests() {
           privCheck: "tc_save_v1",
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "vk",
-          hasAdsOrSdk: true
+          hasAdsOrSdk: true,
+          playgamaUrl: "https://playgama.ai/play/62l5kbhl7iq624"
         }
       ]) {
         const pRu = await httpGet(port, `/projects/${check.slug}/`);
@@ -678,6 +682,9 @@ async function runTests() {
         assert.ok(pRu.body.includes(check.ruWord), `Missing RU title on /projects/${check.slug}/`);
         assert.ok(!pRu.body.includes('href=""'), `Empty href on /projects/${check.slug}/`);
         assert.ok(pRu.body.includes(`store-badge-${check.badgeStore}`), `Missing ${check.badgeStore} badge class on ${check.slug}`);
+        if (check.playgamaUrl) {
+          assert.ok(pRu.body.includes(check.playgamaUrl), `Missing Playgama URL ${check.playgamaUrl} on ${check.slug}`);
+        }
         const pEn = await httpGet(port, `/en/projects/${check.slug}/`);
         assert.equal(pEn.status, 200, `Expected 200 for /en/projects/${check.slug}/`);
         assert.ok(pEn.body.includes(check.enWord), `Missing EN title on /en/projects/${check.slug}/`);

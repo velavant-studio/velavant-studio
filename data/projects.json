@@ -2398,7 +2398,7 @@
     "featured": true,
     "order": 8,
     "packageId": "web.velavant.rune_blast",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2474,6 +2474,21 @@
           "ru": "itch.io",
           "en": "itch.io"
         }
+      },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/7bmzzizssrqiji",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
       }
     ],
     "storeBadges": [
@@ -2519,6 +2534,8 @@
       "hasThirdPartySdk": true,
       "permissionsCount": 0,
       "storesTargeted": [
+        "itch.io",
+        "Playgama",
         "Yandex Games",
         "Telegram Mini Apps",
         "VK / OK Games"
@@ -2564,7 +2581,7 @@
         "Приключение дня",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v0.6.0 (~163 КБ) доступна в браузере на itch.io (без рекламы) · готовятся релизы в VK / ОК, Telegram и Яндекс Играх",
+      "storesNote": "Сборка v0.7.0 (~159 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK / ОК, Telegram и Яндекс Играх",
       "coverAlt": "Рунная Доска 8×8: резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
       "features": [
         {
@@ -2591,7 +2608,7 @@
         },
         {
           "label": "Площадки",
-          "value": "Яндекс Игры · Telegram Mini Apps · VK / ОК Игры"
+          "value": "itch.io (браузер) · Playgama · VK / ОК Игры · Telegram · Яндекс Игры"
         },
         {
           "label": "Вес сборки",
@@ -2619,7 +2636,7 @@
         "Daily Adventure",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v0.6.0 (~163 KB) is playable in your browser on itch.io (ad-free) · VK / OK, Telegram, and Yandex Games releases coming soon",
+      "storesNote": "Web build v0.7.0 (~159 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK / OK, Telegram, and Yandex Games releases coming soon",
       "coverAlt": "Rune Board 8×8: carved oak puzzle board with gemstone runes and Perun's Hammer strike",
       "features": [
         {
@@ -2646,7 +2663,7 @@
         },
         {
           "label": "Distribution",
-          "value": "Yandex Games · Telegram Mini Apps · VK / OK Games"
+          "value": "itch.io (browser) · Playgama · VK / OK Games · Telegram · Yandex Games"
         },
         {
           "label": "Bundle Size",
@@ -3752,7 +3769,7 @@
     "featured": false,
     "order": 13,
     "packageId": "web.velavant.bolt_sort",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3840,6 +3857,21 @@
           "ru": "itch.io",
           "en": "itch.io"
         }
+      },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/hzdmwzw53uh7hz",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
       }
     ],
     "storeBadges": [
@@ -3886,6 +3918,7 @@
       "permissionsCount": 0,
       "storesTargeted": [
         "itch.io",
+        "Playgama",
         "VK / OK Games",
         "Telegram Mini Apps",
         "Yandex Games"
@@ -3931,7 +3964,7 @@
         "Заказ дня",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.3 (~303 КБ) доступна в браузере на itch.io (без рекламы) · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
+      "storesNote": "Сборка v1.1.0 (~305 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
       "coverAlt": "Механический Разбор: разноцветные металлические гайки на латунных шпильках стального верстака",
       "features": [
         {
@@ -3958,7 +3991,7 @@
         },
         {
           "label": "Площадки",
-          "value": "itch.io (браузер) · VK Игры · Telegram · Яндекс Игры"
+          "value": "itch.io (браузер) · Playgama · VK Игры · Telegram · Яндекс Игры"
         },
         {
           "label": "Вес сборки",
@@ -3986,7 +4019,7 @@
         "Daily Order",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.3 (~303 KB) is playable in your browser on itch.io (ad-free) · VK Games, Telegram, and Yandex Games releases coming soon",
+      "storesNote": "Web build v1.1.0 (~305 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games, Telegram, and Yandex Games releases coming soon",
       "coverAlt": "Bolt Sort: colored metal nuts threaded on brass bolts across a brushed steel workbench",
       "features": [
         {
@@ -4013,7 +4046,7 @@
         },
         {
           "label": "Distribution",
-          "value": "itch.io (browser) · VK Games · Telegram · Yandex Games"
+          "value": "itch.io (browser) · Playgama · VK Games · Telegram · Yandex Games"
         },
         {
           "label": "Bundle Size",
@@ -4032,7 +4065,7 @@
     "featured": false,
     "order": 14,
     "packageId": "web.velavant.sand_cascade",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -4120,6 +4153,21 @@
           "ru": "itch.io",
           "en": "itch.io"
         }
+      },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/4wnbrczq4zlcc4",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
       }
     ],
     "storeBadges": [
@@ -4166,6 +4214,7 @@
       "permissionsCount": 0,
       "storesTargeted": [
         "itch.io",
+        "Playgama",
         "VK / OK Games",
         "Telegram Mini Apps",
         "Yandex Games"
@@ -4211,7 +4260,7 @@
         "Режимы и палитры",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v0.6.0 (~770 КБ) доступна в браузере на itch.io (без рекламы) · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
+      "storesNote": "Сборка v0.6.1 (~771 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
       "coverAlt": "Песочный Каскад: латунный стеклянный сосуд с падающими песчаными фигурами, кристаллом молнии и каплей ртути",
       "features": [
         {
@@ -4238,7 +4287,7 @@
         },
         {
           "label": "Площадки",
-          "value": "itch.io (браузер) · VK Игры · Telegram · Яндекс Игры"
+          "value": "itch.io (браузер) · Playgama · VK Игры · Telegram · Яндекс Игры"
         },
         {
           "label": "Вес сборки",
@@ -4266,7 +4315,7 @@
         "Modes & Palettes",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v0.6.0 (~770 KB) is playable in your browser on itch.io (ad-free) · VK Games, Telegram, and Yandex Games releases coming soon",
+      "storesNote": "Web build v0.6.1 (~771 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games, Telegram, and Yandex Games releases coming soon",
       "coverAlt": "Sand Cascade: brass-framed glass vessel with crumbling sand blocks, crystal lightning, and liquid mercury",
       "features": [
         {
@@ -4293,7 +4342,7 @@
         },
         {
           "label": "Distribution",
-          "value": "itch.io (browser) · VK Games · Telegram · Yandex Games"
+          "value": "itch.io (browser) · Playgama · VK Games · Telegram · Yandex Games"
         },
         {
           "label": "Bundle Size",
