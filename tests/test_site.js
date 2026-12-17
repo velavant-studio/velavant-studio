@@ -640,6 +640,36 @@ async function runTests() {
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "vk",
           hasAdsOrSdk: true
+        },
+        {
+          slug: "bolt-sort",
+          ruWord: "Механический Разбор",
+          enWord: "Bolt Sort",
+          pkg: "web.velavant.bolt_sort",
+          privCheck: "velavant_bolt_sort_save_v3",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "vk",
+          hasAdsOrSdk: true
+        },
+        {
+          slug: "sand-cascade",
+          ruWord: "Песочный Каскад",
+          enWord: "Sand Cascade",
+          pkg: "web.velavant.sand_cascade",
+          privCheck: "sand_cascade_save_v1",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "vk",
+          hasAdsOrSdk: true
+        },
+        {
+          slug: "token-cascade",
+          ruWord: "Жетонный Крах",
+          enWord: "Token Cascade",
+          pkg: "web.velavant.token_cascade",
+          privCheck: "tc_save_v1",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "vk",
+          hasAdsOrSdk: true
         }
       ]) {
         const pRu = await httpGet(port, `/projects/${check.slug}/`);
@@ -668,7 +698,7 @@ async function runTests() {
       assert.ok(sitemapXml.includes("https://velavant.ru/projects/chasovoy-lar/"));
       assert.ok(sitemapXml.includes("https://velavant.ru/en/projects/chasovoy-lar/"));
       assert.ok(sitemapXml.includes("https://velavant.ru/privacy/chasovoy-lar/"));
-      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard", "pickup-rush"]) {
+      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard", "pickup-rush", "bolt-sort", "sand-cascade", "token-cascade"]) {
         assert.ok(sitemapXml.includes(`https://velavant.ru/projects/${catalogSlug}/`), `Missing ${catalogSlug} RU route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/en/projects/${catalogSlug}/`), `Missing ${catalogSlug} EN route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/privacy/${catalogSlug}/`), `Missing ${catalogSlug} privacy route in sitemap.xml`);

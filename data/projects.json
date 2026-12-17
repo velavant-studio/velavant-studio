@@ -3729,5 +3729,839 @@
         }
       ]
     }
+  },
+  {
+    "slug": "bolt-sort",
+    "status": "released",
+    "featured": false,
+    "order": 13,
+    "packageId": "web.velavant.bolt_sort",
+    "version": "1.0.3",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/bolt-sort/cover_ru.webp",
+      "coverEn": "/assets/projects/bolt-sort/cover_en.webp",
+      "ogImage": "/assets/projects/bolt-sort/og.jpg",
+      "icon": "/assets/projects/bolt-sort/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/bolt-sort/01_gameplay_wide.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Механический Разбор: босс-уровень 20 со шпильками, скрытыми гайками и колпачками",
+            "en": "Bolt Sort: boss level 20 with threaded bolts, hidden nuts, and brass seal caps"
+          },
+          "caption": {
+            "ru": "Босс-уровень: скрытые гайки, шплинты и колпачки",
+            "en": "Boss level: hidden nuts, safety pins, and seal caps"
+          }
+        },
+        {
+          "src": "/assets/projects/bolt-sort/02_gameplay_mobile.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Механический Разбор: вертикальная раскладка 9:16 для игры одной рукой",
+            "en": "Bolt Sort: vertical 9:16 mobile layout for one-handed play"
+          },
+          "caption": {
+            "ru": "Удобная вертикальная раскладка 9:16 для смартфона",
+            "en": "One-handed 9:16 mobile layout"
+          }
+        },
+        {
+          "src": "/assets/projects/bolt-sort/03_hidden_chapter.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Механический Разбор: уровень со скрытыми гайками и коротким буфером на 3 позиции",
+            "en": "Bolt Sort: chapter level with mystery nuts and a short 3-slot buffer"
+          },
+          "caption": {
+            "ru": "Скрытые гайки и короткий буфер на 3 ячейки",
+            "en": "Hidden nuts and short 3-slot buffer"
+          }
+        },
+        {
+          "src": "/assets/projects/bolt-sort/04_workshop.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Механический Разбор: Мастерская с темами верстака и коллекционными штампами колпачков",
+            "en": "Bolt Sort: Workshop screen with bench themes and collectible cap stamps"
+          },
+          "caption": {
+            "ru": "Мастерская: верстаки и 7 штампов колпачков",
+            "en": "Workshop: bench themes and 7 cap stamps"
+          }
+        },
+        {
+          "src": "/assets/projects/bolt-sort/05_menu.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Механический Разбор: стартовый экран мастерской с 6-шпилечной раскладкой верстака",
+            "en": "Bolt Sort: main workshop screen with six-bolt bench layout"
+          },
+          "caption": {
+            "ru": "Верстак часовой мастерской и заказ дня",
+            "en": "Watchmaker bench and Daily Order"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/bolt-sort",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в VK Играх",
+          "en": "Preparing for VK Games release"
+        }
+      },
+      {
+        "id": "telegram",
+        "store": "telegram",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Telegram",
+          "en": "Preparing for Telegram Mini Apps"
+        }
+      },
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-17",
+      "effectiveDateDisplay": {
+        "ru": "17 декабря 2026 г.",
+        "en": "December 17, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "itch.io",
+        "VK / OK Games",
+        "Telegram Mini Apps",
+        "Yandex Games"
+      ],
+      "summary": {
+        "ru": "Лёгкая HTML5-головоломка без собственного сервера и трекеров Velavant. Прогресс 100 уровней, открытые штампы колпачков и настройки хранятся локально в браузере (localStorage). На порталах с официальным SDK (VK Bridge, Telegram WebApp, YaGames) поддерживаются облачные сохранения и добровольная реклама за подсказки; на itch.io игра работает полностью без рекламы и внешних SDK.",
+        "en": "A lightweight HTML5 puzzle with no Velavant backend or external trackers. Progress across 100 levels, unlocked cap stamps, and settings are stored locally in browser localStorage. On portals exposing an official host SDK (VK Bridge, Telegram WebApp, or YaGames), optional cloud saves and opt-in rewarded hints are supported; the itch.io build runs 100% ad-free with no external SDKs."
+      },
+      "permissions": {
+        "ru": [
+          "Игра запускается в стандартной песочнице браузера и не запрашивает системных разрешений устройства (0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside the standard browser sandbox and requests zero device permissions (0 permissions)."
+        ]
+      },
+      "storage": {
+        "ru": "Пройденные главы, монеты, штампы мастерской и настройки звука/языка сохраняются в localStorage браузера под ключом velavant_bolt_sort_save_v3. В портальных сборках сохранение дополнительно синхронизируется через облачное хранилище площадки; в автономной браузерной версии данные не покидают устройство.",
+        "en": "Completed chapters, coins, workshop stamps, and language/audio preferences are saved in browser localStorage under key velavant_bolt_sort_save_v3. Portal builds may also sync saves via the host platform's cloud storage; standalone browser builds keep all data locally on your device."
+      },
+      "networkAndThirdParties": {
+        "ru": "Velavant не использует собственных серверов, краш-репортеров и сторонней аналитики. В сборках для порталов задействуется только официальный SDK площадки (VK Bridge, Telegram WebApp или YaGames) для облачного сохранения и добровольной рекламы за дополнительную шпильку. Версия на itch.io не отправляет внешних запросов и не показывает рекламу. Внутриигровых покупок нет.",
+        "en": "Velavant operates no backend servers, crash reporters, or third-party analytics. Portal builds rely solely on the host platform's official SDK (VK Bridge, Telegram WebApp, or YaGames) for cloud saves and strictly optional rewarded ads for an extra bolt. The itch.io build makes zero external requests and shows no ads. There are no in-app purchases."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг 6+: спокойная логическая головоломка без таймеров и покупок. Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating 6+: calm logic puzzle with no timers and no in-app purchases. Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Механический Разбор",
+      "fullTitle": "Механический Разбор: головоломка со шпильками и гайками",
+      "statusLabel": "Доступна · Web HTML5",
+      "genre": "Логическая головоломка · Без таймера · HTML5",
+      "shortDesc": "Перекручивай металлические гайки по латунным шпилькам, снимай стальные шплинты и запирай собранные стопки клеймёными колпачками. 100 решаемых уровней в спокойном ритме мастерской.",
+      "longDesc": [
+        "За верстаком часовой мастерской некуда спешить: в игре нет таймеров и случайных тупиков. Каждый из 100 уровней проверен на решаемость, а новые главы добавляют сцеплённые механики: стальные шплинты, короткий буфер на 3 гайки, скрытые детали под вопросом и босс-раскладки.",
+        "Собранные стопки запираются латунными колпачками со штампами, а для ежедневной разминки открыт «Заказ дня» с четырьмя правилами мастерской. Вес браузерной сборки около 303 КБ: игра открывается за секунду и звучит живым звоном металла."
+      ],
+      "tags": [
+        "100 уровней · 5 глав",
+        "Без таймера",
+        "Заказ дня",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Сборка v1.0.3 (~303 КБ) доступна в браузере на itch.io (без рекламы) · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
+      "coverAlt": "Механический Разбор: разноцветные металлические гайки на латунных шпильках стального верстака",
+      "features": [
+        {
+          "title": "100 проверенных уровней без таймера",
+          "text": "Пять глав с постепенным усложнением и гарантированной решаемостью каждого расклада, без спешки и платных замков."
+        },
+        {
+          "title": "Сцеплённые механики глав 2–5",
+          "text": "Стальные шплинты открываются после запирания колпачков, короткий буфер на 3 позиции заставляет считать на шаг вперёд, а скрытые гайки держат интригу."
+        },
+        {
+          "title": "Мастерская и 7 штампов колпачков",
+          "text": "Меняйте оформление верстака и открывайте коллекционные штампы за прохождение глав и ежедневного «Заказа дня»."
+        },
+        {
+          "title": "Живой звук резьбы и вес ~303 КБ",
+          "text": "Реальные записи металлической резьбы и посадки гаек, спокойный фон мастерской и мгновенный запуск на телефоне и ПК."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (телефон 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "itch.io (браузер) · VK Игры · Telegram · Яндекс Игры"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~303 КБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Bolt Sort",
+      "fullTitle": "Bolt Sort: Mechanical Nut & Pin Workshop Puzzle",
+      "statusLabel": "Live · Web HTML5",
+      "genre": "Logic Puzzle · No Timers · HTML5",
+      "shortDesc": "Thread colored metal nuts across brass bolts, unlock steel safety pins, and seal completed stacks with stamped caps. 100 guaranteed-solvable workshop levels with zero timers.",
+      "longDesc": [
+        "Take your time at the watchmaker bench: Bolt Sort has no countdown clocks and no impossible shuffles. Every one of the 100 levels is solver-verified, introducing linked mechanics across five chapters including steel safety pins, short 3-slot buffers, mystery nuts, and boss boards.",
+        "Completed stacks lock under stamped brass caps, while Daily Orders offer fresh four-rule workshop challenges. Weighing just ~303 KB, the browser build loads in a blink with real metallic thread foley."
+      ],
+      "tags": [
+        "100 Levels · 5 Chapters",
+        "No Timers",
+        "Daily Order",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Web build v1.0.3 (~303 KB) is playable in your browser on itch.io (ad-free) · VK Games, Telegram, and Yandex Games releases coming soon",
+      "coverAlt": "Bolt Sort: colored metal nuts threaded on brass bolts across a brushed steel workbench",
+      "features": [
+        {
+          "title": "100 Verified Levels, Zero Timers",
+          "text": "Five structured chapters where every layout is tested for solvability, playable at your own pace with no paywalls."
+        },
+        {
+          "title": "Interlocking Chapter Mechanics",
+          "text": "Steel pins unlock as you seal caps, short 3-slot buffers reward forward planning, and hidden nuts reveal as stacks clear."
+        },
+        {
+          "title": "Workshop Themes & 7 Cap Stamps",
+          "text": "Customize your workbench and collect brass seal stamps by completing chapters and Daily Orders."
+        },
+        {
+          "title": "~303 KB Instant Play & Metal Foley",
+          "text": "Authentic threaded steel audio, calm workshop room tone, and instant one-handed mobile or desktop browser play."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "itch.io (browser) · VK Games · Telegram · Yandex Games"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~303 KB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sand-cascade",
+    "status": "released",
+    "featured": false,
+    "order": 14,
+    "packageId": "web.velavant.sand_cascade",
+    "version": "0.6.0",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/sand-cascade/cover_ru.webp",
+      "coverEn": "/assets/projects/sand-cascade/cover_en.webp",
+      "ogImage": "/assets/projects/sand-cascade/og.jpg",
+      "icon": "/assets/projects/sand-cascade/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/sand-cascade/01_gameplay.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Песочный Каскад: рассыпание цветных фигур в живой песок и цепочка разрядов молнии ×3",
+            "en": "Sand Cascade: falling blocks crumbling into live sand grains with a x3 lightning chain"
+          },
+          "caption": {
+            "ru": "Живой песок и разряд кристаллической молнии ×3",
+            "en": "Live sand physics and x3 crystal lightning clear"
+          }
+        },
+        {
+          "src": "/assets/projects/sand-cascade/02_reactions.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Песочный Каскад: цепная реакция цветных слоёв песка и ртути внутри латунного террариума",
+            "en": "Sand Cascade: cascading sand layers and liquid mercury reactions inside the brass vessel"
+          },
+          "caption": {
+            "ru": "Цепные каскады слоёв и тяжёлая ртуть",
+            "en": "Chain cascades and heavy liquid mercury"
+          }
+        },
+        {
+          "src": "/assets/projects/sand-cascade/03_boosters.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Песочный Каскад: применение бомбы и магнита для расчистки плотного слоя",
+            "en": "Sand Cascade: using bomb and magnet tools to open a dense sand layer"
+          },
+          "caption": {
+            "ru": "Бомба и магнит для спасения при заполнении",
+            "en": "Bomb and magnet tools for tight saves"
+          }
+        },
+        {
+          "src": "/assets/projects/sand-cascade/04_skins.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Песочный Каскад: выбор палитр песка и оформления стеклянного сосуда",
+            "en": "Sand Cascade: selectable sand palettes and glass vessel themes"
+          },
+          "caption": {
+            "ru": "Коллекция палитр песка и корпусов",
+            "en": "Collection of sand palettes and vessels"
+          }
+        },
+        {
+          "src": "/assets/projects/sand-cascade/05_modes.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Песочный Каскад: выбор игровых режимов в латунном меню",
+            "en": "Sand Cascade: game mode selector in brass workshop styling"
+          },
+          "caption": {
+            "ru": "Несколько режимов от классики до испытаний",
+            "en": "Multiple modes from Classic to Challenges"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/sand-cascade",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в VK Играх",
+          "en": "Preparing for VK Games release"
+        }
+      },
+      {
+        "id": "telegram",
+        "store": "telegram",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Telegram",
+          "en": "Preparing for Telegram Mini Apps"
+        }
+      },
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-17",
+      "effectiveDateDisplay": {
+        "ru": "17 декабря 2026 г.",
+        "en": "December 17, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "itch.io",
+        "VK / OK Games",
+        "Telegram Mini Apps",
+        "Yandex Games"
+      ],
+      "summary": {
+        "ru": "Браузерная HTML5-головоломка без собственного сервера и трекеров Velavant. Рекорды, монеты, палитры и настройки сохраняются локально в браузере (localStorage). На порталах с официальным SDK (VK Bridge, Telegram WebApp, YaGames) поддерживаются облачные сохранения и добровольная реклама за продолжение; сборка на itch.io работает без рекламы и внешних SDK.",
+        "en": "An HTML5 physics puzzle with no Velavant backend or external trackers. High scores, coins, unlocked palettes, and settings are saved locally in browser localStorage. On portals exposing an official host SDK (VK Bridge, Telegram WebApp, or YaGames), optional cloud saves and opt-in rewarded continues are supported; the itch.io build runs 100% ad-free with no external SDKs."
+      },
+      "permissions": {
+        "ru": [
+          "Игра работает в стандартной песочнице браузера и не запрашивает системных разрешений устройства (0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside the standard browser sandbox and requests zero device permissions (0 permissions)."
+        ]
+      },
+      "storage": {
+        "ru": "Рекорды по режимам, монеты, открытые скины и настройки звука/языка хранятся в localStorage браузера под ключом sand_cascade_save_v1. В портальных версиях прогресс может дополнительно синхронизироваться через облачное хранилище площадки; на itch.io данные хранятся только локально.",
+        "en": "Mode high scores, coins, unlocked themes, and audio/language settings are stored in browser localStorage under key sand_cascade_save_v1. Portal builds may additionally sync progress with the host platform's cloud storage; the itch.io build stores data locally only."
+      },
+      "networkAndThirdParties": {
+        "ru": "Velavant не использует собственных серверов и сторонних рекламных или аналитических трекеров. В сборках для порталов поддерживается официальный SDK площадки (VK Bridge, Telegram WebApp или YaGames) для облачного сохранения, таблицы рекордов и добровольной рекламы. Версия на itch.io не выполняет внешних запросов и не показывает рекламу. Внутриигровых покупок нет.",
+        "en": "Velavant operates no backend servers and embeds no third-party ad or analytics trackers. Portal builds support the host platform's official SDK (VK Bridge, Telegram WebApp, or YaGames) for cloud saves, leaderboards, and strictly opt-in rewarded ads. The itch.io build makes zero external requests and displays no ads. There are no in-app purchases."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг 6+: мирная физическая головоломка с живым песком без насилия и платных покупок. Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating 6+: peaceful falling-sand puzzle with no violence and no in-app purchases. Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Песочный Каскад",
+      "fullTitle": "Песочный Каскад: физическая головоломка с живым песком",
+      "statusLabel": "Доступна · Web HTML5",
+      "genre": "Физическая головоломка · Живой песок · HTML5",
+      "shortDesc": "Падающие фигуры рассыпаются в тысячи песчинок внутри латунного сосуда. Соединяй цветные слои от стенки до стенки, заряжай кристаллы молнии и пускай вниз тяжёлую ртуть.",
+      "longDesc": [
+        "Каждая фигура при касании дна рассыпается на живые песчинки, скатывающиеся по склонам дюн. Чтобы очистить слой, нужно протянуть непрерывную полосу одного цвета от левой стенки сосуда до правой, провоцируя обвалы и комбо-каскады.",
+        "Когда на поле появляются особые элементы, правила меняются: кристалл бьёт молнией сквозь толщу дюн, ртуть продавливает рыхлые слои, а бомба и магнит выручают на грани переполнения. Всё это под шелест настоящего сыпучего песка и спокойный фон мастерской."
+      ],
+      "tags": [
+        "Живой песок",
+        "Молния и ртуть",
+        "Режимы и палитры",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Сборка v0.6.0 (~770 КБ) доступна в браузере на itch.io (без рекламы) · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
+      "coverAlt": "Песочный Каскад: латунный стеклянный сосуд с падающими песчаными фигурами, кристаллом молнии и каплей ртути",
+      "features": [
+        {
+          "title": "Клеточная физика тысяч песчинок",
+          "text": "Блоки осыпаются в плавные дюны, а один точный прорыв запускает лавину повторных очисток и множители комбо."
+        },
+        {
+          "title": "Кристалл молнии и жидкая ртуть",
+          "text": "Стихийные элементы пробивают вертикальные каналы и проседают сквозь песчаные завалы, открывая нестандартные спасения."
+        },
+        {
+          "title": "Бомба, магнит и несколько режимов",
+          "text": "Выбирайте спокойную классику или скоростные испытания, открывайте палитры песка и корпуса латунного террариума."
+        },
+        {
+          "title": "Мгновенный старт в браузере (~770 КБ)",
+          "text": "Живой звук ссыпания песка, длинный эмбиент без утомления и плавная работа на смартфоне и ПК."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (телефон 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "itch.io (браузер) · VK Игры · Telegram · Яндекс Игры"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~770 КБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Sand Cascade",
+      "fullTitle": "Sand Cascade: Falling-Sand Physics Block Puzzle",
+      "statusLabel": "Live · Web HTML5",
+      "genre": "Physics Puzzle · Falling Sand · HTML5",
+      "shortDesc": "Falling blocks crumble into thousands of flowing sand grains inside a brass terrarium. Bridge matching colors from wall to wall, charge crystal lightning, and drop heavy mercury.",
+      "longDesc": [
+        "Every piece dissolves on impact into cellular sand that slides down dunes and settles into crevices. Connect a continuous color band from the left glass wall to the right to trigger sweeping collapses and multi-step cascade multipliers.",
+        "Elemental pieces keep runs surprising: crystal lightning carves through deep piles, liquid mercury sinks straight through loose ridges, and bomb or magnet tools pull you back from the overflow line."
+      ],
+      "tags": [
+        "Live Sand Physics",
+        "Lightning & Mercury",
+        "Modes & Palettes",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Web build v0.6.0 (~770 KB) is playable in your browser on itch.io (ad-free) · VK Games, Telegram, and Yandex Games releases coming soon",
+      "coverAlt": "Sand Cascade: brass-framed glass vessel with crumbling sand blocks, crystal lightning, and liquid mercury",
+      "features": [
+        {
+          "title": "Cellular Falling-Sand Physics",
+          "text": "Blocks break down into flowing dunes where a single well-placed bridge sparks chain collapses and score multipliers."
+        },
+        {
+          "title": "Crystal Lightning & Liquid Mercury",
+          "text": "Special elemental pieces discharge across packed layers or sink through sand ridges to open clutch clear paths."
+        },
+        {
+          "title": "Boosters, Modes & Vessel Themes",
+          "text": "Switch between Classic and challenge rulesets, unlock custom sand palettes, and save tight boards with bombs and magnets."
+        },
+        {
+          "title": "~770 KB Instant Browser Play",
+          "text": "Natural sand-grain audio, a 64-second workshop ambient loop, and responsive controls on both mobile and desktop."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "itch.io (browser) · VK Games · Telegram · Yandex Games"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~770 KB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "token-cascade",
+    "status": "released",
+    "featured": false,
+    "order": 15,
+    "packageId": "web.velavant.token_cascade",
+    "version": "1.0.2",
+    "ageRating": "6+",
+    "platforms": [
+      "Web (HTML5)"
+    ],
+    "assets": {
+      "coverRu": "/assets/projects/token-cascade/cover_ru.webp",
+      "coverEn": "/assets/projects/token-cascade/cover_en.webp",
+      "ogImage": "/assets/projects/token-cascade/og.jpg",
+      "icon": "/assets/projects/token-cascade/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/token-cascade/01_peak.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Жетонный Крах: Волна 5/8, 6 модулей на доске, манометр 95% и авто-сплавка 10 жетонов в слиток",
+            "en": "Token Cascade: Wave 5/8 with 6 board modules, 95% heat gauge, and 10-to-1 ingot auto-forge"
+          },
+          "caption": {
+            "ru": "Волна 5/8: 6 модулей, Форсаж ×4.4 и авто-сплавка 10→1",
+            "en": "Wave 5/8: 6 modules, Overdrive x4.4, and 10-to-1 auto-forge"
+          }
+        },
+        {
+          "src": "/assets/projects/token-cascade/02_shop.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Жетонный Крах: Лавка мастера с выбором модулей, особых жетонов и чисткой шлака",
+            "en": "Token Cascade: Workshop shop with relic modules, special tokens, and slag cleanup"
+          },
+          "caption": {
+            "ru": "Лавка мастера: сборка билда между волнами",
+            "en": "Workshop shop: bolting modules between waves"
+          }
+        },
+        {
+          "src": "/assets/projects/token-cascade/03_mobile.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Жетонный Крах: вертикальная мобильная раскладка 9:16 с педалью Форсажа и полкой слитков",
+            "en": "Token Cascade: vertical 9:16 mobile view with Overdrive pedal and brass pusher shelf"
+          },
+          "caption": {
+            "ru": "Мобильный режим 9:16 с педалью Форсажа",
+            "en": "Mobile 9:16 layout with Overdrive pedal"
+          }
+        },
+        {
+          "src": "/assets/projects/token-cascade/04_metashop.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Жетонный Крах: Мета-цех с 4 корпусами автоматов и 5 стартовыми чертежами",
+            "en": "Token Cascade: Meta Workshop featuring 4 unlockable cabinets and 5 starter blueprints"
+          },
+          "caption": {
+            "ru": "Мета-цех: 4 корпуса и 5 стартовых чертежей",
+            "en": "Meta Workshop: 4 cabinets and 5 blueprints"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/token-cascade",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/62l5kbhl7iq624",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "vk",
+        "store": "vk",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в VK Играх",
+          "en": "Preparing for VK Games release"
+        }
+      },
+      {
+        "id": "yandex",
+        "store": "yandex",
+        "tone": "soon",
+        "label": {
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-17",
+      "effectiveDateDisplay": {
+        "ru": "17 декабря 2026 г.",
+        "en": "December 17, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": true,
+      "hasIap": false,
+      "hasThirdPartySdk": true,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "itch.io",
+        "Playgama",
+        "VK / OK Games",
+        "Yandex Games"
+      ],
+      "summary": {
+        "ru": "HTML5-рогалик без собственного сервера и трекеров Velavant. Билеты парка, открытые корпуса, чертежи и рекорды хранятся локально в браузере (localStorage). На порталах с официальным SDK (Playgama Bridge, VK Bridge, YaGames) поддерживаются облачные сохранения и добровольная реклама за бонусы; сборка на itch.io работает полностью без рекламы и внешних SDK.",
+        "en": "An HTML5 coin-pusher roguelike with no Velavant backend or external trackers. Park Tickets, unlocked cabinets, blueprints, and records are stored locally in browser localStorage. On portals exposing an official host SDK (Playgama Bridge, VK Bridge, or YaGames), optional cloud saves and opt-in rewarded ads are supported; the itch.io build runs 100% ad-free with no external SDKs."
+      },
+      "permissions": {
+        "ru": [
+          "Игра работает в стандартной песочнице веб-браузера и не запрашивает системных разрешений устройства (0 разрешений)."
+        ],
+        "en": [
+          "The game runs inside the standard web browser sandbox and requests zero device permissions (0 permissions)."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс Мета-цеха, рекорды волн, открытые 4 корпуса и настройки сохраняются в localStorage браузера под ключом tc_save_v1 (резервная копия tc_save_v1_bak). В портальных сборках прогресс синхронизируется с облачным хранилищем площадки; на itch.io данные остаются строго локально.",
+        "en": "Meta Workshop progress, wave high scores, 4 unlockable cabinets, and settings are saved in browser localStorage under key tc_save_v1 (with backup tc_save_v1_bak). Portal builds may sync saves through the host platform's cloud storage; the itch.io build keeps all data strictly local."
+      },
+      "networkAndThirdParties": {
+        "ru": "Velavant не использует собственных серверов и сторонних аналитических трекеров. В версиях для веб-порталов используется только официальный SDK площадки (Playgama Bridge, VK Bridge или YaGames) для облачных сохранений, лидербордов и добровольной рекламы. Версия на itch.io не отправляет внешних запросов и не показывает рекламу. Внутриигровых покупок и ставок на реальные деньги нет.",
+        "en": "Velavant operates no backend servers and embeds no third-party analytics trackers. Portal builds use only the host platform's official SDK (Playgama Bridge, VK Bridge, or YaGames) for cloud saves, leaderboards, and strictly opt-in rewarded ads. The itch.io build makes zero external requests and shows no ads. There are no in-app purchases and no real-money wagering."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг 6+: механическая аркада-рогалик без ставок на реальные деньги и платных покупок. Velavant не собирает персональные данные детей и соблюдает 152-ФЗ, COPPA и GDPR.",
+        "en": "Age rating 6+: mechanical arcade roguelike with zero real-money wagering and zero in-app purchases. Velavant collects zero personal data from children and complies with 152-FZ, COPPA, and GDPR."
+      }
+    },
+    "ru": {
+      "title": "Жетонный Крах",
+      "fullTitle": "Жетонный Крах: механический автомат-толкатель и рогалик",
+      "statusLabel": "Доступна · Web HTML5",
+      "genre": "Аркада-рогалик · Физика толкателя · HTML5",
+      "shortDesc": "Винтажный латунный автомат-толкатель: вкручивай 12 модулей в доску штырей, выжимай Форсаж до ×5 в Красной зоне и сплавляй переполненную полку в тяжёлые слитки ×10.",
+      "longDesc": [
+        "Бросай жетоны сквозь доску на 10 гнёзд с дисковыми пилами, пневмо-минами, медными радиаторами и плавильными тиглями, а затем дави педаль «ФОРСАЖ». Чем горячее мотор, тем выше множитель (до ×5 и серии перегрева), но пара предохранителей спасает от клина лишь однажды за волну.",
+        "Никаких нечестных боковых сливов: боковые карманы разгоняют толкатель или остужают мотор, а 10 плотных жетонов на полке сами свариваются в слиток ×10 и обрушивают гору через Золотую кромку. Пройди 8 волн с 2 боссами и открой 4 корпуса в Мета-цехе."
+      ],
+      "tags": [
+        "12 модулей · 4 ветки",
+        "Форсаж ×5 и слитки ×10",
+        "8 волн · 2 босса",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Сборка v1.0.2 (~760 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх и Яндекс Играх",
+      "coverAlt": "Жетонный Крах: латунный автомат-толкатель со стрелкой манометра Форсажа ×5 и живым игровым полем",
+      "features": [
+        {
+          "title": "12 модулей в 4 ветках с порогами Ур. 3",
+          "text": "Собирайте комбинации из Дробления, Охлаждения, Импульса и Переплавки: на 3-м уровне каждый модуль меняет поведение доски."
+        },
+        {
+          "title": "Честная физика и авто-сплавка 10→1",
+          "text": "Боковые карманы возвращают энергию в плиту и радиатор, а перегруженная полка переплавляет десяток жетонов в тяжёлый слиток ×10."
+        },
+        {
+          "title": "Педаль «ФОРСАЖ» и риск перегрева",
+          "text": "Удерживайте мотор в Красной зоне ради ×5 и серий перегрева, но вовремя сбрасывайте пар, чтобы не сжечь оба предохранителя."
+        },
+        {
+          "title": "4 корпуса, 5 чертежей и живой звон металла",
+          "text": "Открывайте новые автоматы в Мета-цехе за Билеты парка под живые записи латуни, шестерён и грув мастерской."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Платформа",
+          "value": "Web HTML5 (телефон 9:16 и ПК 16:9)"
+        },
+        {
+          "label": "Площадки",
+          "value": "itch.io (браузер) · Playgama · VK Игры · Яндекс Игры"
+        },
+        {
+          "label": "Вес сборки",
+          "value": "~760 КБ (мгновенный старт в браузере)"
+        },
+        {
+          "label": "Языки и возраст",
+          "value": "Русский, English, Türkçe · 6+"
+        }
+      ]
+    },
+    "en": {
+      "title": "Token Cascade",
+      "fullTitle": "Token Cascade: Vintage Brass Coin Pusher Roguelike",
+      "statusLabel": "Live · Web HTML5",
+      "genre": "Arcade Roguelike · Coin Pusher Physics · HTML5",
+      "shortDesc": "Fire up a vintage brass coin pusher: bolt 12 workshop modules onto a 10-socket pin board, push Overdrive to x5 in the Red Zone, and auto-forge packed coins into heavy x10 ingots.",
+      "longDesc": [
+        "Aim tokens through a 10-socket pin board rigged with circular saws, pneumatic mines, copper radiators, and smelting crucibles, then hold the Overdrive pedal straight into the Red Zone. Higher motor heat ramps your score up to x5 plus overheat streaks, while two fuses guard against a full stall.",
+        "Zero unfair side drains: side pockets feed pusher power or vent heat, and 10 packed tokens auto-forge into a heavy x10 ingot that sweeps the Golden Edge. Conquer 8 waves with 2 bosses and unlock 4 cabinets in the Meta Workshop."
+      ],
+      "tags": [
+        "12 Modules · 4 Branches",
+        "Overdrive x5 & x10 Ingots",
+        "8 Waves · 2 Bosses",
+        "RU / EN / TR"
+      ],
+      "storesNote": "Web build v1.0.2 (~760 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games and Yandex Games releases coming soon",
+      "coverAlt": "Token Cascade: brass workshop arcade gauge at x5 Overdrive alongside a golden x10 ingot coin stack",
+      "features": [
+        {
+          "title": "12 Relic Modules Across 4 Branches",
+          "text": "Combine Shatter, Cooling, Impulse, and Transmute sockets, with Level 3 threshold upgrades that reshape your board."
+        },
+        {
+          "title": "Fair Side Pockets & 10-to-1 Auto-Forge",
+          "text": "Side pockets boost the pusher slab or vent motor heat, while packed shelves automatically forge 10 tokens into a heavy x10 ingot."
+        },
+        {
+          "title": "Overdrive Pedal Risk-Reward",
+          "text": "Hold heat inside the Red Zone for x5 multipliers and streak surges, then release before blowing both wave fuses."
+        },
+        {
+          "title": "4 Cabinets, 5 Blueprints & Brass Foley",
+          "text": "Unlock new machines in the Meta Workshop using Park Tickets, backed by live metal foley and an adaptive workshop groove."
+        }
+      ],
+      "systemRequirements": [
+        {
+          "label": "Platform",
+          "value": "Web HTML5 (mobile 9:16 & desktop 16:9)"
+        },
+        {
+          "label": "Distribution",
+          "value": "itch.io (browser) · Playgama · VK Games · Yandex Games"
+        },
+        {
+          "label": "Bundle Size",
+          "value": "~760 KB (instant browser play)"
+        },
+        {
+          "label": "Languages & Rating",
+          "value": "Russian, English, Turkish · 6+"
+        }
+      ]
+    }
   }
 ]
