@@ -2459,7 +2459,23 @@
         }
       ]
     },
-    "stores": [],
+    "stores": [
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/rune-blast",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      }
+    ],
     "storeBadges": [
       {
         "id": "yandex",
@@ -2535,7 +2551,7 @@
     "ru": {
       "title": "Рунная Доска 8×8",
       "fullTitle": "Рунная Доска 8×8: Деревянная головоломка с рунами",
-      "statusLabel": "Скоро · Web HTML5",
+      "statusLabel": "Доступна · Web HTML5",
       "genre": "Головоломка 8×8 · HTML5",
       "shortDesc": "Деревянная головоломка 8×8 в кованой бронзе: раскладывайте самоцветные руны без поворота, раскалывайте ряды под перезвон камня и гуслей и заряжайте удар «Молота Перуна» 3×3.",
       "longDesc": [
@@ -2548,7 +2564,7 @@
         "Приключение дня",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-сборки v0.6.0 готовы к выкладке в Яндекс Игры, Telegram Mini Apps и VK / ОК",
+      "storesNote": "Сборка v0.6.0 (~163 КБ) доступна в браузере на itch.io (без рекламы) · готовятся релизы в VK / ОК, Telegram и Яндекс Играх",
       "coverAlt": "Рунная Доска 8×8: резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
       "features": [
         {
@@ -2590,7 +2606,7 @@
     "en": {
       "title": "Rune Board 8×8",
       "fullTitle": "Rune Board 8×8: Carved Oak & Gem Puzzle",
-      "statusLabel": "Coming Soon · Web HTML5",
+      "statusLabel": "Live · Web HTML5",
       "genre": "8×8 Block Puzzle · HTML5",
       "shortDesc": "Carved oak 8×8 puzzle framed in forged bronze: set gemstone rune shapes without rotation, shatter lines to stone chimes and gusli chords, and charge the 3×3 Perun's Hammer smash.",
       "longDesc": [
@@ -2603,7 +2619,7 @@
         "Daily Adventure",
         "RU / EN / TR"
       ],
-      "storesNote": "Release v0.6.0 web builds are prepared for Yandex Games, Telegram Mini Apps, and VK / OK",
+      "storesNote": "Web build v0.6.0 (~163 KB) is playable in your browser on itch.io (ad-free) · VK / OK, Telegram, and Yandex Games releases coming soon",
       "coverAlt": "Rune Board 8×8: carved oak puzzle board with gemstone runes and Perun's Hammer strike",
       "features": [
         {
