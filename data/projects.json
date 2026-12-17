@@ -1051,6 +1051,7 @@
     "slug": "trassa-0",
     "status": "released",
     "featured": true,
+    "spotlight": true,
     "order": 4,
     "packageId": "com.trassa0.bronekonvoi",
     "version": "1.3.1",

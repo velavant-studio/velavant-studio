@@ -80,6 +80,7 @@ function validateDist(options = {}) {
     ".nojekyll",
     "robots.txt",
     "sitemap.xml",
+    "promo/catalog.json",
     "404.html",
     "assets/main.css",
     "assets/site.js",
@@ -305,6 +306,26 @@ function validateDist(options = {}) {
       if (!sitemap.includes(`<loc>${expectedLoc}</loc>`)) {
         errors.push(`sitemap.xml missing route: ${expectedLoc}`);
       }
+    }
+  }
+
+  // 4.5 Validate static tracker-free promo catalog JSON
+  const promoCatalogPath = path.join(distDir, "promo", "catalog.json");
+  if (fs.existsSync(promoCatalogPath)) {
+    const rawCatalog = fs.readFileSync(promoCatalogPath, "utf8");
+    for (const pattern of forbiddenPatterns) {
+      if (pattern.test(rawCatalog)) {
+        errors.push("Brand isolation violation detected in promo/catalog.json");
+        break;
+      }
+    }
+    try {
+      const parsedCatalog = JSON.parse(rawCatalog);
+      if (!parsedCatalog || !Array.isArray(parsedCatalog.games) || parsedCatalog.games.length === 0) {
+        errors.push("Invalid promo/catalog.json: games array must be non-empty");
+      }
+    } catch (err) {
+      errors.push(`Invalid JSON in promo/catalog.json: ${err.message}`);
     }
   }
 

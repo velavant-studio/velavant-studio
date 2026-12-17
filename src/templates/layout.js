@@ -2,6 +2,23 @@
 
 const { escapeHtml, sanitizeUrl, prefixPath } = require("../../scripts/utils");
 
+function serializeJsonLd(structuredData) {
+  if (!structuredData) return "";
+  const items = Array.isArray(structuredData) ? structuredData.filter(Boolean) : [structuredData];
+  if (items.length === 0) return "";
+  return items
+    .map((item) => {
+      const safeJson = JSON.stringify(item)
+        .replace(/</g, "\\u003c")
+        .replace(/>/g, "\\u003e")
+        .replace(/&/g, "\\u0026")
+        .replace(/\u2028/g, "\\u2028")
+        .replace(/\u2029/g, "\\u2029");
+      return `<script type="application/ld+json">${safeJson}</script>`;
+    })
+    .join("\n  ");
+}
+
 function renderLayout({
   site,
   lang,
@@ -15,6 +32,7 @@ function renderLayout({
   ogImageHeight,
   ogImageAlt,
   activeNav,
+  structuredData,
   bodyHtml
 }) {
   const t = site.i18n[lang] || site.i18n.ru;
@@ -72,6 +90,12 @@ function renderLayout({
     .filter(Boolean)
     .join("\n  ");
 
+  const jsonLdHtml = serializeJsonLd(structuredData);
+  const safeTelegramUrl = sanitizeUrl(site.telegramUrl);
+  const footerTelegramLink = safeTelegramUrl
+    ? `\n        <a href="${escapeHtml(safeTelegramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml((t.footer && t.footer.telegramLabel) || "Telegram")}</a>`
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(t.htmlLang)}">
 <head>
@@ -100,7 +124,7 @@ function renderLayout({
   <link rel="apple-touch-icon" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
   <link rel="preload" href="/assets/fonts/pt-serif-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/main.css">${jsonLdHtml ? `\n  ${jsonLdHtml}` : ""}
 </head>
 <body>
   <a class="skip-link" href="#main-content">${escapeHtml(t.skipToContent)}</a>
@@ -152,7 +176,7 @@ ${bodyHtml}
         <a href="${escapeHtml(supportUrl)}">${escapeHtml(t.nav.support)}</a>
         <a href="${escapeHtml(privacyUrl)}">${escapeHtml(t.nav.privacy)}</a>
         <a href="/terms/">${escapeHtml(t.nav.terms || "Terms")}</a>
-        <a href="${escapeHtml(pressUrl)}">${escapeHtml(t.nav.press)}</a>
+        <a href="${escapeHtml(pressUrl)}">${escapeHtml(t.nav.press)}</a>${footerTelegramLink}
       </div>
     </div>
   </footer>

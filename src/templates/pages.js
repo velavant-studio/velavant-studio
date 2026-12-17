@@ -414,7 +414,7 @@ function pickSpotlightMedia(project, lang) {
   if (pool.length >= 2 && pool[0].aspect === "portrait") {
     const first = pool[0];
     const second =
-      pool.find((s, i) => i > 0 && /(ostrog|camp|verdict|workbench|deck|cascade)/i.test(s.src)) || pool[1];
+      pool.find((s, i) => i > 0 && /(ostrog|camp|verdict|workbench|deck|cascade|tuning|garage)/i.test(s.src)) || pool[1];
     return {
       mode: "pair",
       items: [first, second].map((s) => ({
@@ -575,6 +575,7 @@ function renderHomePage(site, projects, lang) {
   const available = projects.filter(hasActiveDownloads);
   const comingSoon = projects.filter((p) => !hasActiveDownloads(p));
   const spotlight =
+    available.find((p) => p.spotlight === true) ||
     available.find((p) => p.featured === true) ||
     available.find((p) => p.flagship === true) ||
     available[0] ||
@@ -753,7 +754,35 @@ ${renderSpotlightSection(spotlight, site, lang)}
     </section>`;
 }
 
-function renderProjectPage(site, project, lang) {
+function isWebOnlyProject(project) {
+  const keys = getPlatformKeys(project);
+  return !keys.includes("android") && !keys.includes("pc") && keys.includes("web");
+}
+
+function pickRelatedProjects(project, allProjects, limit = 3) {
+  if (!project || !Array.isArray(allProjects) || allProjects.length === 0 || limit <= 0) {
+    return [];
+  }
+  const candidates = allProjects.filter(
+    (p) => p && p.slug !== project.slug && hasActiveDownloads(p)
+  );
+  if (candidates.length <= limit) return candidates;
+
+  const targetIsWeb = isWebOnlyProject(project);
+  const sameGroup = candidates.filter((p) => isWebOnlyProject(p) === targetIsWeb);
+  const otherGroup = candidates.filter((p) => isWebOnlyProject(p) !== targetIsWeb);
+
+  const curOrder = Number(project.order) || 0;
+  const rotateAfter = (list) => {
+    const idx = list.findIndex((p) => (Number(p.order) || 0) > curOrder);
+    if (idx <= 0) return list;
+    return [...list.slice(idx), ...list.slice(0, idx)];
+  };
+
+  return [...rotateAfter(sameGroup), ...rotateAfter(otherGroup)].slice(0, limit);
+}
+
+function renderProjectPage(site, project, lang, allProjects = []) {
   const t = site.i18n[lang];
   const pp = t.projectPage;
   const loc = project[lang];
@@ -819,6 +848,22 @@ function renderProjectPage(site, project, lang) {
     "";
   const versionText = formatProjectVersion(project.version, lang);
   const projectsSectionAnchor = hasActiveDownloads(project) ? "#releases" : "#in-dev";
+  const relatedProjects = pickRelatedProjects(project, allProjects, 3);
+  const relatedSectionHtml =
+    relatedProjects.length > 0
+      ? `
+    <section class="section section-related" id="related">
+      <div class="container">
+        <div class="sec-head">
+          <h2>${escapeHtml(pp.relatedTitle || (lang === "ru" ? "Другие игры Velavant" : "More Games by Velavant"))}</h2>
+          <a class="btn btn-link btn-sm" href="${escapeHtml(homeUrl)}#releases"><span>${escapeHtml(pp.relatedAllCta || (lang === "ru" ? "Весь каталог" : "Full Catalog"))}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-3">
+          ${relatedProjects.map((rel) => renderCatalogCard(rel, site, lang, "related")).join("\n")}
+        </div>
+      </div>
+    </section>`
+      : "";
 
   return `    <div class="container">
       <nav class="breadcrumbs" aria-label="${escapeHtml(t.aria.breadcrumb)}">
@@ -931,7 +976,7 @@ function renderProjectPage(site, project, lang) {
           </div>
         </div>
       </div>
-    </section>
+    </section>${relatedSectionHtml}
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="${escapeHtml(pp.galleryTitle)}">
       <div class="lightbox-inner">
@@ -1999,6 +2044,7 @@ module.exports = {
   getPlatformKeys,
   getStatusClass,
   sortActiveStores,
+  pickRelatedProjects,
   renderHomePage,
   renderProjectPage,
   renderPrivacyIndexPage,
