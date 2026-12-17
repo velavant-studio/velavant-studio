@@ -126,7 +126,7 @@ async function runTests() {
       assert.deepEqual(dims, { width: 1280, height: 720 }, `Unexpected dims for ${shotName}`);
     }
 
-    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard"]) {
+    for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard", "pickup-rush"]) {
       const projOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "og.jpg"));
       assert.deepEqual(projOg, { width: 1200, height: 630 }, `Unexpected OG dims for ${catalogSlug}`);
       const projCoverRu = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", catalogSlug, "cover_ru.webp"));
@@ -461,7 +461,7 @@ async function runTests() {
       assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="web"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="web"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="web"'), "Playable web titles should render in Browser (HTML5) shelf");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/over-the-brim") && homeRu.body.includes("https://playgama.ai/play/y6tpwk4wodsoto"), "Over the Brim itch.io and Playgama play links should render");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/shred-yard") && homeRu.body.includes("https://playgama.ai/play/2d2iglf7lzyt2x"), "Shred Yard itch.io and Playgama play links should render");
-      assert.ok(homeRu.body.includes("https://velavant.itch.io/pickup-point-rush"), "Pickup Point Rush itch.io play link should render");
+      assert.ok(homeRu.body.includes("https://velavant.itch.io/pickup-point-rush") && homeRu.body.includes("https://playgama.ai/play/3wu35j5j3urhi5"), "Pickup Point Rush itch.io and Playgama play links should render");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));
@@ -557,6 +557,7 @@ async function runTests() {
       assert.ok(privIndex.body.includes("/privacy/gear-bastion/"));
       assert.ok(privIndex.body.includes("/privacy/vyshe-borta/"));
       assert.ok(privIndex.body.includes("/privacy/shred-yard/"));
+      assert.ok(privIndex.body.includes("/privacy/pickup-rush/"));
 
       // Catalog projects: RU/EN detail pages + honest RU/EN privacy policies + sitemap + badges
       for (const check of [
@@ -629,6 +630,16 @@ async function runTests() {
           modeCheck: "SDK площадки · без сервера Velavant",
           badgeStore: "yandex",
           hasAdsOrSdk: true
+        },
+        {
+          slug: "pickup-rush",
+          ruWord: "ПВЗ в час пик",
+          enWord: "Pickup Point Rush",
+          pkg: "web.velavant.pickup_rush",
+          privCheck: "pickup_rush_save_v1",
+          modeCheck: "SDK площадки · без сервера Velavant",
+          badgeStore: "vk",
+          hasAdsOrSdk: true
         }
       ]) {
         const pRu = await httpGet(port, `/projects/${check.slug}/`);
@@ -657,7 +668,7 @@ async function runTests() {
       assert.ok(sitemapXml.includes("https://velavant.ru/projects/chasovoy-lar/"));
       assert.ok(sitemapXml.includes("https://velavant.ru/en/projects/chasovoy-lar/"));
       assert.ok(sitemapXml.includes("https://velavant.ru/privacy/chasovoy-lar/"));
-      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard"]) {
+      for (const catalogSlug of ["trassa-0", "proba-999", "shlyuz-7", "rune-blast", "gear-bastion", "vyshe-borta", "shred-yard", "pickup-rush"]) {
         assert.ok(sitemapXml.includes(`https://velavant.ru/projects/${catalogSlug}/`), `Missing ${catalogSlug} RU route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/en/projects/${catalogSlug}/`), `Missing ${catalogSlug} EN route in sitemap.xml`);
         assert.ok(sitemapXml.includes(`https://velavant.ru/privacy/${catalogSlug}/`), `Missing ${catalogSlug} privacy route in sitemap.xml`);

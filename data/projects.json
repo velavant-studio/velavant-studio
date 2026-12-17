@@ -3538,6 +3538,21 @@
           "ru": "itch.io",
           "en": "itch.io"
         }
+      },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/3wu35j5j3urhi5",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
       }
     ],
     "storeBadges": [
@@ -3557,15 +3572,6 @@
         "label": {
           "ru": "Готовится к релизу в Яндекс Играх",
           "en": "Preparing for Yandex Games release"
-        }
-      },
-      {
-        "id": "playgama",
-        "store": "playgama",
-        "tone": "soon",
-        "label": {
-          "ru": "Готовится к релизу в Playgama",
-          "en": "Preparing for Playgama release"
         }
       }
     ],
@@ -3629,7 +3635,7 @@
         "9:16 и 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.1.0 (~1,33 МБ) доступна в браузере на itch.io (без рекламы) · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх и Playgama",
+      "storesNote": "Сборка v1.1.0 (~1,33 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх",
       "coverAlt": "ПВЗ в час пик: клиенты у стойки пункта выдачи и экран осмотра возврата с красным кирпичом в коробке от смартфона",
       "features": [
         {
@@ -3684,7 +3690,7 @@
         "9:16 & 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.1.0 (~1.33 MB) is playable in your browser on itch.io (ad-free) · in VK Games & OK review · Yandex Games and Playgama releases coming soon",
+      "storesNote": "Web build v1.1.0 (~1.33 MB) is playable in your browser on itch.io (ad-free) and Playgama · in VK Games & OK review · Yandex Games release coming soon",
       "coverAlt": "Pickup Point Rush: parcel counter regulars alongside a return inspection revealing a red brick inside a phone box",
       "features": [
         {
