@@ -2733,7 +2733,23 @@
         }
       ]
     },
-    "stores": [],
+    "stores": [
+      {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": true,
+        "url": "https://velavant.itch.io/gear-bastion",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in Browser"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      }
+    ],
     "storeBadges": [
       {
         "id": "crazygames",
@@ -2808,7 +2824,7 @@
     "ru": {
       "title": "Шестерни и Волны",
       "fullTitle": "Шестерни и Волны: Дизельпанк автобаттлер-рогалик",
-      "statusLabel": "Скоро · Web HTML5",
+      "statusLabel": "Доступно в браузере · Web HTML5",
       "genre": "2D Дизельпанк-автобаттлер · HTML5",
       "shortDesc": "Собирай живую цепь из латунных, стальных и форсажных шестерён на клёпаном верстаке 5×5, сбрасывай перегретый пар по боссам и держи бастион против 20 волн хлам-ботов.",
       "longDesc": [
@@ -2863,7 +2879,7 @@
     "en": {
       "title": "Gear Bastion",
       "fullTitle": "Gear Bastion: Dieselpunk Gear-Chain Autobattler",
-      "statusLabel": "Coming Soon · Web HTML5",
+      "statusLabel": "Play in Browser · Web HTML5",
       "genre": "2D Dieselpunk Autobattler · HTML5",
       "shortDesc": "Wire spinning brass, steel, and overdrive gear chains on a riveted 5×5 workbench, vent superheated steam to interrupt bosses, and hold the wall against 20 waves of scrap-bots.",
       "longDesc": [
@@ -2876,7 +2892,7 @@
         "20 Waves · 4 Bosses",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build is in CrazyGames review · Playgama, Yandex Games & VK / OK Games launches coming soon",
+      "storesNote": "Playable on itch.io (Web HTML5) · v0.7.0 build is in CrazyGames review",
       "coverAlt": "Gear Bastion: dieselpunk turret arena fighting Swarm Queen alongside a riveted 5×5 gear workbench",
       "features": [
         {

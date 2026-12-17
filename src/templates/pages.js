@@ -624,6 +624,23 @@ function renderHomePage(site, projects, lang) {
     .map((project) => renderCatalogCard(project, site, lang, "soon"))
     .join("\n");
 
+  const comingSoonSectionHtml =
+    comingSoon.length > 0
+      ? `
+    <section class="section section-soon" id="in-dev">
+      <div class="container">
+        <div class="sec-head">
+          <h2>${escapeHtml(t.sections.inDevTitle)}</h2>
+          <p class="sec-note">${escapeHtml(t.sections.inDevNote)}</p>
+        </div>
+
+        <div class="soon-grid" id="comingSoonGrid">
+          ${comingSoonHtml}
+        </div>
+      </div>
+    </section>`
+      : "";
+
   const heroTitleFull = t.hero.titleAccent
     ? `${t.hero.titleMain} ${t.hero.titleAccent}`
     : t.hero.titleMain;
@@ -697,20 +714,7 @@ ${renderSpotlightSection(spotlight, site, lang)}
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="section section-soon" id="in-dev">
-      <div class="container">
-        <div class="sec-head">
-          <h2>${escapeHtml(t.sections.inDevTitle)}</h2>
-          <p class="sec-note">${escapeHtml(t.sections.inDevNote)}</p>
-        </div>
-
-        <div class="soon-grid" id="comingSoonGrid">
-          ${comingSoonHtml}
-        </div>
-      </div>
-    </section>
+    </section>${comingSoonSectionHtml}
 
     <section class="section" id="studio">
       <div class="container">

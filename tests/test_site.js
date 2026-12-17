@@ -13,7 +13,7 @@ const {
   readJsonFile,
   readImageDimensions
 } = require("../scripts/utils");
-const { buildSite } = require("../scripts/build");
+const { buildSite, buildVideoGameJsonLd } = require("../scripts/build");
 const { validateDist } = require("../scripts/validate");
 const { createStaticServer } = require("../scripts/serve");
 const {
@@ -459,12 +459,13 @@ async function runTests() {
       assert.ok(homeRu.body.includes("btn-store-appgallery") && homeRu.body.includes("https://appgallery.huawei.com/app/C120199129"), "Live Crimson Dossier AppGallery link should render on home page");
       assert.ok(homeRu.body.includes("Скоро: RuStore"), "Spotlight should show compact quiet moderation status line");
       assert.ok(homeRu.body.includes("catalog-media-link"), "Catalog cards should link covers to project pages");
-      assert.ok(homeRu.body.includes('id="shelfDesktopMobile"') && homeRu.body.includes('id="shelfWeb"') && homeRu.body.includes('id="comingSoonGrid"'), "Home should render split Android/PC, Browser (HTML5), and Coming Soon shelves");
+      assert.ok(homeRu.body.includes('id="shelfDesktopMobile"') && homeRu.body.includes('id="shelfWeb"'), "Home should render split Android/PC and Browser (HTML5) shelves");
+      assert.ok(!homeRu.body.includes('id="comingSoonGrid"'), "Coming Soon section should stay hidden when all 15 titles have live links");
       assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter tabs");
       assert.ok(homeRu.body.includes('data-game-card="trassa-0" data-bucket="spotlight"'), "Trassa-0 should be the featured spotlight release");
       assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="desktop"'), "Porubezhye should be in Android/PC shelf");
       assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="desktop"'), "Crimson Dossier should be in Android/PC shelf");
-      assert.ok(homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"'), "Web titles without active download links should be in Coming Soon section");
+      assert.ok(homeRu.body.includes('data-game-card="gear-bastion" data-bucket="web"') && homeRu.body.includes("https://velavant.itch.io/gear-bastion"), "Gear Bastion should be in Browser (HTML5) shelf with itch.io link");
       assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="web"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="web"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="web"') && homeRu.body.includes('data-game-card="rune-blast" data-bucket="web"'), "Playable web titles should render in Browser (HTML5) shelf");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/rune-blast"), "Rune Board 8x8 itch.io play link should render");
       assert.ok(homeRu.body.includes("https://velavant.itch.io/over-the-brim") && homeRu.body.includes("https://playgama.ai/play/y6tpwk4wodsoto"), "Over the Brim itch.io and Playgama play links should render");
@@ -876,14 +877,19 @@ async function runTests() {
     assert.equal(gameSchemas[0].offers.availability, "https://schema.org/InStock");
     assert.ok(Array.isArray(gameSchemas[0].sameAs) && gameSchemas[0].sameAs.includes("https://appgallery.huawei.com/app/C120284811"));
 
-    const soonSchemas = extractJsonLd(soonProjRu);
-    assert.equal(soonSchemas.length, 1);
-    assert.equal(soonSchemas[0].offers, undefined, "Coming-soon title without active links must not emit Offer");
+    const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
+    const gbSchemas = extractJsonLd(soonProjRu);
+    assert.equal(gbSchemas.length, 1);
+    assert.equal(gbSchemas[0].offers.availability, "https://schema.org/InStock");
+    assert.ok(gbSchemas[0].sameAs.includes("https://velavant.itch.io/gear-bastion"));
+
+    const mockSoonSchema = buildVideoGameJsonLd(site, { ...trassa, stores: [] }, "ru", site.brandAssets.ogImage);
+    assert.equal(mockSoonSchema.offers, undefined, "Coming-soon title without active links must not emit Offer");
 
     const catalog = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "dist", "promo", "catalog.json"), "utf8"));
     assert.equal(catalog.schemaVersion, 1);
     assert.equal(catalog.gamesCount, catalog.games.length);
-    assert.ok(catalog.games.length >= 14, "Promo catalog should include all available games");
+    assert.equal(catalog.games.length, 15, "Promo catalog should include all 15 available games");
     assert.ok(catalog.games.some((g) => g.slug === "trassa-0" && g.spotlight === true));
     const probaEntry = catalog.games.find((g) => g.slug === "proba-999");
     const shlyuzEntry = catalog.games.find((g) => g.slug === "shlyuz-7");
