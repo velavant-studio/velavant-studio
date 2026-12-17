@@ -2684,7 +2684,7 @@
     "featured": true,
     "order": 9,
     "packageId": "web.velavant.gear_bastion",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2748,6 +2748,21 @@
           "ru": "itch.io",
           "en": "itch.io"
         }
+      },
+      {
+        "id": "playgama",
+        "type": "playgama",
+        "available": true,
+        "primary": false,
+        "url": "https://playgama.ai/play/llpfqebdjd3qdc",
+        "sublabel": {
+          "ru": "Играть в браузере",
+          "en": "Play in browser"
+        },
+        "label": {
+          "ru": "Playgama",
+          "en": "Playgama"
+        }
       }
     ],
     "storeBadges": [
@@ -2756,8 +2771,8 @@
         "store": "crazygames",
         "tone": "review",
         "label": {
-          "ru": "На модерации в CrazyGames · скоро в вебе",
-          "en": "In CrazyGames review · coming soon on web"
+          "ru": "На модерации в CrazyGames",
+          "en": "In CrazyGames review"
         }
       },
       {
@@ -2765,8 +2780,8 @@
         "store": "yandex",
         "tone": "soon",
         "label": {
-          "ru": "Готовится к релизу в Яндекс Играх и Playgama",
-          "en": "Preparing for Yandex Games & Playgama release"
+          "ru": "Готовится к релизу в Яндекс Играх",
+          "en": "Preparing for Yandex Games release"
         }
       },
       {
