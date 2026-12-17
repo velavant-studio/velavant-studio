@@ -529,7 +529,7 @@ async function runTests() {
       assert.ok(clProj.body.includes("gallery-grid-landscape"));
       assert.ok(clProj.body.includes("com.velavant.chasovoylar"));
       assert.ok(clProj.body.includes("На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге"));
-      assert.ok(clProj.body.includes("Готовится к публикации в Huawei AppGallery (Android)"));
+      assert.ok(clProj.body.includes("На модерации в Huawei AppGallery (Android, v1.2.3) · скоро в каталоге"));
       assert.ok(!clProj.body.includes("btn-store-vkplay") && !clProj.body.includes("btn-store-rustore") && !clProj.body.includes("btn-store-appgallery"), "Inactive store slots must not render store buttons");
       assert.ok(!clProj.body.includes('href=""'), "Page must not contain empty href attributes");
 
@@ -538,7 +538,7 @@ async function runTests() {
       assert.ok(clProjEn.body.includes("Clockwork Vault"));
       assert.ok(clProjEn.body.includes("Amber Monocle"));
       assert.ok(clProjEn.body.includes("In VK Play review (PC, v1.0.0) · coming soon"));
-      assert.ok(clProjEn.body.includes("Preparing for Huawei AppGallery release (Android)"));
+      assert.ok(clProjEn.body.includes("In Huawei AppGallery review (Android, v1.2.3) · coming soon"));
 
       const clPriv = await httpGet(port, "/privacy/chasovoy-lar/");
       assert.equal(clPriv.status, 200);
