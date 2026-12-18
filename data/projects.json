@@ -130,6 +130,21 @@
         }
       },
       {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": false,
+        "url": "https://velavant.itch.io/porubezhye",
+        "sublabel": {
+          "ru": "Доступно на",
+          "en": "Available on"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      },
+      {
         "id": "appgallery",
         "type": "appgallery",
         "available": false,
@@ -243,7 +258,7 @@
         "Офлайн",
         "Одной рукой"
       ],
-      "storesNote": "Доступно в RuStore и как официальные сборки v1.1.1 (Android APK ~92 МБ и ПК Windows) с GitHub Releases · Публикация в Huawei AppGallery и VK Play в процессе",
+      "storesNote": "Доступно в RuStore, на itch.io и как официальные сборки v1.1.1 (Android APK ~92 МБ и ПК Windows) с GitHub Releases · Публикация в Huawei AppGallery и VK Play в процессе",
       "coverAlt": "Порубежье: пошаговая славянская тактика в стиле тёмного фэнтези",
       "features": [
         {
@@ -310,7 +325,7 @@
         "Offline",
         "One-Hand Play"
       ],
-      "storesNote": "Available on RuStore and as official v1.1.1 builds (Android APK ~92 MB & Windows PC) via GitHub Releases · Huawei AppGallery & VK Play releases in progress",
+      "storesNote": "Available on RuStore, itch.io, and as official v1.1.1 builds (Android APK ~92 MB & Windows PC) via GitHub Releases · Huawei AppGallery & VK Play releases in progress",
       "coverAlt": "Porubezhye: dark Slavic folklore turn-based tactical RPG",
       "features": [
         {
@@ -494,6 +509,21 @@
         }
       },
       {
+        "id": "itch",
+        "type": "itch",
+        "available": true,
+        "primary": false,
+        "url": "https://velavant.itch.io/crimson-dossier",
+        "sublabel": {
+          "ru": "Доступно на",
+          "en": "Available on"
+        },
+        "label": {
+          "ru": "itch.io",
+          "en": "itch.io"
+        }
+      },
+      {
         "id": "rustore",
         "type": "rustore",
         "available": false,
@@ -581,7 +611,7 @@
         "20 вещдоков",
         "Офлайн"
       ],
-      "storesNote": "Доступно в Huawei AppGallery и как официальные офлайн-сборки v1.2.1 (Android APK и ПК Windows, GitHub Releases) · Публикация в RuStore готовится",
+      "storesNote": "Доступно в Huawei AppGallery, на itch.io и как официальные офлайн-сборки v1.2.1 (Android APK и ПК Windows, GitHub Releases) · Публикация в RuStore и VK Play готовится",
       "coverAlt": "Crimson Dossier (Багровое досье): нуарный детектив-дедукция 1928–1936",
       "features": [
         {
@@ -648,7 +678,7 @@
         "20 Evidence Puzzles",
         "Offline"
       ],
-      "storesNote": "Available on Huawei AppGallery and as official offline v1.2.1 builds (Android APK & Windows PC, GitHub Releases) · RuStore release coming soon",
+      "storesNote": "Available on Huawei AppGallery, itch.io, and as official offline v1.2.1 builds (Android APK & Windows PC, GitHub Releases) · RuStore & VK Play releases coming soon",
       "coverAlt": "Crimson Dossier: 1928–1936 noir deduction detective game",
       "features": [
         {
@@ -1406,7 +1436,7 @@
     "flagship": false,
     "order": 5,
     "packageId": "ru.velavant.prismforge",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "ageRating": "6+",
     "platforms": [
       "Android"
@@ -1593,7 +1623,7 @@
         "Одной рукой",
         "Офлайн"
       ],
-      "storesNote": "Официальная подписанная сборка Velavant (v1.0.0, 32 МБ APK) через GitHub Releases · На модерации в Huawei AppGallery, готовится к RuStore",
+      "storesNote": "Официальная подписанная сборка Velavant (v1.0.1, 32 МБ APK) через GitHub Releases · На модерации в Huawei AppGallery, готовится к RuStore",
       "coverAlt": "Лучелом (Prismforge): оптический билд-рогалик внутри латунной астролябии",
       "features": [
         {
@@ -1660,7 +1690,7 @@
         "One-Hand Play",
         "Offline"
       ],
-      "storesNote": "Official signed Velavant build (v1.0.0, 32 MB APK) via GitHub Releases · In Huawei AppGallery review, preparing for RuStore",
+      "storesNote": "Official signed Velavant build (v1.0.1, 32 MB APK) via GitHub Releases · In Huawei AppGallery review, preparing for RuStore",
       "coverAlt": "Prismforge: optical build-roguelike set inside a brass astrolabe",
       "features": [
         {
@@ -2422,7 +2452,7 @@
     "featured": true,
     "order": 8,
     "packageId": "web.velavant.rune_blast",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2605,7 +2635,7 @@
         "Приключение дня",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v0.7.0 (~159 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK / ОК, Telegram и Яндекс Играх",
+      "storesNote": "Сборка v0.7.1 (~160 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK / ОК, Telegram и Яндекс Играх",
       "coverAlt": "Рунная Доска 8×8: резная дубовая доска с самоцветными рунами и ударом Молота Перуна",
       "features": [
         {
@@ -2660,7 +2690,7 @@
         "Daily Adventure",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v0.7.0 (~159 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK / OK, Telegram, and Yandex Games releases coming soon",
+      "storesNote": "Web build v0.7.1 (~160 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK / OK, Telegram, and Yandex Games releases coming soon",
       "coverAlt": "Rune Board 8×8: carved oak puzzle board with gemstone runes and Perun's Hammer strike",
       "features": [
         {
@@ -2707,7 +2737,7 @@
     "featured": true,
     "order": 9,
     "packageId": "web.velavant.gear_bastion",
-    "version": "0.7.1",
+    "version": "0.7.2",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -2875,7 +2905,7 @@
         "20 волн · 4 босса",
         "RU / EN / TR"
       ],
-      "storesNote": "Веб-версия проходит модерацию в CrazyGames · готовятся запуски в Playgama, Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v0.7.2 (~2 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · на модерации в CrazyGames · готовятся запуски в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Шестерни и Волны: арена турелей против босса Рой-Матка и клёпаный верстак 5×5 с вращающимися шестернями",
       "features": [
         {
@@ -2930,7 +2960,7 @@
         "20 Waves · 4 Bosses",
         "RU / EN / TR"
       ],
-      "storesNote": "Playable on itch.io (Web HTML5) · v0.7.0 build is in CrazyGames review",
+      "storesNote": "Web build v0.7.2 (~2 MB) is playable in your browser on itch.io (ad-free) and Playgama · CrazyGames review in progress",
       "coverAlt": "Gear Bastion: dieselpunk turret arena fighting Swarm Queen alongside a riveted 5×5 gear workbench",
       "features": [
         {
@@ -2978,7 +3008,7 @@
     "flagship": false,
     "order": 10,
     "packageId": "web.velavant.vyshe_borta",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3174,7 +3204,7 @@
         "14 грузов · 4 пикапа",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.2 (~1,68 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.0.3 (~1,72 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Выше борта: жёлтый горный пикап с высокой башней грузов на прибрежном серпантине",
       "features": [
         {
@@ -3229,7 +3259,7 @@
         "14 Cargoes · 4 Pickups",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.2 (~1.68 MB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.0.3 (~1.72 MB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Over the Brim: vintage yellow pickup hauling a towering strapped cargo pile up a coastal cliff road",
       "features": [
         {
@@ -3276,7 +3306,7 @@
     "flagship": false,
     "order": 11,
     "packageId": "web.velavant.shred_yard",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3448,7 +3478,7 @@
         "5 боссов · 6 веток",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.4.0 (~467 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
+      "storesNote": "Сборка v1.4.1 (~473 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовится публикация в Яндекс Играх и VK / ОК Играх",
       "coverAlt": "Шредер-Магнат: два зубастых стальных вала дробят бронемеха над раскалённым тиглем",
       "features": [
         {
@@ -3503,7 +3533,7 @@
         "5 Bosses · 6 Branches",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.4.0 (~467 KB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
+      "storesNote": "Web build v1.4.1 (~473 KB) is playable in your browser on itch.io (ad-free) and Playgama · Yandex Games and VK / OK Games releases coming soon",
       "coverAlt": "Shred Yard: twin toothed industrial shredder rollers crushing an armored mech above a molten crucible",
       "features": [
         {
@@ -3550,7 +3580,7 @@
     "flagship": false,
     "order": 12,
     "packageId": "web.velavant.pickup_rush",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3723,7 +3753,7 @@
         "9:16 и 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.1.0 (~1,33 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх",
+      "storesNote": "Сборка v1.1.1 (~1,37 МБ) доступна в браузере на itch.io (без рекламы) и Playgama · на модерации в VK Играх и ОК · готовится публикация в Яндекс Играх",
       "coverAlt": "ПВЗ в час пик: клиенты у стойки пункта выдачи и экран осмотра возврата с красным кирпичом в коробке от смартфона",
       "features": [
         {
@@ -3778,7 +3808,7 @@
         "9:16 & 16:9",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.1.0 (~1.33 MB) is playable in your browser on itch.io (ad-free) and Playgama · in VK Games & OK review · Yandex Games release coming soon",
+      "storesNote": "Web build v1.1.1 (~1.37 MB) is playable in your browser on itch.io (ad-free) and Playgama · in VK Games & OK review · Yandex Games release coming soon",
       "coverAlt": "Pickup Point Rush: parcel counter regulars alongside a return inspection revealing a red brick inside a phone box",
       "features": [
         {
@@ -4416,7 +4446,7 @@
     "featured": false,
     "order": 15,
     "packageId": "web.velavant.token_cascade",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -4589,7 +4619,7 @@
         "8 волн · 2 босса",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v1.0.2 (~760 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх и Яндекс Играх",
+      "storesNote": "Сборка v1.0.4 (~762 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх и Яндекс Играх",
       "coverAlt": "Жетонный Крах: латунный автомат-толкатель со стрелкой манометра Форсажа ×5 и живым игровым полем",
       "features": [
         {
@@ -4644,7 +4674,7 @@
         "8 Waves · 2 Bosses",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v1.0.2 (~760 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games and Yandex Games releases coming soon",
+      "storesNote": "Web build v1.0.4 (~762 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games and Yandex Games releases coming soon",
       "coverAlt": "Token Cascade: brass workshop arcade gauge at x5 Overdrive alongside a golden x10 ingot coin stack",
       "features": [
         {
