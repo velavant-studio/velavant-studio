@@ -4198,7 +4198,7 @@
     "featured": false,
     "order": 14,
     "packageId": "web.velavant.sand_cascade",
-    "version": "0.6.1",
+    "version": "0.6.2",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -4393,7 +4393,7 @@
         "Режимы и палитры",
         "RU / EN / TR"
       ],
-      "storesNote": "Сборка v0.6.1 (~771 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
+      "storesNote": "Сборка v0.6.2 (~774 КБ) доступна в браузере на itch.io (без рекламы) и Playgama · готовятся релизы в VK Играх, Telegram и Яндекс Играх",
       "coverAlt": "Песочный Каскад: латунный стеклянный сосуд с падающими песчаными фигурами, кристаллом молнии и каплей ртути",
       "features": [
         {
@@ -4448,7 +4448,7 @@
         "Modes & Palettes",
         "RU / EN / TR"
       ],
-      "storesNote": "Web build v0.6.1 (~771 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games, Telegram, and Yandex Games releases coming soon",
+      "storesNote": "Web build v0.6.2 (~774 KB) is playable in your browser on itch.io (ad-free) and Playgama · VK Games, Telegram, and Yandex Games releases coming soon",
       "coverAlt": "Sand Cascade: brass-framed glass vessel with crumbling sand blocks, crystal lightning, and liquid mercury",
       "features": [
         {
