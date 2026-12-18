@@ -537,9 +537,33 @@
           "ru": "RuStore",
           "en": "RuStore"
         }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
       }
     ],
     "storeBadges": [
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в VK Play (ПК) · скоро в каталоге",
+          "en": "In VK Play review (PC) · coming soon"
+        }
+      },
       {
         "id": "rustore",
         "store": "rustore",
@@ -611,7 +635,7 @@
         "20 вещдоков",
         "Офлайн"
       ],
-      "storesNote": "Доступно в Huawei AppGallery, на itch.io и как официальные офлайн-сборки v1.2.1 (Android APK и ПК Windows, GitHub Releases) · Публикация в RuStore и VK Play готовится",
+      "storesNote": "Доступно в Huawei AppGallery, на itch.io и как официальные офлайн-сборки v1.2.1 (Android APK и ПК Windows, GitHub Releases) · На модерации в VK Play (ПК), готовится релиз в RuStore",
       "coverAlt": "Crimson Dossier (Багровое досье): нуарный детектив-дедукция 1928–1936",
       "features": [
         {
@@ -678,7 +702,7 @@
         "20 Evidence Puzzles",
         "Offline"
       ],
-      "storesNote": "Available on Huawei AppGallery, itch.io, and as official offline v1.2.1 builds (Android APK & Windows PC, GitHub Releases) · RuStore & VK Play releases coming soon",
+      "storesNote": "Available on Huawei AppGallery, itch.io, and as official offline v1.2.1 builds (Android APK & Windows PC, GitHub Releases) · In VK Play review (PC), RuStore release coming soon",
       "coverAlt": "Crimson Dossier: 1928–1936 noir deduction detective game",
       "features": [
         {
@@ -709,11 +733,11 @@
       "systemRequirements": [
         {
           "label": "Platform",
-          "value": "Android 7.0+ (API 24+, arm64-v8a)"
+          "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (Windows)"
         },
         {
           "label": "Download & Storage",
-          "value": "~72 MB APK · ~150 MB free space"
+          "value": "~72 MB APK · ~59 MB Windows ZIP · ~150 MB free space"
         },
         {
           "label": "Connection",
@@ -1233,9 +1257,33 @@
           "ru": "RuStore",
           "en": "RuStore"
         }
+      },
+      {
+        "id": "vkplay",
+        "type": "vkplay",
+        "available": false,
+        "primary": false,
+        "url": "",
+        "sublabel": {
+          "ru": "Играть на ПК",
+          "en": "Play on PC"
+        },
+        "label": {
+          "ru": "VK Play",
+          "en": "VK Play"
+        }
       }
     ],
     "storeBadges": [
+      {
+        "id": "vkplay",
+        "store": "vkplay",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в VK Play (ПК) · скоро в каталоге",
+          "en": "In VK Play review (PC) · coming soon"
+        }
+      },
       {
         "id": "rustore",
         "store": "rustore",
@@ -2100,7 +2148,7 @@
     "featured": true,
     "order": 7,
     "packageId": "ru.kravtsov.shlyuz7",
-    "version": "1.2.2",
+    "version": "1.3.1",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -2337,7 +2385,7 @@
     "ru": {
       "title": "Ночной шлюз-7",
       "fullTitle": "Ночной шлюз-7: Тактический триллер диспетчера 1986",
-      "statusLabel": "Релиз v1.2.2 · Android / ПК",
+      "statusLabel": "Релиз v1.3.1 · Android / ПК",
       "genre": "Ретро-футуристичный тактический триллер · Офлайн",
       "shortDesc": "Ноябрь 1986 года, станция «Орбита-7». Вы за ЭЛТ-пультом СКД-84 без оружия: четыре перемычки питания на шесть цепей, рация и датчики без лиц. Подадите ток в один отсек, и в соседнем распахнутся двери.",
       "longDesc": [
@@ -2350,7 +2398,7 @@
         "8 смен · 5 финалов",
         "Офлайн"
       ],
-      "storesNote": "Официальные сборки v1.2.2 (интерактивный инструктаж, RU/EN интерфейс + 334 реплики озвучки) доступны на itch.io и напрямую · На модерации в VK Play и Huawei AppGallery",
+      "storesNote": "Официальные сборки v1.3.1 (интерактивный инструктаж, Самописец МС-86, RU/EN интерфейс + 334 реплики озвучки) доступны на itch.io и напрямую · На модерации в VK Play и Huawei AppGallery",
       "coverAlt": "Ночной шлюз-7: ЭЛТ-терминал диспетчера орбитальной станции Орбита-7 с перемычками питания",
       "features": [
         {
@@ -2392,7 +2440,7 @@
     "en": {
       "title": "Night Airlock-7",
       "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7): 1986 Dispatcher Thriller",
-      "statusLabel": "Release v1.2.2 · Android / PC",
+      "statusLabel": "Release v1.3.1 · Android / PC",
       "genre": "Retro-Futuristic Tactical Thriller · Offline",
       "shortDesc": "November 1986, orbital station Orbita-7. You sit unarmed at the SKD-84 CRT console: four power jumpers for six circuits, a crackling radio, and sensors without faces. Power one bay and the next bulkhead springs open.",
       "longDesc": [
@@ -2405,7 +2453,7 @@
         "8 Shifts · 5 Endings",
         "Offline"
       ],
-      "storesNote": "Official v1.2.2 builds (interactive briefing, English & Russian UI/subtitles + 334 voiced lines) available on itch.io and direct download · In VK Play & Huawei AppGallery review",
+      "storesNote": "Official v1.3.1 builds (interactive briefing, MS-86 Tape Recorder, English & Russian UI/subtitles + 334 voiced lines) available on itch.io and direct download · In VK Play & Huawei AppGallery review",
       "coverAlt": "Night Airlock-7: retro green phosphor orbital station dispatcher console with power bus jumpers",
       "features": [
         {
