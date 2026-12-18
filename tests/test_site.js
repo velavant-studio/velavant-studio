@@ -499,7 +499,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("Coming soon: RuStore"));
       assert.ok(homeEn.body.includes("Download APK (Android, ~67 MB)"));
-      assert.ok(homeEn.body.includes("APK · 146 MB"));
+      assert.ok(homeEn.body.includes("APK · 92 MB"));
       assert.ok(homeEn.body.includes("APK · 72 MB"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
       assert.ok(homeEn.body.includes("APK · 56 MB"));
@@ -510,6 +510,7 @@ async function runTests() {
       assert.ok(proj.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
       assert.ok(proj.body.includes("На модерации в Huawei AppGallery · скоро в сторе"));
       assert.ok(proj.body.includes("Porubezhye.apk"));
+      assert.ok(proj.body.includes("Porubezhye-Windows.zip"));
 
       const pfProj = await httpGet(port, "/projects/prismforge/");
       assert.equal(pfProj.status, 200);
@@ -523,6 +524,7 @@ async function runTests() {
       assert.ok(cdProj.body.includes("Алая Пломба"));
       assert.ok(cdProj.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(cdProj.body.includes("btn-store-appgallery"));
+      assert.ok(cdProj.body.includes("CrimsonDossier-Windows.zip"));
       assert.ok(!cdProj.body.includes("На модерации в Huawei AppGallery"));
       assert.ok(cdProj.body.includes("Готовится к релизу в RuStore"));
       assert.ok(cdProj.body.includes("CrimsonDossier.apk"));
