@@ -1,7 +1,7 @@
 [
   {
     "slug": "porubezhye",
-    "status": "in_dev",
+    "status": "released",
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
@@ -245,7 +245,7 @@
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "В разработке · Android / ПК",
+      "statusLabel": "Релиз · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
       "shortDesc": "На границе живых и Нави встал ледяной туман Марены. Отстройте Острог, соберите дружину и выучите 12 примет нечисти, прежде чем вывести воинов на гексовое поле 8×10. Пять глав одиночной кампании без интернета.",
       "longDesc": [
@@ -312,7 +312,7 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "In Development · Android / PC",
+      "statusLabel": "Released · Android / PC",
       "genre": "Turn-Based Slavic Tactics · Offline",
       "shortDesc": "Marena's icy fog has crossed the river. Rebuild the timber Keep, muster your warband, and learn 12 folklore omens before stepping onto the 8×10 hex field. Five chapters of offline single-player tactics.",
       "longDesc": [
@@ -376,7 +376,8 @@
         }
       ]
     },
-    "flagship": false
+    "flagship": true,
+    "spotlight": true
   },
   {
     "slug": "crimson-dossier",
@@ -1128,7 +1129,7 @@
     "slug": "trassa-0",
     "status": "released",
     "featured": true,
-    "spotlight": true,
+    "spotlight": false,
     "order": 4,
     "packageId": "com.trassa0.bronekonvoi",
     "version": "1.3.3",

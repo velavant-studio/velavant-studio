@@ -790,7 +790,7 @@ a:hover > .cta-arrow {
 
 .soon-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -2029,7 +2029,8 @@ a:hover > .cta-arrow {
 
 /* ---------- Responsive (Tablet & Mobile 360-430px, strict 0 overflow) ---------- */
 @media (max-width: 1024px) {
-  .grid-3 {
+  .grid-3,
+  .soon-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
