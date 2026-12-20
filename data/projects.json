@@ -1,7 +1,7 @@
 [
   {
     "slug": "porubezhye",
-    "status": "released",
+    "status": "in_dev",
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
@@ -245,7 +245,7 @@
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "Релиз · Android / ПК",
+      "statusLabel": "В разработке · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
       "shortDesc": "На границе живых и Нави встал ледяной туман Марены. Отстройте Острог, соберите дружину и выучите 12 примет нечисти, прежде чем вывести воинов на гексовое поле 8×10. Пять глав одиночной кампании без интернета.",
       "longDesc": [
@@ -312,7 +312,7 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "Released · Android / PC",
+      "statusLabel": "In Development · Android / PC",
       "genre": "Turn-Based Slavic Tactics · Offline",
       "shortDesc": "Marena's icy fog has crossed the river. Rebuild the timber Keep, muster your warband, and learn 12 folklore omens before stepping onto the 8×10 hex field. Five chapters of offline single-player tactics.",
       "longDesc": [
@@ -376,7 +376,7 @@
         }
       ]
     },
-    "flagship": true
+    "flagship": false
   },
   {
     "slug": "crimson-dossier",
@@ -757,7 +757,7 @@
   },
   {
     "slug": "chasovoy-lar",
-    "status": "released",
+    "status": "in_dev",
     "featured": false,
     "order": 3,
     "packageId": "com.velavant.chasovoylar",
@@ -983,7 +983,7 @@
     "ru": {
       "title": "Часовой Ларь",
       "fullTitle": "Часовой Ларь: Механическая 3D-головоломка",
-      "statusLabel": "Релиз v1.2.3 · ПК / Android",
+      "statusLabel": "В разработке · Android / ПК",
       "genre": "Камерная 3D-головоломка · Офлайн",
       "shortDesc": "Петербург, 1899 год. Часовщик Воронов исчез, оставив на столе четыре запертых ларца из берёзы и латуни. Крутите шкатулки в руках, двигайте засовы по пазам и смотрите сквозь стенки в Янтарный Монокль.",
       "longDesc": [
@@ -1054,7 +1054,7 @@
     "en": {
       "title": "Clockwork Vault",
       "fullTitle": "Clockwork Vault (Chasovoy Lar): Mechanical 3D Puzzle",
-      "statusLabel": "Release v1.2.3 · PC / Android",
+      "statusLabel": "In Development · Android / PC",
       "genre": "3D Mechanical Puzzle Box · Offline",
       "shortDesc": "Saint Petersburg, 1899. Watchmaker A. P. Voronov vanished, leaving four locked birch-and-brass chests on his desk. Turn each box in 360°, slide latches along their tracks, and look straight through the wood with the Amber Monocle.",
       "longDesc": [
@@ -2496,7 +2496,7 @@
   },
   {
     "slug": "rune-blast",
-    "status": "released",
+    "status": "in_dev",
     "featured": true,
     "order": 8,
     "packageId": "web.velavant.rune_blast",
@@ -2670,7 +2670,7 @@
     "ru": {
       "title": "Рунная Доска 8×8",
       "fullTitle": "Рунная Доска 8×8: Деревянная головоломка с рунами",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "Головоломка 8×8 · HTML5",
       "shortDesc": "Деревянная головоломка 8×8 в кованой бронзе: раскладывайте самоцветные руны без поворота, раскалывайте ряды под перезвон камня и гуслей и заряжайте удар «Молота Перуна» 3×3.",
       "longDesc": [
@@ -2725,7 +2725,7 @@
     "en": {
       "title": "Rune Board 8×8",
       "fullTitle": "Rune Board 8×8: Carved Oak & Gem Puzzle",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "8×8 Block Puzzle · HTML5",
       "shortDesc": "Carved oak 8×8 puzzle framed in forged bronze: set gemstone rune shapes without rotation, shatter lines to stone chimes and gusli chords, and charge the 3×3 Perun's Hammer smash.",
       "longDesc": [
@@ -2781,7 +2781,7 @@
   },
   {
     "slug": "gear-bastion",
-    "status": "released",
+    "status": "in_dev",
     "featured": true,
     "order": 9,
     "packageId": "web.velavant.gear_bastion",
@@ -2940,7 +2940,7 @@
     "ru": {
       "title": "Шестерни и Волны",
       "fullTitle": "Шестерни и Волны: Дизельпанк автобаттлер-рогалик",
-      "statusLabel": "Доступно в браузере · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "2D Дизельпанк-автобаттлер · HTML5",
       "shortDesc": "Собирай живую цепь из латунных, стальных и форсажных шестерён на клёпаном верстаке 5×5, сбрасывай перегретый пар по боссам и держи бастион против 20 волн хлам-ботов.",
       "longDesc": [
@@ -2995,7 +2995,7 @@
     "en": {
       "title": "Gear Bastion",
       "fullTitle": "Gear Bastion: Dieselpunk Gear-Chain Autobattler",
-      "statusLabel": "Play in Browser · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "2D Dieselpunk Autobattler · HTML5",
       "shortDesc": "Wire spinning brass, steel, and overdrive gear chains on a riveted 5×5 workbench, vent superheated steam to interrupt bosses, and hold the wall against 20 waves of scrap-bots.",
       "longDesc": [
@@ -3051,7 +3051,7 @@
   },
   {
     "slug": "vyshe-borta",
-    "status": "released",
+    "status": "in_dev",
     "featured": true,
     "flagship": false,
     "order": 10,
@@ -3239,7 +3239,7 @@
     "ru": {
       "title": "Выше борта",
       "fullTitle": "Выше борта: 2D физическая аркада перевозки и роглайт-упаковки",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "2D физическая аркада · Роглайт · HTML5",
       "shortDesc": "Сложи в кузов пикапа трёхметровую башню из мандаринов, амфор, бочек и гусей, стяни её стропами и удержи равновесие на горном серпантине, сбрасывая лишний верх Ножом в замедлении.",
       "longDesc": [
@@ -3294,7 +3294,7 @@
     "en": {
       "title": "Over the Brim",
       "fullTitle": "Over the Brim: 2D Physics Cargo Stacking Roguelite",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "2D Physics Arcade · Roguelite · HTML5",
       "shortDesc": "Stack a towering load of mandarins, wine barrels, amphorae, and geese in a coastal pickup, tie it down with straps, and slice off dead weight in 0.25× slow-mo when the mountain pass fights back.",
       "longDesc": [
@@ -3349,7 +3349,7 @@
   },
   {
     "slug": "shred-yard",
-    "status": "released",
+    "status": "in_dev",
     "featured": true,
     "flagship": false,
     "order": 11,
@@ -3513,7 +3513,7 @@
     "ru": {
       "title": "Шредер-Магнат",
       "fullTitle": "Шредер-Магнат: физический HTML5-тайкун переработки металла",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "Физический кликер-тайкун · HTML5",
       "shortDesc": "Хватай старые телевизоры, двигатели, сейфы и бронемехов электромагнитом, прижимай слабый шов к зубастым валам, пробивай клин Реверсом и отливай слитки в раскалённом тигле.",
       "longDesc": [
@@ -3568,7 +3568,7 @@
     "en": {
       "title": "Shred Yard",
       "fullTitle": "Shred Yard: Industrial Physics Shredder Tycoon",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "Hands-On Physics Tycoon · HTML5",
       "shortDesc": "Grab vintage TVs, V8 engines, bank safes, and armored mechs with an electromagnet, press their weak seams into twin toothed rollers, break jams with Reverse, and smelt molten ingots.",
       "longDesc": [
@@ -3623,7 +3623,7 @@
   },
   {
     "slug": "pickup-rush",
-    "status": "released",
+    "status": "in_dev",
     "featured": true,
     "flagship": false,
     "order": 12,
@@ -3788,7 +3788,7 @@
     "ru": {
       "title": "ПВЗ в час пик",
       "fullTitle": "ПВЗ в час пик: ритм-менеджер пункта выдачи заказов",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "Ритм-менеджер · Симулятор ПВЗ · HTML5",
       "shortDesc": "Встань за берёзовую стойку ПВЗ #07: сканируй ячейки A1–D5, разруливай примерочные и за 2 секунды лови подмены на возврате, от кирпича вместо смартфона до сорванной пломбы.",
       "longDesc": [
@@ -3843,7 +3843,7 @@
     "en": {
       "title": "Pickup Point Rush",
       "fullTitle": "Pickup Point Rush: Cozy Parcel Counter Rhythm Manager",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "Time Management · Parcel Counter Sim · HTML5",
       "shortDesc": "Step behind the birch counter of Hub #07: scan shelf slots A1–D5, juggle fitting rooms, and catch return scams in 2 seconds, from bricks in smartphone boxes to torn security seals.",
       "longDesc": [
@@ -3898,7 +3898,7 @@
   },
   {
     "slug": "bolt-sort",
-    "status": "released",
+    "status": "in_dev",
     "featured": false,
     "order": 13,
     "packageId": "web.velavant.bolt_sort",
@@ -4084,7 +4084,7 @@
     "ru": {
       "title": "Механический Разбор",
       "fullTitle": "Механический Разбор: головоломка со шпильками и гайками",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "Логическая головоломка · Без таймера · HTML5",
       "shortDesc": "Перекручивай металлические гайки по латунным шпилькам, снимай стальные шплинты и запирай собранные стопки клеймёными колпачками. 100 решаемых уровней в спокойном ритме мастерской.",
       "longDesc": [
@@ -4139,7 +4139,7 @@
     "en": {
       "title": "Bolt Sort",
       "fullTitle": "Bolt Sort: Mechanical Nut & Pin Workshop Puzzle",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "Logic Puzzle · No Timers · HTML5",
       "shortDesc": "Thread colored metal nuts across brass bolts, unlock steel safety pins, and seal completed stacks with stamped caps. 100 guaranteed-solvable workshop levels with zero timers.",
       "longDesc": [
@@ -4190,11 +4190,12 @@
           "value": "Russian, English, Turkish · 6+"
         }
       ]
-    }
+    },
+    "flagship": false
   },
   {
     "slug": "sand-cascade",
-    "status": "released",
+    "status": "in_dev",
     "featured": false,
     "order": 14,
     "packageId": "web.velavant.sand_cascade",
@@ -4380,7 +4381,7 @@
     "ru": {
       "title": "Песочный Каскад",
       "fullTitle": "Песочный Каскад: физическая головоломка с живым песком",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "Физическая головоломка · Живой песок · HTML5",
       "shortDesc": "Падающие фигуры рассыпаются в тысячи песчинок внутри латунного сосуда. Соединяй цветные слои от стенки до стенки, заряжай кристаллы молнии и пускай вниз тяжёлую ртуть.",
       "longDesc": [
@@ -4435,7 +4436,7 @@
     "en": {
       "title": "Sand Cascade",
       "fullTitle": "Sand Cascade: Falling-Sand Physics Block Puzzle",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "Physics Puzzle · Falling Sand · HTML5",
       "shortDesc": "Falling blocks crumble into thousands of flowing sand grains inside a brass terrarium. Bridge matching colors from wall to wall, charge crystal lightning, and drop heavy mercury.",
       "longDesc": [
@@ -4486,11 +4487,12 @@
           "value": "Russian, English, Turkish · 6+"
         }
       ]
-    }
+    },
+    "flagship": false
   },
   {
     "slug": "token-cascade",
-    "status": "released",
+    "status": "in_dev",
     "featured": false,
     "order": 15,
     "packageId": "web.velavant.token_cascade",
@@ -4654,7 +4656,7 @@
     "ru": {
       "title": "Жетонный Крах",
       "fullTitle": "Жетонный Крах: механический автомат-толкатель и рогалик",
-      "statusLabel": "Доступна · Web HTML5",
+      "statusLabel": "В разработке · Web HTML5",
       "genre": "Аркада-рогалик · Физика толкателя · HTML5",
       "shortDesc": "Винтажный латунный автомат-толкатель: вкручивай 12 модулей в доску штырей, выжимай Форсаж до ×5 в Красной зоне и сплавляй переполненную полку в тяжёлые слитки ×10.",
       "longDesc": [
@@ -4709,7 +4711,7 @@
     "en": {
       "title": "Token Cascade",
       "fullTitle": "Token Cascade: Vintage Brass Coin Pusher Roguelike",
-      "statusLabel": "Live · Web HTML5",
+      "statusLabel": "In Development · Web HTML5",
       "genre": "Arcade Roguelike · Coin Pusher Physics · HTML5",
       "shortDesc": "Fire up a vintage brass coin pusher: bolt 12 workshop modules onto a 10-socket pin board, push Overdrive to x5 in the Red Zone, and auto-forge packed coins into heavy x10 ingots.",
       "longDesc": [
@@ -4760,6 +4762,7 @@
           "value": "Russian, English, Turkish · 6+"
         }
       ]
-    }
+    },
+    "flagship": false
   }
 ]

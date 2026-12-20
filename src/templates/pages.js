@@ -387,6 +387,10 @@ function hasActiveDownloads(project) {
   return (project.stores || []).some((st) => st && st.available && sanitizeUrl(st.url));
 }
 
+function isReleasedProject(project) {
+  return Boolean(project && project.status === "released" && hasActiveDownloads(project));
+}
+
 function getPlatformKeys(project) {
   const keys = new Set();
   for (const raw of project.platforms || []) {
@@ -446,7 +450,8 @@ function renderCatalogCard(project, site, lang, bucket) {
   const stores = sortActiveStores(project);
 
   let footHtml;
-  if (stores.length > 0) {
+  const showStoreCta = bucket !== "soon" && stores.length > 0;
+  if (showStoreCta) {
     const primary = stores[0];
     const secondaries = stores.slice(1, 3);
     const primaryLabel = getCardPrimaryCtaText(primary, project, lang);
@@ -478,7 +483,12 @@ function renderCatalogCard(project, site, lang, bucket) {
     footHtml = `<a class="${primaryCls.trim()}" href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(primary.storeType)}"><span>${escapeHtml(primaryLabel)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
               ${rightHtml}`;
   } else {
-    const badgeShort = formatCardBadgeShort(project, lang) || (isRu ? "Скоро" : "Coming soon");
+    const badgeShort =
+      bucket === "soon"
+        ? isRu
+          ? "В разработке"
+          : "In development"
+        : formatCardBadgeShort(project, lang) || (isRu ? "Скоро" : "Coming soon");
     footHtml = `<a class="card-cta" href="${escapeHtml(projectUrl)}"><span>${escapeHtml(isRu ? "Страница игры" : "Game Page")}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
               <span class="card-sub">${escapeHtml(badgeShort)}</span>`;
   }
@@ -572,8 +582,8 @@ function renderHomePage(site, projects, lang) {
     web: isRu ? "Браузер" : "Browser"
   };
 
-  const available = projects.filter(hasActiveDownloads);
-  const comingSoon = projects.filter((p) => !hasActiveDownloads(p));
+  const available = projects.filter(isReleasedProject);
+  const comingSoon = projects.filter((p) => !isReleasedProject(p));
   const spotlight =
     available.find((p) => p.spotlight === true) ||
     available.find((p) => p.featured === true) ||
@@ -619,6 +629,35 @@ function renderHomePage(site, projects, lang) {
   const webCatalogHtml = webCatalog
     .map((project) => renderCatalogCard(project, site, lang, "web"))
     .join("\n");
+
+  const desktopGridClass =
+    desktopMobileCatalog.length === 2 || desktopMobileCatalog.length === 4 ? "grid-2" : "grid-3";
+  const desktopShelfHtml =
+    desktopMobileCatalog.length > 0
+      ? `          <div class="catalog-shelf" id="shelfDesktopMobile">
+            <div class="shelf-head">
+              <h3>${escapeHtml(isRu ? "Android и ПК" : "Android & PC")}</h3>
+              <span class="shelf-meta">${escapeHtml(isRu ? "Офлайн-игры · сторы и прямые сборки" : "Offline titles · official stores & direct builds")}</span>
+            </div>
+            <div class="${desktopGridClass}" id="catalogDesktopGrid">
+              ${desktopMobileHtml}
+            </div>
+          </div>`
+      : "";
+
+  const webShelfHtml =
+    webCatalog.length > 0
+      ? `
+          <div class="catalog-shelf" id="shelfWeb">
+            <div class="shelf-head">
+              <h3>${escapeHtml(isRu ? "Браузер (HTML5)" : "Browser (HTML5)")}</h3>
+              <span class="shelf-meta">${escapeHtml(isRu ? "Запуск в один клик без установки" : "Instant play in browser")}</span>
+            </div>
+            <div class="grid-3" id="catalogWebGrid">
+              ${webCatalogHtml}
+            </div>
+          </div>`
+      : "";
 
   const comingSoonHtml = comingSoon
     .map((project) => renderCatalogCard(project, site, lang, "soon"))
@@ -693,25 +732,7 @@ ${renderSpotlightSection(spotlight, site, lang)}
         </div>
 
         <div id="releasesContent">
-          <div class="catalog-shelf" id="shelfDesktopMobile">
-            <div class="shelf-head">
-              <h3>${escapeHtml(isRu ? "Android и ПК" : "Android & PC")}</h3>
-              <span class="shelf-meta">${escapeHtml(isRu ? "Офлайн-игры · сторы и прямые сборки" : "Offline titles · official stores & direct builds")}</span>
-            </div>
-            <div class="grid-3" id="catalogDesktopGrid">
-              ${desktopMobileHtml}
-            </div>
-          </div>
-
-          <div class="catalog-shelf" id="shelfWeb">
-            <div class="shelf-head">
-              <h3>${escapeHtml(isRu ? "Браузер (HTML5)" : "Browser (HTML5)")}</h3>
-              <span class="shelf-meta">${escapeHtml(isRu ? "Запуск в один клик без установки" : "Instant play in browser")}</span>
-            </div>
-            <div class="grid-3" id="catalogWebGrid">
-              ${webCatalogHtml}
-            </div>
-          </div>
+${desktopShelfHtml}${webShelfHtml}
         </div>
       </div>
     </section>${comingSoonSectionHtml}
@@ -768,7 +789,7 @@ function pickRelatedProjects(project, allProjects, limit = 3) {
     return [];
   }
   const candidates = allProjects.filter(
-    (p) => p && p.slug !== project.slug && hasActiveDownloads(p)
+    (p) => p && p.slug !== project.slug && isReleasedProject(p)
   );
   if (candidates.length <= limit) return candidates;
 
@@ -851,7 +872,7 @@ function renderProjectPage(site, project, lang, allProjects = []) {
     (project.privacy && project.privacy.summary && (project.privacy.summary[lang] || project.privacy.summary.ru)) ||
     "";
   const versionText = formatProjectVersion(project.version, lang);
-  const projectsSectionAnchor = hasActiveDownloads(project) ? "#releases" : "#in-dev";
+  const projectsSectionAnchor = isReleasedProject(project) ? "#releases" : "#in-dev";
   const relatedProjects = pickRelatedProjects(project, allProjects, 3);
   const relatedSectionHtml =
     relatedProjects.length > 0
@@ -2045,6 +2066,7 @@ function renderNotFoundPage(site) {
 
 module.exports = {
   hasActiveDownloads,
+  isReleasedProject,
   getPlatformKeys,
   getStatusClass,
   sortActiveStores,

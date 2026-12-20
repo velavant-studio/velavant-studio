@@ -18,6 +18,7 @@ const { validateDist } = require("../scripts/validate");
 const { createStaticServer } = require("../scripts/serve");
 const {
   hasActiveDownloads,
+  isReleasedProject,
   getPlatformKeys,
   getStatusClass,
   sortActiveStores,
@@ -455,32 +456,28 @@ async function runTests() {
       assert.ok(homeRu.body.includes('rel="preload" href="/assets/fonts/pt-serif-700.woff2"'), "Head should preload local PT Serif WOFF2");
       assert.ok(homeRu.body.includes('rel="preload" href="/assets/fonts/alegreya-sans-400.woff2"'), "Head should preload local Alegreya Sans WOFF2");
       assert.ok(!homeRu.body.includes("ambient-grid") && !homeRu.body.includes("hero-emblem-card") && !homeRu.body.includes("eyebrow-star"), "Home must be free of SaaS/AI slop markup");
-      assert.ok(homeRu.body.includes("btn-store-rustore"), "Live Porubezhye RuStore button should render on home page");
+      assert.ok(!homeRu.body.includes("btn-store-rustore"), "In-dev Porubezhye RuStore CTA must stay hidden on home page");
       assert.ok(homeRu.body.includes("btn-store-appgallery") && homeRu.body.includes("https://appgallery.huawei.com/app/C120199129"), "Live Crimson Dossier AppGallery link should render on home page");
       assert.ok(homeRu.body.includes("Скоро: RuStore"), "Spotlight should show compact quiet moderation status line");
       assert.ok(homeRu.body.includes("catalog-media-link"), "Catalog cards should link covers to project pages");
-      assert.ok(homeRu.body.includes('id="shelfDesktopMobile"') && homeRu.body.includes('id="shelfWeb"'), "Home should render split Android/PC and Browser (HTML5) shelves");
-      assert.ok(!homeRu.body.includes('id="comingSoonGrid"'), "Coming Soon section should stay hidden when all 15 titles have live links");
+      assert.ok(homeRu.body.includes('id="shelfDesktopMobile"') && !homeRu.body.includes('id="shelfWeb"'), "Home should render Android/PC release shelf and omit empty Web release shelf");
+      assert.ok(homeRu.body.includes('id="comingSoonGrid"') && homeRu.body.includes("В разработке"), "In Development section should render for the 10 non-4PDA titles");
       assert.ok(homeRu.body.includes('data-platform-filter="all"') && homeRu.body.includes('data-platform-filter="android"') && homeRu.body.includes('data-platform-filter="pc"') && homeRu.body.includes('data-platform-filter="web"'), "Home should render platform filter tabs");
       assert.ok(homeRu.body.includes('data-game-card="trassa-0" data-bucket="spotlight"'), "Trassa-0 should be the featured spotlight release");
-      assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="desktop"'), "Porubezhye should be in Android/PC shelf");
-      assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="desktop"'), "Crimson Dossier should be in Android/PC shelf");
-      assert.ok(homeRu.body.includes('data-game-card="gear-bastion" data-bucket="web"') && homeRu.body.includes("https://velavant.itch.io/gear-bastion"), "Gear Bastion should be in Browser (HTML5) shelf with itch.io link");
-      assert.ok(homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="web"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="web"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="web"') && homeRu.body.includes('data-game-card="rune-blast" data-bucket="web"'), "Playable web titles should render in Browser (HTML5) shelf");
-      assert.ok(homeRu.body.includes("https://velavant.itch.io/rune-blast"), "Rune Board 8x8 itch.io play link should render");
-      assert.ok(homeRu.body.includes("https://velavant.itch.io/over-the-brim") && homeRu.body.includes("https://playgama.ai/play/y6tpwk4wodsoto"), "Over the Brim itch.io and Playgama play links should render");
-      assert.ok(homeRu.body.includes("https://velavant.itch.io/shred-yard") && homeRu.body.includes("https://playgama.ai/play/2d2iglf7lzyt2x"), "Shred Yard itch.io and Playgama play links should render");
-      assert.ok(homeRu.body.includes("https://velavant.itch.io/pickup-point-rush") && homeRu.body.includes("https://playgama.ai/play/3wu35j5j3urhi5"), "Pickup Point Rush itch.io and Playgama play links should render");
-      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
+      assert.ok(homeRu.body.includes('data-game-card="crimson-dossier" data-bucket="desktop"') && homeRu.body.includes('data-game-card="prismforge" data-bucket="desktop"') && homeRu.body.includes('data-game-card="proba-999" data-bucket="desktop"') && homeRu.body.includes('data-game-card="shlyuz-7" data-bucket="desktop"'), "Released 4PDA titles should be in Android/PC release shelf");
+      assert.equal((homeRu.body.match(/data-bucket="desktop"/g) || []).length, 4, "Exactly 4 non-spotlight games should be in release shelf");
+      assert.equal((homeRu.body.match(/data-bucket="soon"/g) || []).length, 10, "Exactly 10 games should be in In Development section");
+      assert.ok(homeRu.body.includes('data-game-card="porubezhye" data-bucket="soon"') && homeRu.body.includes('data-game-card="chasovoy-lar" data-bucket="soon"'), "Porubezhye and Clockwork Vault should be in In Development section");
+      assert.ok(homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"') && homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="soon"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="soon"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="soon"') && homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"'), "Web titles should be in In Development section");
+      assert.ok(!homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"), "In-dev Porubezhye APK CTA must not appear on home page");
+      assert.ok(!homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"), "In-dev Chasovoy Lar APK CTA must not appear on home page");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
-      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Prismforge.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip"));
       assert.ok(homeRu.body.includes("Трасса-0") && homeRu.body.includes("Лучелом"));
-      assert.ok(homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore link should be rendered");
       // Verify AppGallery comes before direct APK on Trassa-0 spotlight (Primary CTA priority)
       assert.ok(
         homeRu.body.indexOf("https://appgallery.huawei.com/app/C120284811") <
@@ -494,12 +491,12 @@ async function runTests() {
       assert.ok(homeEn.body.includes("Crimson Dossier"));
       assert.ok(homeEn.body.includes("Clockwork Vault"));
       assert.ok(homeEn.body.includes('data-platform-filter="all"') && homeEn.body.includes('data-platform-filter="pc"') && homeEn.body.includes("Android &amp; PC"), "EN home should render platform filter tabs and Android & PC shelf");
+      assert.ok(homeEn.body.includes("In Development") && homeEn.body.includes('id="comingSoonGrid"'), "EN home should render In Development section");
       assert.ok(homeEn.body.includes("/assets/projects/porubezhye/cover_en.webp") && homeEn.body.includes("/assets/projects/prismforge/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
-      assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"));
+      assert.ok(!homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "In-dev Porubezhye store button must stay off EN home page");
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("Coming soon: RuStore"));
       assert.ok(homeEn.body.includes("Download APK (Android, ~67 MB)"));
-      assert.ok(homeEn.body.includes("APK · 92 MB"));
       assert.ok(homeEn.body.includes("APK · 72 MB"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
       assert.ok(homeEn.body.includes("APK · 56 MB"));
@@ -548,7 +545,7 @@ async function runTests() {
 
       const promoCat = await httpGet(port, "/promo/catalog.json");
       assert.equal(promoCat.status, 200);
-      assert.ok(JSON.parse(promoCat.body).games.length >= 14, "serve.js should serve promo/catalog.json");
+      assert.equal(JSON.parse(promoCat.body).games.length, 5, "serve.js should serve promo/catalog.json with 5 released games");
 
       const clProjEn = await httpGet(port, "/en/projects/chasovoy-lar/");
       assert.equal(clProjEn.status, 200);
@@ -767,6 +764,9 @@ async function runTests() {
     assert.equal(hasActiveDownloads({ stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), true);
     assert.equal(hasActiveDownloads({ stores: [{ available: true, url: "javascript:alert(1)" }] }), false);
     assert.equal(hasActiveDownloads({ stores: [{ available: false, url: "https://velavant.ru/a.apk" }] }), false);
+    assert.equal(isReleasedProject({ status: "released", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), true);
+    assert.equal(isReleasedProject({ status: "in_dev", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), false);
+    assert.equal(isReleasedProject({ status: "released", stores: [] }), false);
     assert.equal(getStatusClass({ status: "released", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), "status-released");
     assert.equal(getStatusClass({ status: "in_dev", stores: [{ available: true, url: "https://velavant.ru/a.apk" }] }), "status-rc");
     assert.equal(getStatusClass({ status: "released", stores: [] }), "status-indev");
@@ -832,12 +832,12 @@ async function runTests() {
     }
   });
 
-  test("conversion upgrades: 15/8 counters, footer Telegram, related games, JSON-LD, and promo catalog", () => {
+  test("conversion upgrades: 5/10 counters, footer Telegram, related games, JSON-LD, and promo catalog", () => {
     const projects = readJsonFile(path.join(ROOT_DIR, "data", "projects.json"));
     const trassa = projects.find((p) => p.slug === "trassa-0");
     const relatedForTrassa = pickRelatedProjects(trassa, projects, 3);
     assert.equal(relatedForTrassa.length, 3, "Should pick 3 related games");
-    assert.ok(relatedForTrassa.every((p) => p.slug !== "trassa-0"), "Related games must exclude current game");
+    assert.ok(relatedForTrassa.every((p) => p.slug !== "trassa-0" && p.status === "released"), "Related games must exclude current game and only include released titles");
 
     const homeRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8");
     const homeEn = fs.readFileSync(path.join(ROOT_DIR, "dist", "en", "index.html"), "utf8");
@@ -847,10 +847,10 @@ async function runTests() {
     const projEn = fs.readFileSync(path.join(ROOT_DIR, "dist", "en", "projects", "trassa-0", "index.html"), "utf8");
     const soonProjRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "projects", "gear-bastion", "index.html"), "utf8");
 
-    assert.ok(homeRu.includes("15 игр для Android, ПК и браузера") && homeRu.includes("восемь веб-игр"), "RU home should reflect 15 games and 8 web titles");
-    assert.ok(homeEn.includes("15 Games for Android, PC &amp; Web") && homeEn.includes("eight browser titles"), "EN home should reflect 15 games and 8 web titles");
-    assert.ok(pressRu.includes("Каталог (15 проектов)") && pressRu.includes("ещё 8 выходят"), "RU press page should reflect 15/8 counts");
-    assert.ok(pressEn.includes("Catalog (15 Titles)") && pressEn.includes("eight instant browser titles"), "EN press page should reflect 15/8 counts");
+    assert.ok(homeRu.includes("5 релизов и 10 игр в разработке") && homeRu.includes("В разработке"), "RU home should reflect 5 releases and 10 in-dev titles");
+    assert.ok(homeEn.includes("5 Releases &amp; 10 Games in Development") && homeEn.includes("In Development"), "EN home should reflect 5 releases and 10 in-dev titles");
+    assert.ok(pressRu.includes("Каталог (15 проектов)") && pressRu.includes("5 проектов вышли в релиз"), "RU press page should reflect 5 released / 10 in-dev split");
+    assert.ok(pressEn.includes("Catalog (15 Titles)") && pressEn.includes("Five titles are released"), "EN press page should reflect 5 released / 10 in-dev split");
     assert.ok(!homeRu.includes("12 игр для Android"), "RU home must not contain stale 12-game counter");
     assert.ok(!homeEn.includes("12 Games for Android"), "EN home must not contain stale 12-game counter");
 
@@ -882,7 +882,7 @@ async function runTests() {
     const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
     const gbSchemas = extractJsonLd(soonProjRu);
     assert.equal(gbSchemas.length, 1);
-    assert.equal(gbSchemas[0].offers.availability, "https://schema.org/InStock");
+    assert.equal(gbSchemas[0].offers, undefined, "In-dev title must not emit InStock Offer");
     assert.ok(gbSchemas[0].sameAs.includes("https://velavant.itch.io/gear-bastion"));
 
     const mockSoonSchema = buildVideoGameJsonLd(site, { ...trassa, stores: [] }, "ru", site.brandAssets.ogImage);
@@ -891,7 +891,12 @@ async function runTests() {
     const catalog = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "dist", "promo", "catalog.json"), "utf8"));
     assert.equal(catalog.schemaVersion, 1);
     assert.equal(catalog.gamesCount, catalog.games.length);
-    assert.equal(catalog.games.length, 15, "Promo catalog should include all 15 available games");
+    assert.equal(catalog.games.length, 5, "Promo catalog should include only the 5 released games");
+    assert.deepEqual(
+      catalog.games.map((g) => g.slug),
+      ["crimson-dossier", "trassa-0", "prismforge", "proba-999", "shlyuz-7"],
+      "Promo catalog should contain strictly the 5 released 4PDA games"
+    );
     assert.ok(catalog.games.some((g) => g.slug === "trassa-0" && g.spotlight === true));
     const probaEntry = catalog.games.find((g) => g.slug === "proba-999");
     const shlyuzEntry = catalog.games.find((g) => g.slug === "shlyuz-7");

@@ -15,6 +15,7 @@ const {
 const { renderLayout } = require("../src/templates/layout");
 const {
   hasActiveDownloads,
+  isReleasedProject,
   renderHomePage,
   renderProjectPage,
   renderPrivacyIndexPage,
@@ -117,7 +118,7 @@ function buildVideoGameJsonLd(site, project, lang, defaultOgImage) {
       url: site.baseUrl
     }
   };
-  if (hasActiveDownloads(project) && activeStoreUrls.length > 0) {
+  if (isReleasedProject(project) && activeStoreUrls.length > 0) {
     data.offers = {
       "@type": "Offer",
       price: "0",
@@ -137,7 +138,7 @@ function buildVideoGameJsonLd(site, project, lang, defaultOgImage) {
 
 function buildPromoCatalog(site, projects) {
   const games = projects
-    .filter(hasActiveDownloads)
+    .filter(isReleasedProject)
     .map((p) => {
       const stores = {};
       for (const st of p.stores || []) {
@@ -309,7 +310,7 @@ function buildSite(options = {}) {
         altRuPath: `/projects/${project.slug}/`,
         altEnPath: `/en/projects/${project.slug}/`,
         ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${loc.fullTitle || loc.title} · ${site.brand}`),
-        activeNav: hasActiveDownloads(project) ? "games" : "indev",
+        activeNav: isReleasedProject(project) ? "games" : "indev",
         structuredData: buildVideoGameJsonLd(site, project, lang, defaultOgImage),
         bodyHtml: renderProjectPage(site, project, lang, projects)
       });

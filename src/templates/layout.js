@@ -38,6 +38,7 @@ function renderLayout({
   const t = site.i18n[lang] || site.i18n.ru;
   const homeUrl = prefixPath(lang, "/");
   const releasesUrl = `${homeUrl}#releases`;
+  const inDevUrl = `${homeUrl}#in-dev`;
   const studioUrl = `${homeUrl}#studio`;
   const supportUrl = prefixPath(lang, "/support/");
   const pressUrl = prefixPath(lang, "/press/");
@@ -62,6 +63,7 @@ function renderLayout({
 
   const navItems = [
     { id: "games", href: releasesUrl, label: t.nav.games },
+    { id: "indev", href: inDevUrl, label: t.nav.inDev },
     { id: "studio", href: studioUrl, label: t.nav.studio },
     { id: "support", href: supportUrl, label: t.nav.support },
     { id: "press", href: pressUrl, label: t.nav.press },
@@ -71,7 +73,7 @@ function renderLayout({
   const renderNavLinks = () =>
     navItems
       .map((item) => {
-        const isCurrent = activeNav === item.id || (item.id === "games" && activeNav === "indev");
+        const isCurrent = activeNav === item.id;
         const current = isCurrent ? ' aria-current="page"' : "";
         return `<a href="${escapeHtml(sanitizeUrl(item.href))}"${current}>${escapeHtml(item.label)}</a>`;
       })
