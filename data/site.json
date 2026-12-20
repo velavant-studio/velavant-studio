@@ -70,9 +70,9 @@
       },
       "hero": {
         "eyebrow": "Студия Velavant · 6 релизов и 9 игр в разработке",
-        "titleMain": "Одиночные игры",
-        "titleAccent": "ручной сборки.",
-        "lead": "Делаем законченные игры для Android, Windows и браузера: ведём дружину сквозь Навь, прорываемся на бронеконвое, расследуем дела 1928 года и держим ночную вахту на орбите. Полные версии без платных побед и таймеров энергии.",
+        "titleMain": "Одиночные",
+        "titleAccent": "инди-игры.",
+        "lead": "Одиночные игры для Android и ПК без доната, таймеров энергии и привязки к сети. Здесь собраны официальные сборки, ссылки на сторы и проекты в разработке.",
         "ctaPrimary": "Выбрать игру",
         "ctaSecondary": "Написать нам",
         "trust": [
@@ -294,9 +294,9 @@
       },
       "hero": {
         "eyebrow": "Velavant Studio · 6 Releases & 9 Games in Development",
-        "titleMain": "Handcrafted",
-        "titleAccent": "single-player games.",
-        "lead": "We build complete single-player games for Android, Windows, and web browsers: from Slavic hex tactics and dieselpunk convoy action to 1928 noir cases and an orbital dispatch shift. Full versions with no paid shortcuts or stamina timers.",
+        "titleMain": "Single-player",
+        "titleAccent": "indie games.",
+        "lead": "Single-player games for Android and PC with no pay-to-win, stamina timers, or forced logins. Official builds, store links, and works in progress.",
         "ctaPrimary": "Browse Games",
         "ctaSecondary": "Contact Us",
         "trust": [
