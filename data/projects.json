@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.1.1",
+    "version": "1.1.4",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -21,72 +21,72 @@
           "src": "/assets/projects/porubezhye/02_battle.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: пошаговый 3D-бой дружины против нечисти на гексах 8×10",
-            "en": "Porubezhye: turn-based 3D combat on an 8×10 hex battlefield"
+            "ru": "Порубежье: пошаговый 3D-бой дружины против нечисти с приметой ×1,5 и золотыми клетками подхода",
+            "en": "Porubezhye: turn-based 3D hex battle showing a folklore weakness multiplier and golden flank tiles"
           },
           "caption": {
-            "ru": "Тактический 3D-бой на гексах 8×10",
-            "en": "Tactical 3D 8×10 hex combat"
+            "ru": "Позиционный 3D-бой: приметы ×1,5 и заход с фланга",
+            "en": "Tactical 3D hex combat: folklore omens and flanking"
           }
         },
         {
           "src": "/assets/projects/porubezhye/03_map.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: карта кампании Акта I со стоянками, дорогами и врагами",
-            "en": "Porubezhye: Act I campaign map with routes and landmarks"
+            "ru": "Порубежье: карта похода Акта I со стоянками, дорогами и целями главы",
+            "en": "Porubezhye: Act I campaign map with roads, landmarks, and chapter objectives"
           },
           "caption": {
-            "ru": "Карта похода Акта I: Долина, Топи, Чёрный бор",
-            "en": "Act I campaign map across frontier biomes"
+            "ru": "Карта похода: дороги, стоянки и выбор пути",
+            "en": "Campaign map: frontier roads, landmarks, and route choices"
           }
         },
         {
           "src": "/assets/projects/porubezhye/04_ostrog.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: панорамная 2.5D-диорама Острога с постройками и гарнизоном",
-            "en": "Porubezhye: panoramic 2.5D Ostrog fortress diorama"
+            "ru": "Порубежье: панорамная диорама Острога с наймом дружины и постройками",
+            "en": "Porubezhye: panoramic Ostrog fortress diorama with recruitment and upgrades"
           },
           "caption": {
-            "ru": "Острог: укрепления, кузня, капище и гарнизон",
-            "en": "Ostrog fortress management diorama"
-          }
-        },
-        {
-          "src": "/assets/projects/porubezhye/05_skills.webp",
-          "aspect": "portrait",
-          "alt": {
-            "ru": "Порубежье: Колесо умений воеводы с 11 школами развития",
-            "en": "Porubezhye: Hero Skill Wheel with 11 schools"
-          },
-          "caption": {
-            "ru": "Колесо умений: 11 школ и 13 чар двух кругов",
-            "en": "Skill Wheel: 11 schools and 13 spells"
-          }
-        },
-        {
-          "src": "/assets/projects/porubezhye/06_bestiary.webp",
-          "aspect": "portrait",
-          "alt": {
-            "ru": "Порубежье: иллюстрированный Бестиарий существ и примет нечисти",
-            "en": "Porubezhye: illustrated Bestiary and Slavic folklore omens"
-          },
-          "caption": {
-            "ru": "Былины и Бестиарий: 24 отряда и 12 примет",
-            "en": "Lore & Bestiary: 24 units and 12 omens"
+            "ru": "Острог: укрепления, кузня, обряды и дружина",
+            "en": "Ostrog fortress: fortifications, forge, rites, and warband"
           }
         },
         {
           "src": "/assets/projects/porubezhye/01_menu.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: главное меню с живой заставкой Марены",
-            "en": "Porubezhye: main menu featuring animated Marena backdrop"
+            "ru": "Порубежье: главное меню с живой 2.5D-диорамой Марены и Острога",
+            "en": "Porubezhye: main menu featuring the animated 2.5D Marena diorama"
           },
           "caption": {
-            "ru": "Главное меню и дух вечной зимы Марены",
-            "en": "Main menu and Marena's eternal winter"
+            "ru": "Главное меню и 2.5D-диорама стужи Марены",
+            "en": "Main menu and Marena's living 2.5D winter diorama"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/05_skills.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье: Колесо умений воеводы Долослава и путь к Слову Перуна",
+            "en": "Porubezhye: Voivode Doloslav's Skill Wheel and path to the Word of Perun"
+          },
+          "caption": {
+            "ru": "Колесо умений воеводы и ветви развития",
+            "en": "Voivode Skill Wheel and progression paths"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/06_bestiary.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье: пергаментные Предания, Бестиарий и приметы нечисти",
+            "en": "Porubezhye: parchment Folklore Lore, Bestiary, and omens"
+          },
+          "caption": {
+            "ru": "Предания, Бестиарий и приметы нечисти",
+            "en": "Folklore chronicles, Bestiary, and creature omens"
           }
         }
       ]
@@ -114,8 +114,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~92 МБ)",
-          "en": "Download APK (Android, ~92 MB)"
+          "ru": "Скачать APK (Android, ~94 МБ)",
+          "en": "Download APK (Android, ~94 MB)"
         }
       },
       {
@@ -125,8 +125,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~103 МБ)",
-          "en": "Download for PC (Windows, ~103 MB)"
+          "ru": "Скачать для ПК (Windows, ~105 МБ)",
+          "en": "Download for PC (Windows, ~105 MB)"
         }
       },
       {
@@ -245,45 +245,45 @@
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "Релиз · Android / ПК",
+      "statusLabel": "Релиз v1.1.4 · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
-      "shortDesc": "На границе живых и Нави встал ледяной туман Марены. Отстройте Острог, соберите дружину и выучите 12 примет нечисти, прежде чем вывести воинов на гексовое поле 8×10. Пять глав одиночной кампании без интернета.",
+      "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и доната.",
       "longDesc": [
-        "Отстройте Острог, выведите дружину воеводы Долослава на гексы 8×10, раскройте 12 примет нечисти и подберите обереги под каждого врага. В бою костры сдерживают ледяную Мглу Нави, каждый удар порождений леса и болот виден заранее, а слабые места открываются прямо в ходе схватки.",
-        "Ставьте тын и вежи, куйте клинки, развивайте воеводу в Колесе умений и ведите ратников и богатырей сквозь пять глав одиночной кампании. Вся графика держится традиций русской книжной иллюстрации, управление рассчитано на одну руку в портрете, а игра работает полностью офлайн без рекламы и доната."
+        "Делал «Порубежье» для тех, кто скучает по вдумчивым пошаговым боям без таймеров, энергии и сундуков. На карте похода ты выбираешь дорогу, разбираешь моральные развилки и тянешь Острог, а в бою всё решает позиция: костры греют своих и обжигают врага при отбросе, тонкий лёд трещит под ногами, а сильные удары нечисти видны заранее.",
+        "Главная фишка - «Ведание нечисти». Упырей, волколаков, навок и колдунов не нужно закликивать в лоб: прямо по ходу схваток ты раскрываешь их приметы, подбираешь обереги и заходишь с нужной стороны. Вся графика нарисована в книжной манере под старые русские сказки, а сюжетный Акт I полностью озвучен на русском."
       ],
       "tags": [
-        "Гексовая тактика 8×10",
-        "5 глав кампании",
+        "Пошаговая тактика",
+        "Славянский фольклор",
         "Офлайн",
-        "Одной рукой"
+        "Под одну руку"
       ],
-      "storesNote": "Доступно в RuStore, на itch.io и как официальные сборки v1.1.1 (Android APK ~92 МБ и ПК Windows) с GitHub Releases · Публикация в Huawei AppGallery и VK Play в процессе",
-      "coverAlt": "Порубежье: пошаговая славянская тактика в стиле тёмного фэнтези",
+      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, APK ~94 МБ) и ПК (Windows, itch.io) · Huawei AppGallery и VK Play на проверке",
+      "coverAlt": "Порубежье: воевода Долослав и хозяйка стужи Марена на фоне заснеженного Острога",
       "features": [
         {
-          "title": "Тактические битвы на гексах 8×10",
-          "text": "Пошаговый 3D-бой с динамической шкалой инициативы, кострами, видными заранее ударами нечисти, ответными выпадами и книгой примет «Ведание нечисти» (12 обетов и оберегов)."
+          "title": "Позиционный бой и костры",
+          "text": "Выбирай, с какой стороны зайти на врага, сталкивай нечисть «Проломом» в костёр или на тонкий лёд и подстраивай строй под удары, которые враг показывает заранее."
         },
         {
-          "title": "24 отряда в книжной графике",
-          "text": "12 воинов дружины (от Ратников и Лучников до Витязей, Кудесников и Святогоров) и 12 порождений Нави, Леса и Воды."
+          "title": "Ведание нечисти вместо лобового кликера",
+          "text": "У каждого порождения Нави, леса и болот есть свои приметы и слабости. Находи их в походе, ставь обереги в Остроге и бей в уязвимое место."
         },
         {
-          "title": "Колесо умений и 11 школ",
-          "text": "Развивайте воеводу в 11 школах, открывайте «Слово Перуна» и применяйте 13 чар двух кругов."
+          "title": "Острог, дружина и Колесо умений",
+          "text": "Укрепляй тын и вежи, куй снаряжение, собирай войско от простых ратников до витязей и святогоров и веди воеводу по Колесу умений и чар."
         },
         {
-          "title": "Панорамная диорама Острога",
-          "text": "Ставьте тын и вежи от осад, куйте оружие в кузне, проводите обряды в Капище и перестраивайте дружину между походами."
+          "title": "Живой сюжетный Акт I с русской озвучкой",
+          "text": "Мрачная история о воеводе Долославе, его отце Вышате и нарушенном древнем Ряде у Калинова моста - с выбором, который меняет концовку и разговоры у костра."
         },
         {
-          "title": "Акт I с озвучкой (Пролог + 5 глав)",
-          "text": "Ночной пролог «Купальский брод» с летописью, 229 озвученных реплик, моральные развилки и итоговый «Свиток деяний»."
+          "title": "Книжная графика и игра одной рукой",
+          "text": "Тушевая штриховка в духе старой русской иллюстрации, живая 2.5D-диорама Марены на главном экране и вертикальный интерфейс под большой палец."
         },
         {
-          "title": "Вольная карта и Ратный двор",
-          "text": "Процедурные походы с «Походом недели» и 3 классами героя, а также Вольный бой и 10 тактических загадок старца Ведагора."
+          "title": "Вольная карта и быстрый «Набег»",
+          "text": "Когда хочется просто повоевать без сюжета - есть случайные походы, «Поход недели» и короткие схватки на несколько минут."
         }
       ],
       "systemRequirements": [
@@ -312,45 +312,45 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "Released · Android / PC",
-      "genre": "Turn-Based Slavic Tactics · Offline",
-      "shortDesc": "Marena's icy fog has crossed the river. Rebuild the timber Keep, muster your warband, and learn 12 folklore omens before stepping onto the 8×10 hex field. Five chapters of offline single-player tactics.",
+      "statusLabel": "Release v1.1.4 · Android / PC",
+      "genre": "Turn-based Slavic Tactics · Offline",
+      "shortDesc": "An old-school turn-based hex tactics game steeped in dark Slavic folklore and built for one-handed portrait play. Rebuild your frontier fortress, raise a warband, and exploit folklore omens instead of brute-forcing fights. Completely offline, with no ads or paywalls.",
       "longDesc": [
-        "Rebuild the timber Ostrog, lead Voivode Doloslav's druzhina onto the 8×10 hex battlefield, uncover 12 folklore omens, and craft charms tailored to each foe. Campfires hold back Marena's frost mist, enemy strikes are telegraphed in advance, and exploiting weaknesses turns the tide without costing a turn.",
-        "Raise palisades and watchtowers, forge blades, shape your hero across the 11-school Skill Wheel, and command warriors and bogatyrs through five single-player chapters. Hand-drawn in the tradition of Slavic book illustration, built for one-handed portrait play completely offline with zero ads or microtransactions."
+        "Porubezhye is built for players who miss thoughtful turn-based strategy without timers, energy bars, or cash shops. Across the campaign map you pick routes, face tough frontier choices, and grow your wooden Ostrog, while combat rewards positioning: bonfires bolster morale and scorch pushed enemies, thin ice cracks underfoot, and enemy heavy strikes telegraph ahead of time.",
+        "Instead of mindless stat trading, you study the folklore weaknesses of ghouls, werewolves, water spirits, and bog sorcerers, then bring the right charms and flanking angles into battle. Hand-inked storybook art inspired by classic Russian book illustration, full Russian voice acting for Act I, and crisp one-hand controls on phone or PC."
       ],
       "tags": [
-        "8×10 Hex Tactics",
-        "5-Chapter Campaign",
+        "Hex Tactics",
+        "Slavic Folklore",
         "Offline",
         "One-Hand Play"
       ],
-      "storesNote": "Available on RuStore, itch.io, and as official v1.1.1 builds (Android APK ~92 MB & Windows PC) via GitHub Releases · Huawei AppGallery & VK Play releases in progress",
-      "coverAlt": "Porubezhye: dark Slavic folklore turn-based tactical RPG",
+      "storesNote": "Free with no ads or IAP · Android (RuStore, direct APK ~94 MB) and PC (Windows, itch.io) · Huawei AppGallery and VK Play in review",
+      "coverAlt": "Porubezhye: Voivode Doloslav and frost spirit Marena before the snowbound timber Ostrog",
       "features": [
         {
-          "title": "Tactical 8×10 Hex Battles",
-          "text": "Turn-based 3D skirmishes with an initiative timeline, campfires, telegraphed enemy strikes, counterattacks, and the 12-omen Folklore system."
+          "title": "Positional Hex Combat & Bonfires",
+          "text": "Pick flanking angles, shove foes into bonfires or onto cracking ice, and adjust your formation around telegraphed enemy strikes."
         },
         {
-          "title": "24 Animated 2.5D Units",
-          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with hand-drawn combat stances."
+          "title": "Folklore Omens Over Brute Force",
+          "text": "Every creature of Nav, forest, and marsh carries its own weakness. Uncover omens during expeditions, equip charms in the Ostrog, and strike where it hurts."
         },
         {
-          "title": "Skill Wheel & 11 Schools",
-          "text": "Shape your voivode across 11 skill schools, unlock the Word of Perun, and cast 13 spells from two magic circles."
+          "title": "Ostrog Keep, Warband & Skill Wheel",
+          "text": "Fortify palisades and watchtowers, forge gear, muster troops from levies to knights and bogatyrs, and shape your voivode on the Skill Wheel."
         },
         {
-          "title": "Panoramic Ostrog Fortress",
-          "text": "Raise palisades and watchtowers against sieges, forge weapons, hold sanctuary rites, and drill your garrison."
+          "title": "Voiced Act I Story Campaign",
+          "text": "A dark tale of Voivode Doloslav, his father Vyshata, and a broken ancient pact at Kalinov Bridge - with choices that reshape endings and campfire talks."
         },
         {
-          "title": "Act I Story Campaign",
-          "text": "Night prologue plus 5 chapters, 229 Russian-voiced dialogue lines, branching moral choices, and a final Chronicle of Deeds."
+          "title": "Storybook Ink Art & One-Hand UI",
+          "text": "Hand-inked linework rooted in classic Russian illustration, a living 2.5D Marena diorama on the title screen, and thumb-friendly portrait controls."
         },
         {
-          "title": "Free Map & Proving Grounds",
-          "text": "Procedural campaigns with weekly runs and 3 hero classes, plus Quick Skirmish and 10 tactical puzzles by Elder Vedagor."
+          "title": "Free Map & Quick Skirmish",
+          "text": "When you just want a fast tactical battle without the campaign, jump into procedural expeditions, the weekly run, or short raid skirmishes."
         }
       ],
       "systemRequirements": [
@@ -3629,7 +3629,7 @@
     "flagship": false,
     "order": 12,
     "packageId": "web.velavant.pickup_rush",
-    "version": "1.1.1",
+    "version": "1.1.4",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
