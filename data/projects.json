@@ -21,12 +21,12 @@
           "src": "/assets/projects/porubezhye/02_battle.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: пошаговый 3D-бой дружины против нечисти с приметой ×1,5 и золотыми клетками подхода",
-            "en": "Porubezhye: turn-based 3D hex battle showing a folklore weakness multiplier and golden flank tiles"
+            "ru": "Порубежье: пошаговый гекс-бой дружины против нечисти с приметой ×1,5 и золотыми клетками подхода",
+            "en": "Porubezhye: turn-based hex battle showing a folklore weakness multiplier and golden flank tiles"
           },
           "caption": {
-            "ru": "Позиционный 3D-бой: приметы ×1,5 и заход с фланга",
-            "en": "Tactical 3D hex combat: folklore omens and flanking"
+            "ru": "Позиционный гекс-бой: приметы ×1,5 и заход с фланга",
+            "en": "Tactical hex combat: folklore omens and flanking"
           }
         },
         {
@@ -250,7 +250,7 @@
       "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и доната.",
       "longDesc": [
         "Делал «Порубежье» для тех, кто скучает по вдумчивым пошаговым боям без таймеров, энергии и сундуков. На карте похода ты выбираешь дорогу, разбираешь моральные развилки и тянешь Острог, а в бою всё решает позиция: костры греют своих и обжигают врага при отбросе, тонкий лёд трещит под ногами, а сильные удары нечисти видны заранее.",
-        "Главная фишка - «Ведание нечисти». Упырей, волколаков, навок и колдунов не нужно закликивать в лоб: прямо по ходу схваток ты раскрываешь их приметы, подбираешь обереги и заходишь с нужной стороны. Вся графика нарисована в книжной манере под старые русские сказки, а сюжетный Акт I полностью озвучен на русском."
+        "Главная фишка - «Ведание нечисти». Упырей, волколаков, навок и колдунов не нужно закликивать в лоб: прямо по ходу схваток ты раскрываешь их приметы, подбираешь обереги и заходишь с нужной стороны. Вся графика выдержана в книжной манере под старые русские сказки, а сюжетный Акт I полностью озвучен на русском."
       ],
       "tags": [
         "Пошаговая тактика",
@@ -317,7 +317,7 @@
       "shortDesc": "An old-school turn-based hex tactics game steeped in dark Slavic folklore and built for one-handed portrait play. Rebuild your frontier fortress, raise a warband, and exploit folklore omens instead of brute-forcing fights. Completely offline, with no ads or paywalls.",
       "longDesc": [
         "Porubezhye is built for players who miss thoughtful turn-based strategy without timers, energy bars, or cash shops. Across the campaign map you pick routes, face tough frontier choices, and grow your wooden Ostrog, while combat rewards positioning: bonfires bolster morale and scorch pushed enemies, thin ice cracks underfoot, and enemy heavy strikes telegraph ahead of time.",
-        "Instead of mindless stat trading, you study the folklore weaknesses of ghouls, werewolves, water spirits, and bog sorcerers, then bring the right charms and flanking angles into battle. Hand-inked storybook art inspired by classic Russian book illustration, full Russian voice acting for Act I, and crisp one-hand controls on phone or PC."
+        "Instead of mindless stat trading, you study the folklore weaknesses of ghouls, werewolves, water spirits, and bog sorcerers, then bring the right charms and flanking angles into battle. Storybook ink-style art inspired by classic Russian book illustration, full Russian voice acting for Act I, and crisp one-hand controls on phone or PC."
       ],
       "tags": [
         "Hex Tactics",
@@ -345,8 +345,8 @@
           "text": "A dark tale of Voivode Doloslav, his father Vyshata, and a broken ancient pact at Kalinov Bridge - with choices that reshape endings and campfire talks."
         },
         {
-          "title": "Storybook Ink Art & One-Hand UI",
-          "text": "Hand-inked linework rooted in classic Russian illustration, a living 2.5D Marena diorama on the title screen, and thumb-friendly portrait controls."
+          "title": "Storybook Ink-Style Art & One-Hand UI",
+          "text": "Ink-style illustration rooted in classic Russian storybook art, a living 2.5D Marena diorama on the title screen, and thumb-friendly portrait controls."
         },
         {
           "title": "Free Map & Quick Skirmish",
