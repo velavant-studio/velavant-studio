@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -81,12 +81,12 @@
           "src": "/assets/projects/porubezhye/06_bestiary.webp",
           "aspect": "portrait",
           "alt": {
-            "ru": "Порубежье: пергаментные Предания, Бестиарий и приметы нечисти",
-            "en": "Porubezhye: parchment Folklore Lore, Bestiary, and omens"
+            "ru": "Порубежье: Бестиарий и былины - карточка упыря с 2.5D-просмотром, свойствами и советом воеводы",
+            "en": "Porubezhye: Bestiary and Folklore - Ghoul entry with 2.5D viewer, traits, and voivode's note"
           },
           "caption": {
-            "ru": "Предания, Бестиарий и приметы нечисти",
-            "en": "Folklore chronicles, Bestiary, and creature omens"
+            "ru": "Бестиарий и былины: существа, приметы и предания",
+            "en": "Bestiary and folklore: creatures, omens, and chronicles"
           }
         }
       ]
@@ -114,8 +114,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~94 МБ)",
-          "en": "Download APK (Android, ~94 MB)"
+          "ru": "Скачать APK (Android, ~96 МБ)",
+          "en": "Download APK (Android, ~96 MB)"
         }
       },
       {
@@ -125,8 +125,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~105 МБ)",
-          "en": "Download for PC (Windows, ~105 MB)"
+          "ru": "Скачать для ПК (Windows, ~106 МБ)",
+          "en": "Download for PC (Windows, ~106 MB)"
         }
       },
       {
@@ -245,7 +245,7 @@
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "Релиз v1.1.4 · Android / ПК",
+      "statusLabel": "Релиз v1.1.5 · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
       "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и доната.",
       "longDesc": [
@@ -258,7 +258,7 @@
         "Офлайн",
         "Под одну руку"
       ],
-      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, APK ~94 МБ) и ПК (Windows, itch.io) · Huawei AppGallery и VK Play на проверке",
+      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, APK ~96 МБ) и ПК (Windows, itch.io) · Huawei AppGallery и VK Play на проверке",
       "coverAlt": "Порубежье: воевода Долослав и хозяйка стужи Марена на фоне заснеженного Острога",
       "features": [
         {
@@ -312,7 +312,7 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "Release v1.1.4 · Android / PC",
+      "statusLabel": "Release v1.1.5 · Android / PC",
       "genre": "Turn-based Slavic Tactics · Offline",
       "shortDesc": "An old-school turn-based hex tactics game steeped in dark Slavic folklore and built for one-handed portrait play. Rebuild your frontier fortress, raise a warband, and exploit folklore omens instead of brute-forcing fights. Completely offline, with no ads or paywalls.",
       "longDesc": [
@@ -325,7 +325,7 @@
         "Offline",
         "One-Hand Play"
       ],
-      "storesNote": "Free with no ads or IAP · Android (RuStore, direct APK ~94 MB) and PC (Windows, itch.io) · Huawei AppGallery and VK Play in review",
+      "storesNote": "Free with no ads or IAP · Android (RuStore, direct APK ~96 MB) and PC (Windows, itch.io) · Huawei AppGallery and VK Play in review",
       "coverAlt": "Porubezhye: Voivode Doloslav and frost spirit Marena before the snowbound timber Ostrog",
       "features": [
         {
