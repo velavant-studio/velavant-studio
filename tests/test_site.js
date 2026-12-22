@@ -449,7 +449,7 @@ async function runTests() {
       const homeRu = await httpGet(port, "/");
       assert.equal(homeRu.status, 200);
       assert.ok(homeRu.body.includes("Порубежье"));
-      assert.ok(homeRu.body.includes("Crimson Dossier"));
+      assert.ok(homeRu.body.includes("Багровое досье"));
       assert.ok(homeRu.body.includes("Часовой Ларь"));
       assert.ok(!homeRu.body.includes('data-game-card="subterra"'), "Subterra should stay hidden while in rework");
       assert.ok(homeRu.body.includes("velavant_mark_flat.svg"), "Header should use matte flat SVG mark");
@@ -496,7 +496,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore CTA should render on EN spotlight");
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("APK · 67 MB"));
-      assert.ok(homeEn.body.includes("APK · 72 MB"));
+      assert.ok(homeEn.body.includes("APK · 74 MB"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
       assert.ok(homeEn.body.includes("APK · 56 MB"));
 
