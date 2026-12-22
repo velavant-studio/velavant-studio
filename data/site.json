@@ -46,7 +46,7 @@
       "htmlLang": "ru",
       "locale": "ru_RU",
       "siteTitle": "Velavant · Независимая студия разработки игр и приложений",
-      "siteDescription": "Официальный сайт независимой студии Velavant: 6 релизов для Android и ПК (Порубежье, Трасса-0, Багровое досье, Лучелом, Проба 999, Ночной шлюз-7) и 9 игр в разработке.",
+      "siteDescription": "Официальный сайт независимой студии Velavant: 7 релизов для Android и ПК (Порубежье, Багровое досье, Часовой Ларь, Трасса-0, Лучелом, Проба 999, Ночной шлюз-7) и 8 игр в разработке.",
       "skipToContent": "Перейти к содержанию",
       "nav": {
         "games": "Релизы",
@@ -69,15 +69,15 @@
         "lightboxNext": "Следующий скриншот"
       },
       "hero": {
-        "eyebrow": "Студия Velavant · 6 релизов и 9 игр в разработке",
+        "eyebrow": "Студия Velavant · 7 релизов и 8 игр в разработке",
         "titleMain": "Одиночные",
         "titleAccent": "инди-игры.",
         "lead": "Одиночные игры для Android и ПК без доната, таймеров энергии и привязки к сети. Здесь собраны официальные сборки, ссылки на сторы и проекты в разработке.",
         "ctaPrimary": "Выбрать игру",
         "ctaSecondary": "Написать нам",
         "trust": [
-          "6 релизов для Android и ПК",
-          "9 игр в разработке",
+          "7 релизов для Android и ПК",
+          "8 игр в разработке",
           "0 трекеров на сайте"
         ],
         "emblemAlt": "Логотип студии Velavant: два паруса-крыла и четырёхлучевая звезда",
@@ -245,7 +245,7 @@
         "shortTitle": "Короткое описание (1 абзац)",
         "shortText": "Независимая российская студия Velavant (Велавант) делает одиночные игры для Android, Windows и браузера. В каталоге 15 проектов: от славянской пошаговой тактики «Порубежье» и дизельпанк-боевика «Трасса-0» до нуарного детектива Crimson Dossier, 3D-шкатулок «Часового Ларя» и диспетчерского триллера «Ночной шлюз-7».",
         "longTitle": "Развёрнутое описание",
-        "longText": "Независимая студия Velavant выпускает одиночные игры для Android, Windows и HTML5. Мы делаем ставку на законченные кампании, понятную физику и разный визуальный язык для каждого жанра, без таймеров энергии и платных преимуществ. Из 15 игр каталога 6 проектов вышли в релиз (славянская тактика «Порубежье», дизельпанк-конвой «Трасса-0», нуар-детектив Crimson Dossier, оптический рогалик «Лучелом», симулятор мастера подделок 1995 года «Проба 999» и диспетчерский триллер «Ночной шлюз-7»), ещё 9 находятся в разработке («Часовой Ларь» и восемь веб-проектов).",
+        "longText": "Независимая студия Velavant выпускает одиночные игры для Android, Windows и HTML5. Мы делаем ставку на законченные кампании, понятную физику и разный визуальный язык для каждого жанра, без таймеров энергии и платных преимуществ. Из 15 игр каталога 7 проектов вышли в релиз (славянская тактика «Порубежье», нуар-детектив Crimson Dossier, 3D-головоломка «Часовой Ларь», дизельпанк-конвой «Трасса-0», оптический рогалик «Лучелом», симулятор мастера подделок 1995 года «Проба 999» и диспетчерский триллер «Ночной шлюз-7»), ещё 8 веб-проектов находятся в разработке.",
         "logosEyebrow": "Материалы бренда",
         "logosTitle": "Логотипы и знак студии",
         "logosNote": "Разрешено свободное использование в обзорах, новостях, видеороликах и каталогах магазинов с упоминанием Velavant. Не искажайте пропорции и не перекрашивайте знак.",
@@ -270,7 +270,7 @@
       "htmlLang": "en",
       "locale": "en_US",
       "siteTitle": "Velavant · Independent Game & App Development Studio",
-      "siteDescription": "Official site of Velavant, an independent studio with 6 released games for Android and PC (Porubezhye, Trassa-0, Crimson Dossier, Prismforge, Proba 999, Night Airlock-7) and 9 titles in development.",
+      "siteDescription": "Official site of Velavant, an independent studio with 7 released games for Android and PC (Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Prismforge, Proba 999, Night Airlock-7) and 8 titles in development.",
       "skipToContent": "Skip to content",
       "nav": {
         "games": "Releases",
@@ -293,15 +293,15 @@
         "lightboxNext": "Next screenshot"
       },
       "hero": {
-        "eyebrow": "Velavant Studio · 6 Releases & 9 Games in Development",
+        "eyebrow": "Velavant Studio · 7 Releases & 8 Games in Development",
         "titleMain": "Single-player",
         "titleAccent": "indie games.",
         "lead": "Single-player games for Android and PC with no pay-to-win, stamina timers, or forced logins. Official builds, store links, and works in progress.",
         "ctaPrimary": "Browse Games",
         "ctaSecondary": "Contact Us",
         "trust": [
-          "6 Android & PC releases",
-          "9 titles in development",
+          "7 Android & PC releases",
+          "8 titles in development",
           "0 site trackers"
         ],
         "emblemAlt": "Velavant studio emblem: twin sails-wings reaching toward a four-pointed star",
@@ -469,7 +469,7 @@
         "shortTitle": "Short Description (1 paragraph)",
         "shortText": "Velavant is a small independent studio making single-player games for Android, Windows, and web browsers. Its 15-title catalog spans Slavic hex tactics (Porubezhye), dieselpunk convoy action (Trassa-0), 1928 noir deduction (Crimson Dossier), 3D clockwork puzzle boxes, and a 1986 orbital dispatch thriller.",
         "longTitle": "Extended Description",
-        "longText": "Velavant is an independent studio focused on complete single-player games for Android, Windows, and HTML5. Rather than reusing one template, each game builds around its own physical world and core loop, without stamina locks or paid power shortcuts. Six titles are released for mobile and PC (Porubezhye, Trassa-0, Crimson Dossier, Prismforge, Proba 999, Night Airlock-7), while nine more projects are in active development (Clockwork Vault and eight browser games).",
+        "longText": "Velavant is an independent studio focused on complete single-player games for Android, Windows, and HTML5. Rather than reusing one template, each game builds around its own physical world and core loop, without stamina locks or paid power shortcuts. Seven titles are released for mobile and PC (Porubezhye, Crimson Dossier, Clockwork Vault, Trassa-0, Prismforge, Proba 999, Night Airlock-7), while eight browser projects are in active development.",
         "logosEyebrow": "Brand Assets",
         "logosTitle": "Studio Logos & Emblem",
         "logosNote": "Free to use in reviews, articles, videos, and store listings with credit to Velavant. Please keep original aspect ratios and colors intact.",

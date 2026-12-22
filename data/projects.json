@@ -758,8 +758,8 @@
   },
   {
     "slug": "chasovoy-lar",
-    "status": "in_dev",
-    "featured": false,
+    "status": "released",
+    "featured": true,
     "order": 3,
     "packageId": "com.velavant.chasovoylar",
     "version": "1.2.3",
@@ -850,10 +850,25 @@
     },
     "stores": [
       {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": true,
+        "primary": true,
+        "url": "https://appgallery.huawei.com/app/C120187991",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
         "id": "apk-direct",
         "type": "apk",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk",
         "label": {
           "ru": "Скачать APK (Android, ~102 МБ)",
@@ -889,21 +904,6 @@
           "ru": "RuStore",
           "en": "RuStore"
         }
-      },
-      {
-        "id": "appgallery",
-        "type": "appgallery",
-        "available": false,
-        "primary": false,
-        "url": "",
-        "sublabel": {
-          "ru": "Доступно в",
-          "en": "Explore it on"
-        },
-        "label": {
-          "ru": "Huawei AppGallery",
-          "en": "Huawei AppGallery"
-        }
       }
     ],
     "storeBadges": [
@@ -914,15 +914,6 @@
         "label": {
           "ru": "На модерации в VK Play (ПК, v1.0.0) · скоро в каталоге",
           "en": "In VK Play review (PC, v1.0.0) · coming soon"
-        }
-      },
-      {
-        "id": "appgallery",
-        "store": "appgallery",
-        "tone": "review",
-        "label": {
-          "ru": "На модерации в Huawei AppGallery (Android, v1.2.3) · скоро в каталоге",
-          "en": "In Huawei AppGallery review (Android, v1.2.3) · coming soon"
         }
       },
       {
@@ -1602,10 +1593,10 @@
       {
         "id": "appgallery",
         "store": "appgallery",
-        "tone": "review",
+        "tone": "soon",
         "label": {
-          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
-          "en": "In Huawei AppGallery review · coming soon"
+          "ru": "Готовится к релизу в Huawei AppGallery",
+          "en": "Preparing for Huawei AppGallery release"
         }
       }
     ],
@@ -1873,10 +1864,25 @@
     },
     "stores": [
       {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": true,
+        "primary": true,
+        "url": "https://appgallery.huawei.com/app/C120269291",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
         "id": "apk-direct",
         "type": "apk",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk",
         "label": {
           "ru": "Скачать APK (Android, ~48 МБ)",
@@ -1925,21 +1931,6 @@
         }
       },
       {
-        "id": "appgallery",
-        "type": "appgallery",
-        "available": false,
-        "primary": false,
-        "url": "",
-        "sublabel": {
-          "ru": "Доступно в",
-          "en": "Explore it on"
-        },
-        "label": {
-          "ru": "Huawei AppGallery",
-          "en": "Huawei AppGallery"
-        }
-      },
-      {
         "id": "vkplay",
         "type": "vkplay",
         "available": false,
@@ -1963,15 +1954,6 @@
         "label": {
           "ru": "Готовится к релизу в RuStore",
           "en": "Preparing for RuStore release"
-        }
-      },
-      {
-        "id": "appgallery",
-        "store": "appgallery",
-        "tone": "review",
-        "label": {
-          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
-          "en": "In Huawei AppGallery review · coming soon"
         }
       },
       {
@@ -2225,10 +2207,25 @@
     },
     "stores": [
       {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": true,
+        "primary": true,
+        "url": "https://appgallery.huawei.com/app/C120269299",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
         "id": "apk-direct",
         "type": "apk",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk",
         "label": {
           "ru": "Скачать APK (Android, ~56 МБ)",
@@ -2290,21 +2287,6 @@
           "ru": "RuStore",
           "en": "RuStore"
         }
-      },
-      {
-        "id": "appgallery",
-        "type": "appgallery",
-        "available": false,
-        "primary": false,
-        "url": "",
-        "sublabel": {
-          "ru": "Доступно в",
-          "en": "Explore it on"
-        },
-        "label": {
-          "ru": "Huawei AppGallery",
-          "en": "Huawei AppGallery"
-        }
       }
     ],
     "storeBadges": [
@@ -2324,15 +2306,6 @@
         "label": {
           "ru": "Готовится к релизу в RuStore (Android)",
           "en": "Preparing for RuStore release (Android)"
-        }
-      },
-      {
-        "id": "appgallery",
-        "store": "appgallery",
-        "tone": "review",
-        "label": {
-          "ru": "На модерации в Huawei AppGallery · скоро в сторе",
-          "en": "In Huawei AppGallery review · coming soon"
         }
       }
     ],
