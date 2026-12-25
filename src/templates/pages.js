@@ -69,6 +69,28 @@ function isDirectBuildStore(st, storeType) {
   return storeType === "apk" || id === "apk-direct" || id === "pc-direct";
 }
 
+const TRACKABLE_STORE_TARGETS = new Set([
+  "rustore",
+  "appgallery",
+  "apk",
+  "pc",
+  "itch",
+  "playgama",
+  "vkplay",
+  "vk",
+  "tg",
+  "email",
+  "other"
+]);
+
+function getStoreTrackTarget(st, storeType) {
+  const id = st && typeof st.id === "string" ? st.id.trim().toLowerCase() : "";
+  if (id === "pc-direct") return "pc";
+  if (storeType === "telegram") return "tg";
+  if (TRACKABLE_STORE_TARGETS.has(storeType)) return storeType;
+  return "other";
+}
+
 function sortActiveStores(project) {
   const active = (project.stores || [])
     .map((st, idx) => {
@@ -239,7 +261,8 @@ function renderStoreButtons(project, lang, options = {}) {
       }
 
       const innerHtml = iconHtml ? `${iconHtml}${textHtml}` : textHtml;
-      return `<a class="${baseCls}${storeCls}${stackedCls}${sizeCls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(storeType)}">${innerHtml}</a>`;
+      const trackTarget = getStoreTrackTarget(st, storeType);
+      return `<a class="${baseCls}${storeCls}${stackedCls}${sizeCls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(storeType)}" data-track="${escapeHtml(trackTarget)}">${innerHtml}</a>`;
     })
     .join("\n              ");
 }
@@ -462,7 +485,7 @@ function renderCatalogCard(project, site, lang, bucket) {
       const secLinks = secondaries
         .map(
           (entry) =>
-            `<a class="card-sub-link" href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(entry.storeType)}">${escapeHtml(getCardSecondaryShortLabel(entry, lang))}</a>`
+            `<a class="card-sub-link" href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(entry.storeType)}" data-track="${escapeHtml(getStoreTrackTarget(entry.st, entry.storeType))}">${escapeHtml(getCardSecondaryShortLabel(entry, lang))}</a>`
         )
         .join(`<span class="card-sub-sep" aria-hidden="true">·</span>`);
       rightHtml = `<span class="card-sub-group">${secLinks}</span>`;
@@ -480,7 +503,7 @@ function renderCatalogCard(project, site, lang, bucket) {
       }
     }
 
-    footHtml = `<a class="${primaryCls.trim()}" href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(primary.storeType)}"><span>${escapeHtml(primaryLabel)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+    footHtml = `<a class="${primaryCls.trim()}" href="${escapeHtml(primary.url)}" target="_blank" rel="noopener noreferrer" data-store="${escapeHtml(primary.storeType)}" data-track="${escapeHtml(getStoreTrackTarget(primary.st, primary.storeType))}"><span>${escapeHtml(primaryLabel)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
               ${rightHtml}`;
   } else {
     const badgeShort =
@@ -707,7 +730,7 @@ function renderHomePage(site, projects, lang) {
     .join("\n");
 
   const telegramBtn = safeTelegram
-    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeTelegram)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.buttons.telegram)}</a>`
+    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeTelegram)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml(t.buttons.telegram)}</a>`
     : "";
 
   return `    <section class="studio-hero">
@@ -757,8 +780,8 @@ ${desktopShelfHtml}${webShelfHtml}
             <h2 class="contact-title">${escapeHtml(t.sections.contactsTitle)}</h2>
             <p class="contact-sub">${escapeHtml(t.sections.contactsSub)}</p>
             <div class="email-pill-group">
-              <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
+              <a class="email-box" href="mailto:${escapeHtml(site.email)}" data-track="email">${escapeHtml(site.email)}</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}" data-track="email">${escapeHtml(t.buttons.copyEmail)}</button>
               <a class="btn btn-secondary btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}">${escapeHtml(t.buttons.pressKit)}</a>
               ${telegramBtn}
             </div>
@@ -1059,8 +1082,8 @@ function renderLegalSections(sections) {
 
 function renderPrivacyIndexPage(site, projects) {
   const legal = site.legal || {};
-  const effectiveRu = legal.effectiveDateRu || "5 декабря 2026 г.";
-  const effectiveEn = legal.effectiveDateEn || "December 5, 2026";
+  const effectiveRu = legal.sitePrivacyDateRu || legal.effectiveDateRu || "25 декабря 2026 г.";
+  const effectiveEn = legal.sitePrivacyDateEn || legal.effectiveDateEn || "December 25, 2026";
   const operatorRu = legal.operatorRu || `Независимая студия разработки ${site.brand} (${site.domain})`;
   const operatorEn = legal.operatorEn || `${site.brand} Independent Studio (${site.domain})`;
   const storesText = (legal.storesList || ["RuStore", "Huawei AppGallery", "Xiaomi GetApps", "Samsung Galaxy Store", "Google Play"]).join(", ");
@@ -1082,8 +1105,9 @@ function renderPrivacyIndexPage(site, projects) {
         `Сайт <strong>${escapeHtml(site.domain)}</strong> представляет собой полностью статический информационный ресурс без личных кабинетов, форм регистрации, комментариев и платёжных шлюзов.`
       ],
       items: [
-        "Мы не устанавливаем файлы cookie (рекламные, аналитические или отслеживающие).",
-        "На сайте отсутствуют сторонние счётчики посещаемости, рекламные пиксели и трекеры поведения.",
+        "Мы не устанавливаем файлы cookie (рекламные, аналитические или отслеживающие) и не используем локальное хранилище браузера для слежки за посетителями.",
+        "На сайте отсутствуют сторонние рекламные сети, пиксели ретаргетинга, Яндекс.Метрика, Google Analytics и трекеры поведения.",
+        "Для понимания базовой посещаемости страниц и переходов по кнопкам магазинов на сайте работает собственный обезличенный счётчик (без cookie, без отпечатка браузера, без идентификаторов пользователя и без записи IP-адресов или заголовков User-Agent). Счётчик увеличивает только обезличенные суточные агрегаты (дата, страница сайта из закрытого перечня, домен источника перехода, допустимая UTM-метка и тип нажатой кнопки магазина/контакта) в облачной БД Yandex Cloud на территории РФ; данные не позволяют идентифицировать физическое лицо, не передаются третьим лицам и автоматически удаляются через 365 дней.",
         "Сайт размещён на инфраструктуре GitHub Pages; хостинг-провайдер может временно обрабатывать стандартные технические журналы HTTP-запросов (IP-адрес, время обращения) исключительно для обеспечения доступности, маршрутизации и защиты от DDoS-атак."
       ]
     },
@@ -1149,8 +1173,9 @@ function renderPrivacyIndexPage(site, projects) {
         `<strong>${escapeHtml(site.domain)}</strong> is a purely static informational website with no user accounts, login forms, comment widgets, or payment processors.`
       ],
       items: [
-        "We do not set advertising, analytics, or tracking cookies.",
-        "The website contains zero third-party analytics scripts, ad pixels, or behavioral trackers.",
+        "We do not set advertising, analytics, or tracking cookies, and we do not use browser storage for visitor tracking.",
+        "The website contains zero third-party ad networks, retargeting pixels, Google Analytics, Yandex Metrica, or behavioral trackers.",
+        "To measure basic page views and store-button clicks, the site uses our own privacy-first anonymous counter (no cookies, no browser fingerprinting, no cross-page visitor identifiers, and no logging of IP addresses or User-Agent headers). It only increments aggregated daily counters (date, allowlisted site page path, referrer host domain, allowlisted UTM tag, and clicked store/contact button type) stored in Yandex Cloud in the Russian Federation; these aggregates cannot identify an individual, are never shared with third parties, and expire automatically after 365 days.",
         "The site is hosted on GitHub Pages; the hosting provider may temporarily process standard technical HTTP access logs (such as IP address and request timestamp) strictly for security, routing, and DDoS mitigation."
       ]
     },
@@ -1228,7 +1253,7 @@ function renderPrivacyIndexPage(site, projects) {
           </div>
           <div class="meta-cell">
             <div class="meta-cell-label">Сбор данных / Data Collection</div>
-            <div class="meta-cell-value">0 трекеров · 0 cookie · без рекламы</div>
+            <div class="meta-cell-value">0 cookie · анонимные агрегаты без ПДн · без рекламы</div>
           </div>
           <div class="meta-cell">
             <div class="meta-cell-label">Редакция / Effective Date</div>
@@ -1649,7 +1674,7 @@ function renderTermsPage(site, projects) {
     {
       title: "6. Privacy",
       paragraphs: [
-        "Our zero-tracker commitment and per-app disclosures are detailed in the <a href=\"/privacy/\">Velavant Privacy Policy</a> and individual <code>/privacy/&lt;slug&gt;/</code> pages."
+        "Our privacy-first commitment (no cookies or third-party trackers) and per-app disclosures are detailed in the <a href=\"/privacy/\">Velavant Privacy Policy</a> and individual <code>/privacy/&lt;slug&gt;/</code> pages."
       ]
     },
     {
@@ -1777,10 +1802,10 @@ function renderSupportPage(site, projects, lang) {
             <h2 class="contact-title">${escapeHtml(sp.directTitle)}</h2>
             <p class="contact-sub">${escapeHtml(sp.directSub)}</p>
             <div class="email-pill-group">
-              <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
-              <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}">${escapeHtml(t.buttons.writeEmail)}</a>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
-              ${telegramUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(telegramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.buttons.telegram)}</a>` : ""}
+              <a class="email-box" href="mailto:${escapeHtml(site.email)}" data-track="email">${escapeHtml(site.email)}</a>
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}" data-track="email">${escapeHtml(t.buttons.writeEmail)}</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}" data-track="email">${escapeHtml(t.buttons.copyEmail)}</button>
+              ${telegramUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(telegramUrl)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml(t.buttons.telegram)}</a>` : ""}
             </div>
           </div>
 
@@ -1815,7 +1840,7 @@ function renderSupportPage(site, projects, lang) {
         </div>
 
         <div class="actions" style="margin-top:22px">
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}">${escapeHtml(sp.bugTemplateCta)}</a>
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}" data-track="email">${escapeHtml(sp.bugTemplateCta)}</a>
           <a class="btn btn-link btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}"><span>${escapeHtml(t.buttons.pressKit)}</span><span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -1925,8 +1950,8 @@ function renderPressPage(site, projects, lang) {
         <h1 class="page-title">${escapeHtml(isRu ? "Пресс-кит Velavant" : "Velavant Press Kit")}</h1>
         <p class="page-lead">${escapeHtml(pr.lead)}</p>
         <div class="legal-jump-bar">
-          <a class="btn btn-primary btn-sm" href="mailto:${escapeHtml(site.email)}?subject=${encodeURIComponent("Press / Media Inquiry · Velavant")}">${escapeHtml(site.email)}</a>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
+          <a class="btn btn-primary btn-sm" href="mailto:${escapeHtml(site.email)}?subject=${encodeURIComponent("Press / Media Inquiry · Velavant")}" data-track="email">${escapeHtml(site.email)}</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}" data-track="email">${escapeHtml(t.buttons.copyEmail)}</button>
           <a class="btn btn-link btn-sm" href="#logos">${escapeHtml(pr.logosTitle)}</a>
           <a class="btn btn-link btn-sm" href="#media">${escapeHtml(pr.mediaTitle)}</a>
         </div>
@@ -2006,8 +2031,8 @@ function renderPressPage(site, projects, lang) {
             <p class="contact-sub">${escapeHtml(pr.pressContactText)}</p>
           </div>
           <div class="email-pill-group">
-            <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
-            <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
+            <a class="email-box" href="mailto:${escapeHtml(site.email)}" data-track="email">${escapeHtml(site.email)}</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}" data-track="email">${escapeHtml(t.buttons.copyEmail)}</button>
           </div>
         </div>
       </div>
@@ -2070,6 +2095,7 @@ module.exports = {
   getPlatformKeys,
   getStatusClass,
   sortActiveStores,
+  getStoreTrackTarget,
   pickRelatedProjects,
   renderHomePage,
   renderProjectPage,

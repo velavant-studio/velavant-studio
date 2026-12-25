@@ -5,11 +5,14 @@
   "baseUrl": "https://velavant.ru",
   "email": "support@velavant.ru",
   "telegramUrl": "https://t.me/velavant_studio",
+  "statsIngestUrl": "https://functions.yandexcloud.net/d4el161ms2km79hghbit",
   "copyrightYear": 2026,
   "legal": {
     "effectiveDate": "2026-12-05",
     "effectiveDateRu": "5 декабря 2026 г.",
     "effectiveDateEn": "December 5, 2026",
+    "sitePrivacyDateRu": "25 декабря 2026 г.",
+    "sitePrivacyDateEn": "December 25, 2026",
     "operatorRu": "Независимая студия разработки Velavant (Велавант), Российская Федерация",
     "operatorEn": "Velavant Independent Development Studio, Russian Federation",
     "responseTimeRu": "обычно 1–3 рабочих дня (по юридическим запросам до 10 рабочих дней)",
@@ -78,7 +81,7 @@
         "trust": [
           "7 релизов для Android и ПК",
           "8 игр в разработке",
-          "0 трекеров на сайте"
+          "Без cookie и сторонних трекеров"
         ],
         "emblemAlt": "Логотип студии Velavant: два паруса-крыла и четырёхлучевая звезда",
         "emblemLeft": "НЕЗАВИСИМАЯ СТУДИЯ",
@@ -117,7 +120,7 @@
         {
           "icon": "shield",
           "title": "Ничего лишнего в фоне",
-          "text": "Семь мобильных и ПК-игр работают без сети и учётных записей. Сам velavant.ru собран как простая статика: 0 счётчиков и cookie-баннеров."
+          "text": "Семь мобильных и ПК-игр работают без сети и учётных записей. Сам velavant.ru собран как лёгкая статика без cookie, рекламы и сторонних трекеров."
         },
         {
           "icon": "device",
@@ -165,7 +168,7 @@
         "relatedAllCta": "Весь каталог"
       },
       "footer": {
-        "note": "Статический сайт без трекеров и cookie",
+        "note": "Статический сайт без cookie и сторонних трекеров",
         "copiedToast": "Адрес support@velavant.ru скопирован",
         "telegramLabel": "Telegram"
       },
@@ -302,7 +305,7 @@
         "trust": [
           "7 Android & PC releases",
           "8 titles in development",
-          "0 site trackers"
+          "No cookies or third-party trackers"
         ],
         "emblemAlt": "Velavant studio emblem: twin sails-wings reaching toward a four-pointed star",
         "emblemLeft": "INDEPENDENT STUDIO",
@@ -341,7 +344,7 @@
         {
           "icon": "shield",
           "title": "Quiet by Design",
-          "text": "Seven Android and PC titles run offline without mandatory accounts. velavant.ru itself is plain static HTML with 0 trackers and no cookie banners."
+          "text": "Seven Android and PC titles run offline without mandatory accounts. velavant.ru itself is lightweight static HTML with no cookies, ads, or third-party trackers."
         },
         {
           "icon": "device",
@@ -389,7 +392,7 @@
         "relatedAllCta": "Full Catalog"
       },
       "footer": {
-        "note": "Static site with 0 trackers or cookies",
+        "note": "Static site with no cookies or third-party trackers",
         "copiedToast": "Copied support@velavant.ru",
         "telegramLabel": "Telegram"
       },

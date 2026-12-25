@@ -94,8 +94,25 @@ function renderLayout({
 
   const jsonLdHtml = serializeJsonLd(structuredData);
   const safeTelegramUrl = sanitizeUrl(site.telegramUrl);
+  let safeStatsUrl = "";
+  const rawStatsUrl = sanitizeUrl(site.statsIngestUrl);
+  if (rawStatsUrl && rawStatsUrl.startsWith("https://")) {
+    try {
+      const parsed = new URL(rawStatsUrl);
+      if (parsed.protocol === "https:" && !parsed.username && !parsed.password && !parsed.search && !parsed.hash) {
+        safeStatsUrl = parsed.toString();
+      }
+    } catch (_) {
+      safeStatsUrl = "";
+    }
+  }
+  const safeCanonicalPath = sanitizeUrl(canonicalPath) || "/";
+  const statsPage = safeCanonicalPath.startsWith("/") && safeCanonicalPath.endsWith("/") ? safeCanonicalPath : "_other";
+  const bodyStatsAttr = safeStatsUrl
+    ? ` data-stats-url="${escapeHtml(safeStatsUrl)}" data-stats-page="${escapeHtml(statsPage)}"`
+    : "";
   const footerTelegramLink = safeTelegramUrl
-    ? `\n        <a href="${escapeHtml(safeTelegramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml((t.footer && t.footer.telegramLabel) || "Telegram")}</a>`
+    ? `\n        <a href="${escapeHtml(safeTelegramUrl)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml((t.footer && t.footer.telegramLabel) || "Telegram")}</a>`
     : "";
 
   return `<!DOCTYPE html>
@@ -128,7 +145,7 @@ function renderLayout({
   <link rel="preload" href="/assets/fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/main.css">${jsonLdHtml ? `\n  ${jsonLdHtml}` : ""}
 </head>
-<body>
+<body${bodyStatsAttr}>
   <a class="skip-link" href="#main-content">${escapeHtml(t.skipToContent)}</a>
 
   <header class="site-header">

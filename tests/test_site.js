@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const {
   escapeHtml,
@@ -22,6 +23,7 @@ const {
   getPlatformKeys,
   getStatusClass,
   sortActiveStores,
+  getStoreTrackTarget,
   pickRelatedProjects
 } = require("../src/templates/pages");
 
@@ -905,6 +907,258 @@ async function runTests() {
     const shlyuzEntry = catalog.games.find((g) => g.slug === "shlyuz-7");
     assert.ok(probaEntry && probaEntry.stores.apk && probaEntry.stores.pc, "Promo catalog must preserve both APK and PC ZIP for Proba 999");
     assert.ok(shlyuzEntry && shlyuzEntry.stores.apk && shlyuzEntry.stores.pc, "Promo catalog must preserve both APK and PC ZIP for Shlyuz-7");
+  });
+
+  test("Velavant Hit: data-stats-url, data-track mapping, honest /privacy/ disclosure, and unsafe URL guard", () => {
+    assert.equal(getStoreTrackTarget({ id: "rustore" }, "rustore"), "rustore");
+    assert.equal(getStoreTrackTarget({ id: "appgallery" }, "appgallery"), "appgallery");
+    assert.equal(getStoreTrackTarget({ id: "apk-direct" }, "apk"), "apk");
+    assert.equal(getStoreTrackTarget({ id: "pc-direct" }, "apk"), "pc");
+    assert.equal(getStoreTrackTarget({ id: "itch" }, "itch"), "itch");
+    assert.equal(getStoreTrackTarget({ id: "playgama" }, "playgama"), "playgama");
+    assert.equal(getStoreTrackTarget({ id: "vkplay" }, "vkplay"), "vkplay");
+    assert.equal(getStoreTrackTarget({ id: "vk" }, "vk"), "vk");
+    assert.equal(getStoreTrackTarget({ id: "telegram" }, "telegram"), "tg");
+    assert.equal(getStoreTrackTarget({ id: "unknown" }, "generic"), "other");
+
+    const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
+    assert.equal(site.statsIngestUrl, "https://functions.yandexcloud.net/d4el161ms2km79hghbit");
+
+    const homeRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8");
+    const homeEn = fs.readFileSync(path.join(ROOT_DIR, "dist", "en", "index.html"), "utf8");
+    const porRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "projects", "porubezhye", "index.html"), "utf8");
+    const supportRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "support", "index.html"), "utf8");
+    const pressRu = fs.readFileSync(path.join(ROOT_DIR, "dist", "press", "index.html"), "utf8");
+    const privacyIndex = fs.readFileSync(path.join(ROOT_DIR, "dist", "privacy", "index.html"), "utf8");
+    const termsPage = fs.readFileSync(path.join(ROOT_DIR, "dist", "terms", "index.html"), "utf8");
+    const notFoundPage = fs.readFileSync(path.join(ROOT_DIR, "dist", "404.html"), "utf8");
+    const porPrivacy = fs.readFileSync(path.join(ROOT_DIR, "dist", "privacy", "porubezhye", "index.html"), "utf8");
+
+    const expectedBodyAttr = `data-stats-url="${site.statsIngestUrl}"`;
+    for (const [name, html, expectedPage] of [
+      ["index.html", homeRu, "/"],
+      ["en/index.html", homeEn, "/en/"],
+      ["projects/porubezhye/index.html", porRu, "/projects/porubezhye/"],
+      ["support/index.html", supportRu, "/support/"],
+      ["press/index.html", pressRu, "/press/"],
+      ["privacy/index.html", privacyIndex, "/privacy/"],
+      ["404.html", notFoundPage, "_other"]
+    ]) {
+      assert.ok(html.includes(expectedBodyAttr), `Missing ${expectedBodyAttr} on ${name}`);
+      assert.ok(html.includes(`data-stats-page="${expectedPage}"`), `Missing data-stats-page="${expectedPage}" on ${name}`);
+    }
+
+    assert.ok(porRu.includes('data-track="rustore"'), "Porubezhye page must track RuStore button");
+    assert.ok(porRu.includes('data-track="apk"'), "Porubezhye page must track APK button");
+    assert.ok(porRu.includes('data-track="pc"'), "Porubezhye page must track PC ZIP button");
+    assert.ok(porRu.includes('data-track="itch"'), "Porubezhye page must track itch.io button");
+    assert.ok(homeRu.includes('data-track="tg"') && supportRu.includes('data-track="tg"'), "Telegram links must carry data-track=tg");
+    assert.ok(homeRu.includes('data-track="email"') && supportRu.includes('data-track="email"') && pressRu.includes('data-track="email"'), "Email links/buttons must carry data-track=email");
+
+    // Honest site-level disclosures (no stale '0 счётчиков / 0 трекеров / zero-tracker')
+    for (const html of [homeRu, homeEn, privacyIndex, termsPage]) {
+      assert.ok(!/0 счётчиков|0 трекеров|0 site trackers|with 0 trackers|zero-tracker/i.test(html), "Stale zero-counter claim remained in HTML");
+    }
+    assert.ok(privacyIndex.includes("Yandex Cloud") && privacyIndex.includes("365 дней") && privacyIndex.includes("365 days"), "/privacy/ must honestly disclose anonymous counter in RU and EN");
+    assert.ok(!porPrivacy.includes("Yandex Cloud"), "Per-game /privacy/<slug>/ must remain unchanged");
+
+    // Unsafe statsIngestUrl must never be emitted to HTML
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-stats-guard-"));
+    try {
+      for (const badUrl of [
+        "http://insecure.example/hit",
+        "javascript:alert(1)",
+        "https://user:pass@functions.yandexcloud.net/hit",
+        "https://functions.yandexcloud.net/hit?token=secret",
+        "https://functions.yandexcloud.net/hit#frag"
+      ]) {
+        const unsafeSite = JSON.parse(JSON.stringify(site));
+        unsafeSite.statsIngestUrl = badUrl;
+        buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site: unsafeSite });
+        const unsafeHtml = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
+        assert.ok(!unsafeHtml.includes("data-stats-url="), `Unsafe statsIngestUrl must not be emitted: ${badUrl}`);
+      }
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("Velavant Hit client runtime: domain/bot/prerender guards, client allowlists, referrerPolicy, and auxclick", () => {
+    const siteJsCode = fs.readFileSync(path.join(ROOT_DIR, "src", "scripts", "site.js"), "utf8");
+
+    function runSiteJs(opts) {
+      const fetchCalls = [];
+      const beaconCalls = [];
+      const listeners = {};
+      const bodyAttrs = {};
+      if (opts.statsUrl !== undefined) bodyAttrs["data-stats-url"] = opts.statsUrl;
+      if (opts.statsPage !== undefined) bodyAttrs["data-stats-page"] = opts.statsPage;
+      const doc = {
+        body: {
+          style: {},
+          getAttribute: (k) => (Object.prototype.hasOwnProperty.call(bodyAttrs, k) ? bodyAttrs[k] : null)
+        },
+        referrer: opts.referrer || "",
+        visibilityState: opts.visibilityState || "visible",
+        prerendering: Boolean(opts.prerendering),
+        getElementById: () => null,
+        querySelector: () => null,
+        querySelectorAll: () => [],
+        addEventListener: (ev, fn) => {
+          listeners[ev] = listeners[ev] || [];
+          listeners[ev].push(fn);
+        }
+      };
+      const win = {
+        location: {
+          hostname: opts.hostname || "velavant.ru",
+          pathname: opts.pathname || "/projects/porubezhye/",
+          search: opts.search || "",
+          hash: ""
+        },
+        innerWidth: 1440,
+        addEventListener: () => {},
+        clearTimeout: () => {},
+        setTimeout: () => 0
+      };
+      if (opts.useFetch !== false) {
+        win.fetch = (url, init) => {
+          fetchCalls.push({ url, init });
+          return Promise.resolve({ status: 204 });
+        };
+      }
+      const nav = {
+        webdriver: Boolean(opts.webdriver),
+        sendBeacon: (url, body) => {
+          beaconCalls.push({ url, body });
+          return true;
+        }
+      };
+      const ctx = {
+        window: win,
+        document: doc,
+        navigator: nav,
+        URL,
+        URLSearchParams
+      };
+      vm.runInNewContext(siteJsCode, ctx);
+      return { fetchCalls, beaconCalls, listeners };
+    }
+
+    const ingestUrl = "https://functions.yandexcloud.net/d4el161ms2km79hghbit";
+
+    // 1. Local preview / non-prod host -> 0 requests
+    assert.equal(runSiteJs({ statsUrl: ingestUrl, statsPage: "/", hostname: "127.0.0.1" }).fetchCalls.length, 0);
+    assert.equal(runSiteJs({ statsUrl: ingestUrl, statsPage: "/", hostname: "localhost" }).fetchCalls.length, 0);
+
+    // 2. Automated browser (webdriver) or legacy prerender -> 0 requests
+    assert.equal(runSiteJs({ statsUrl: ingestUrl, statsPage: "/", webdriver: true }).fetchCalls.length, 0);
+    assert.equal(runSiteJs({ statsUrl: ingestUrl, statsPage: "/", visibilityState: "prerender" }).fetchCalls.length, 0);
+
+    // 3. Chrome speculative prerendering -> waits for prerenderingchange and fires once
+    const pre = runSiteJs({
+      statsUrl: ingestUrl,
+      statsPage: "/projects/porubezhye/",
+      prerendering: true,
+      visibilityState: "hidden"
+    });
+    assert.equal(pre.fetchCalls.length, 0, "Must not send pageview while document.prerendering is true");
+    assert.ok((pre.listeners.prerenderingchange || []).length === 1, "Must subscribe to prerenderingchange");
+    pre.listeners.prerenderingchange.forEach((fn) => fn());
+    pre.listeners.prerenderingchange.forEach((fn) => fn());
+    assert.equal(pre.fetchCalls.length, 1, "Must send exactly 1 pageview once activated from prerender");
+
+    // 4. Missing or non-https data-stats-url -> 0 requests
+    assert.equal(runSiteJs({ statsUrl: "", statsPage: "/" }).fetchCalls.length, 0);
+    assert.equal(runSiteJs({ statsUrl: "http://evil.example/hit", statsPage: "/" }).fetchCalls.length, 0);
+
+    // 5. Unknown 404 pathname & arbitrary UTM PII must be scrubbed to _other / other BEFORE leaving browser
+    const piiAttempt = runSiteJs({
+      statsUrl: ingestUrl,
+      statsPage: "_other",
+      pathname: "/projects/alice@example.org/",
+      referrer: "https://pikabu.ru/story/private-slug?user=secret@example.com",
+      search: "?utm_campaign=alice%40example.org"
+    });
+    assert.equal(piiAttempt.fetchCalls.length, 1);
+    assert.deepEqual(JSON.parse(piiAttempt.fetchCalls[0].init.body), {
+      e: "pv",
+      p: "_other",
+      r: "pikabu.ru",
+      u: "other"
+    });
+    assert.ok(!piiAttempt.fetchCalls[0].init.body.includes("alice"), "PII in pathname/UTM must never leave browser");
+    assert.ok(!piiAttempt.fetchCalls[0].init.body.includes("secret"), "Referrer path/query PII must never leave browser");
+
+    // 6. Production visit sends minimal CORS simple POST with referrerPolicy: no-referrer
+    const prod = runSiteJs({
+      statsUrl: ingestUrl,
+      statsPage: "/projects/porubezhye/",
+      hostname: "velavant.ru",
+      pathname: "/projects/porubezhye/",
+      referrer: "https://pikabu.ru/story/private-slug?user=secret@example.com",
+      search: "?utm_source=pikabu&utm_campaign=Feat28&email=secret@example.com"
+    });
+    assert.equal(prod.fetchCalls.length, 1, "Expected exactly 1 pageview hit");
+    const pvReq = prod.fetchCalls[0];
+    assert.equal(pvReq.url, ingestUrl);
+    assert.equal(pvReq.init.method, "POST");
+    assert.equal(pvReq.init.mode, "cors");
+    assert.equal(pvReq.init.credentials, "omit");
+    assert.equal(pvReq.init.referrerPolicy, "no-referrer");
+    assert.equal(pvReq.init.keepalive, true);
+    assert.equal(pvReq.init.headers["Content-Type"], "text/plain;charset=UTF-8");
+    assert.deepEqual(JSON.parse(pvReq.init.body), {
+      e: "pv",
+      p: "/projects/porubezhye/",
+      r: "pikabu.ru",
+      u: "feat28"
+    });
+
+    // 7. Delegated click and middle-click (auxclick button === 1) send click event
+    const clickHandlers = prod.listeners.click || [];
+    const auxHandlers = prod.listeners.auxclick || [];
+    assert.ok(clickHandlers.length >= 1, "Expected delegated click handler");
+    assert.ok(auxHandlers.length >= 1, "Expected delegated auxclick handler");
+    const trackNode = { getAttribute: (k) => (k === "data-track" ? "rustore" : null) };
+    const fakeEvent = {
+      button: 0,
+      target: { closest: (sel) => (sel === "[data-track]" ? trackNode : null) }
+    };
+    clickHandlers.forEach((fn) => fn(fakeEvent));
+    assert.equal(prod.fetchCalls.length, 2, "Expected click hit after clicking tracked button");
+    assert.deepEqual(JSON.parse(prod.fetchCalls[1].init.body), {
+      e: "click",
+      p: "/projects/porubezhye/",
+      r: "pikabu.ru",
+      u: "feat28",
+      t: "rustore"
+    });
+
+    // Middle click triggers auxclick; right/left auxclick ignored
+    auxHandlers.forEach((fn) => fn({ button: 2, target: fakeEvent.target }));
+    assert.equal(prod.fetchCalls.length, 2, "Right-click auxclick must not record hit");
+    auxHandlers.forEach((fn) => fn({ button: 1, target: fakeEvent.target }));
+    assert.equal(prod.fetchCalls.length, 3, "Middle-click auxclick (button===1) must record hit");
+    assert.equal(JSON.parse(prod.fetchCalls[2].init.body).t, "rustore");
+
+    // 8. Fallback to sendBeacon when fetch is unavailable
+    const noFetch = runSiteJs({
+      statsUrl: ingestUrl,
+      statsPage: "/",
+      hostname: "velavant.ru",
+      pathname: "/",
+      useFetch: false
+    });
+    assert.equal(noFetch.fetchCalls.length, 0);
+    assert.equal(noFetch.beaconCalls.length, 1);
+    assert.equal(noFetch.beaconCalls[0].url, ingestUrl);
+    assert.deepEqual(JSON.parse(noFetch.beaconCalls[0].body), {
+      e: "pv",
+      p: "/",
+      r: "",
+      u: ""
+    });
   });
 
   let passed = 0;

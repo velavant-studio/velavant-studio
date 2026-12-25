@@ -280,4 +280,98 @@
       }
     });
   }
+
+  // Anonymous first-party hit counter (production domain only, no cookies/PII/bots)
+  (function initVelavantHit() {
+    var statsUrl = document.body ? document.body.getAttribute("data-stats-url") : "";
+    if (!statsUrl || statsUrl.indexOf("https://") !== 0) return;
+    if (window.location.hostname !== "velavant.ru" || navigator.webdriver) return;
+
+    var ALLOWED_UTMS = {
+      pikabu: 1,
+      dtf: 1,
+      vk: 1,
+      tg: 1,
+      "4pda": 1,
+      itch: 1,
+      rustore: 1,
+      appgallery: 1,
+      playgama: 1,
+      yt: 1,
+      shorts: 1,
+      clips: 1,
+      feat28: 1,
+      v123: 1,
+      direct: 1,
+      profile: 1,
+      promo: 1
+    };
+
+    var rawPage = document.body ? (document.body.getAttribute("data-stats-page") || "").trim() : "";
+    var page = rawPage ? rawPage.slice(0, 80) : "_other";
+    var refHost = "";
+    if (document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname.toLowerCase().slice(0, 80);
+        if (host && /^[a-z0-9.-]+$/.test(host)) refHost = host;
+      } catch (_) {}
+    }
+    var utm = "";
+    if (window.location.search && typeof URLSearchParams === "function") {
+      var sp = new URLSearchParams(window.location.search);
+      var rawUtm = (sp.get("utm_campaign") || sp.get("utm_source") || sp.get("utm") || "").trim().slice(0, 32).toLowerCase();
+      if (rawUtm) {
+        utm = Object.prototype.hasOwnProperty.call(ALLOWED_UTMS, rawUtm) ? rawUtm : "other";
+      }
+    }
+
+    function sendHit(eventType, target) {
+      var payload = { e: eventType, p: page, r: refHost, u: utm };
+      if (target) payload.t = target;
+      var body = JSON.stringify(payload);
+      if (typeof window.fetch === "function") {
+        window
+          .fetch(statsUrl, {
+            method: "POST",
+            mode: "cors",
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: body
+          })
+          .catch(function () {});
+        return;
+      }
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon(statsUrl, body);
+      } catch (_) {}
+    }
+
+    var pvSent = false;
+    function sendPvOnce() {
+      if (pvSent) return;
+      pvSent = true;
+      sendHit("pv", "");
+    }
+
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", sendPvOnce, { once: true });
+    } else if (document.visibilityState !== "prerender") {
+      sendPvOnce();
+    }
+
+    function handleTrack(ev) {
+      if (!ev.target || typeof ev.target.closest !== "function") return;
+      var el = ev.target.closest("[data-track]");
+      if (!el) return;
+      var target = (el.getAttribute("data-track") || "").trim().slice(0, 24).toLowerCase();
+      if (target) sendHit("click", target);
+    }
+
+    document.addEventListener("click", handleTrack);
+    document.addEventListener("auxclick", function (ev) {
+      if (ev.button === 1) handleTrack(ev);
+    });
+  })();
 })();
