@@ -63,7 +63,7 @@ async function runTests() {
 
   test("sanitizeUrl allows safe schemes and blocks unsafe vectors", () => {
     assert.equal(sanitizeUrl("https://velavant.ru/privacy/"), "https://velavant.ru/privacy/");
-    assert.equal(sanitizeUrl("mailto:support@velavant.ru"), "mailto:support@velavant.ru");
+    assert.equal(sanitizeUrl("mailto:velavant@yandex.ru"), "mailto:velavant@yandex.ru");
     assert.equal(sanitizeUrl("/projects/porubezhye/"), "/projects/porubezhye/");
     assert.equal(sanitizeUrl("#releases"), "#releases");
     assert.equal(sanitizeUrl("javascript:alert(1)"), "");
@@ -742,7 +742,7 @@ async function runTests() {
 
       const support = await httpGet(port, "/support/");
       assert.equal(support.status, 200);
-      assert.ok(support.body.includes("faq-item") && support.body.includes("support@velavant.ru"));
+      assert.ok(support.body.includes("faq-item") && support.body.includes("velavant@yandex.ru"));
 
       const press = await httpGet(port, "/press/");
       assert.equal(press.status, 200);

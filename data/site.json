@@ -3,7 +3,7 @@
   "brandRu": "Велавант",
   "domain": "velavant.ru",
   "baseUrl": "https://velavant.ru",
-  "email": "support@velavant.ru",
+  "email": "velavant@yandex.ru",
   "telegramUrl": "https://t.me/velavant_studio",
   "vkUrl": "https://vk.ru/velavant_studio",
   "statsIngestUrl": "https://functions.yandexcloud.net/d4el161ms2km79hghbit",
@@ -172,7 +172,7 @@
       },
       "footer": {
         "note": "Статический сайт без cookie и сторонних трекеров",
-        "copiedToast": "Адрес support@velavant.ru скопирован",
+        "copiedToast": "Адрес velavant@yandex.ru скопирован",
         "telegramLabel": "Telegram",
         "vkLabel": "ВКонтакте"
       },
@@ -227,11 +227,11 @@
           },
           {
             "q": "Как направить юридический запрос или запрос по 152-ФЗ / GDPR?",
-            "a": "Напишите на support@velavant.ru с пометкой «Privacy / 152-ФЗ». Вы можете запросить сведения об обработке вашей переписки с поддержкой или потребовать её полного удаления."
+            "a": "Напишите на velavant@yandex.ru с пометкой «Privacy / 152-ФЗ». Вы можете запросить сведения об обработке вашей переписки с поддержкой или потребовать её полного удаления."
           }
         ],
         "moderationTitle": "Для магазинов приложений и правообладателей",
-        "moderationText": "По вопросам модерации в RuStore, Huawei AppGallery, VK Play, Xiaomi GetApps, Samsung Galaxy Store и Google Play, а также по вопросам авторских прав используйте официальный контакт support@velavant.ru. Двуязычные политики RU+EN и условия использования доступны по постоянным HTTPS-адресам ниже."
+        "moderationText": "По вопросам модерации в RuStore, Huawei AppGallery, VK Play, Xiaomi GetApps, Samsung Galaxy Store и Google Play, а также по вопросам авторских прав используйте официальный контакт velavant@yandex.ru. Двуязычные политики RU+EN и условия использования доступны по постоянным HTTPS-адресам ниже."
       },
       "pressPage": {
         "lead": "Официальные логотипы Velavant, справка о студии, готовые описания для публикаций и чистые скриншоты игр без водяных знаков.",
@@ -241,7 +241,7 @@
           { "label": "Студия", "value": "Velavant (Велавант)" },
           { "label": "Формат", "value": "Независимая студия разработки игр и приложений" },
           { "label": "Официальный сайт", "value": "https://velavant.ru" },
-          { "label": "Контакт для прессы", "value": "support@velavant.ru" },
+          { "label": "Контакт для прессы", "value": "velavant@yandex.ru" },
           { "label": "Ключевые жанры", "value": "Пошаговая тактика, нуарные детективы, 3D-головоломки, дизельпанк-боевики, диспетчерские триллеры и браузерные аркады" },
           { "label": "Принципы", "value": "Одиночные игры без платных побед, офлайн-сборки для Android и ПК, свой визуальный материал для каждой игры" },
           { "label": "Каталог (15 проектов)", "value": "Порубежье · Crimson Dossier · Часовой Ларь · Трасса-0 · Лучелом · Проба 999 · Ночной шлюз-7 · Рунная Доска 8×8 · Шестерни и Волны · Выше борта · Шредер-Магнат · ПВЗ в час пик · Механический Разбор · Песочный Каскад · Жетонный Крах" },
@@ -264,7 +264,7 @@
         "mediaTitle": "Скриншоты и справки по играм",
         "mediaNote": "Нажмите на кадр для просмотра в полном размере; все изображения свободны от водяных знаков.",
         "pressContactTitle": "Нужен комментарий, интервью или пресс-билд?",
-        "pressContactText": "Напишите на support@velavant.ru, и мы вышлем дополнительные материалы, ключевые арты в исходном разрешении или сборку для обзора."
+        "pressContactText": "Напишите на velavant@yandex.ru, и мы вышлем дополнительные материалы, ключевые арты в исходном разрешении или сборку для обзора."
       },
       "notFound": {
         "title": "404 · Страница не найдена · Velavant",
@@ -398,7 +398,7 @@
       },
       "footer": {
         "note": "Static site with no cookies or third-party trackers",
-        "copiedToast": "Copied support@velavant.ru",
+        "copiedToast": "Copied velavant@yandex.ru",
         "telegramLabel": "Telegram",
         "vkLabel": "VK"
       },
@@ -453,11 +453,11 @@
           },
           {
             "q": "How can I submit a privacy or data deletion request (GDPR / 152-FZ)?",
-            "a": "Email support@velavant.ru with the subject \"Privacy Request\". You may request access to or deletion of any support correspondence at any time."
+            "a": "Email velavant@yandex.ru with the subject \"Privacy Request\". You may request access to or deletion of any support correspondence at any time."
           }
         ],
         "moderationTitle": "For App Store Reviewers & Rights Holders",
-        "moderationText": "For store review inquiries (RuStore, Huawei AppGallery, VK Play, Xiaomi GetApps, Samsung Galaxy Store, Google Play) or copyright matters, reach us directly at support@velavant.ru. Stable bilingual RU+EN legal URLs are listed below."
+        "moderationText": "For store review inquiries (RuStore, Huawei AppGallery, VK Play, Xiaomi GetApps, Samsung Galaxy Store, Google Play) or copyright matters, reach us directly at velavant@yandex.ru. Stable bilingual RU+EN legal URLs are listed below."
       },
       "pressPage": {
         "lead": "Official Velavant studio logos, studio fact sheet, ready-to-use press copy, and clean watermark-free game screenshots.",
@@ -467,7 +467,7 @@
           { "label": "Studio", "value": "Velavant" },
           { "label": "Type", "value": "Independent Game & App Development Studio" },
           { "label": "Official Website", "value": "https://velavant.ru" },
-          { "label": "Press Contact", "value": "support@velavant.ru" },
+          { "label": "Press Contact", "value": "velavant@yandex.ru" },
           { "label": "Focus Genres", "value": "Turn-based tactics, noir deduction mysteries, 3D mechanical puzzle boxes, dieselpunk convoy action, dispatch thrillers & browser roguelites" },
           { "label": "Principles", "value": "Single-player focus, offline Android & PC builds, bespoke visual materials for each world" },
           { "label": "Catalog (15 Titles)", "value": "Porubezhye · Crimson Dossier · Clockwork Vault · Trassa-0 · Prismforge · Proba 999 · Night Airlock-7 · Rune Board 8×8 · Gear Bastion · Over the Brim · Shred Yard · Pickup Point Rush · Bolt Sort · Sand Cascade · Token Cascade" },
@@ -490,7 +490,7 @@
         "mediaTitle": "Game Fact Cards & Screenshots",
         "mediaNote": "Click any screenshot to inspect it full-size; all frames are watermark-free.",
         "pressContactTitle": "Need a quote, interview, or review build?",
-        "pressContactText": "Email support@velavant.ru and we will provide high-resolution key art, developer commentary, or a review build."
+        "pressContactText": "Email velavant@yandex.ru and we will provide high-resolution key art, developer commentary, or a review build."
       },
       "notFound": {
         "title": "404 · Page Not Found · Velavant",

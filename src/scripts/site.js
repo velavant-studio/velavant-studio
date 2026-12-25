@@ -17,7 +17,7 @@
   // Copy email buttons
   document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var email = btn.getAttribute("data-copy-email") || "support@velavant.ru";
+      var email = btn.getAttribute("data-copy-email") || "velavant@yandex.ru";
       var copiedText = btn.getAttribute("data-copied-text") || email;
       copyToClipboard(email, copiedText);
     });
