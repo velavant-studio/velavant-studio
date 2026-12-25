@@ -108,6 +108,11 @@ function renderLayout({
     }
   }
   const safeCanonicalPath = sanitizeUrl(canonicalPath) || "/";
+  const rawYandexVerification = typeof site.yandexVerification === "string" ? site.yandexVerification.trim() : "";
+  const yandexVerificationTag =
+    safeCanonicalPath === "/" && /^[a-f0-9]{8,64}$/i.test(rawYandexVerification)
+      ? `\n  <meta name="yandex-verification" content="${escapeHtml(rawYandexVerification)}">`
+      : "";
   const statsPage = safeCanonicalPath.startsWith("/") && safeCanonicalPath.endsWith("/") ? safeCanonicalPath : "_other";
   const bodyStatsAttr = safeStatsUrl
     ? ` data-stats-url="${escapeHtml(safeStatsUrl)}" data-stats-page="${escapeHtml(statsPage)}"`
@@ -125,7 +130,7 @@ function renderLayout({
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#090B12">
+  <meta name="theme-color" content="#090B12">${yandexVerificationTag}
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${escapeHtml(safeCanonical)}">
