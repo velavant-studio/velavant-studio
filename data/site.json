@@ -5,6 +5,7 @@
   "baseUrl": "https://velavant.ru",
   "email": "support@velavant.ru",
   "telegramUrl": "https://t.me/velavant_studio",
+  "vkUrl": "https://vk.ru/velavant_studio",
   "statsIngestUrl": "https://functions.yandexcloud.net/d4el161ms2km79hghbit",
   "copyrightYear": 2026,
   "legal": {
@@ -135,6 +136,7 @@
         "copyEmail": "Скопировать почту",
         "writeEmail": "Написать письмо",
         "telegram": "Telegram студии",
+        "vk": "ВКонтакте",
         "pressKit": "Пресс-кит",
         "supportPage": "Центр поддержки",
         "backHome": "На главную",
@@ -170,7 +172,8 @@
       "footer": {
         "note": "Статический сайт без cookie и сторонних трекеров",
         "copiedToast": "Адрес support@velavant.ru скопирован",
-        "telegramLabel": "Telegram"
+        "telegramLabel": "Telegram",
+        "vkLabel": "ВКонтакте"
       },
       "supportPage": {
         "directTitle": "Прямая почта поддержки",
@@ -359,6 +362,7 @@
         "copyEmail": "Copy Email",
         "writeEmail": "Send Email",
         "telegram": "Studio Telegram",
+        "vk": "VK Community",
         "pressKit": "Press Kit",
         "supportPage": "Support Center",
         "backHome": "Back to Home",
@@ -394,7 +398,8 @@
       "footer": {
         "note": "Static site with no cookies or third-party trackers",
         "copiedToast": "Copied support@velavant.ru",
-        "telegramLabel": "Telegram"
+        "telegramLabel": "Telegram",
+        "vkLabel": "VK"
       },
       "supportPage": {
         "directTitle": "Direct Support Email",

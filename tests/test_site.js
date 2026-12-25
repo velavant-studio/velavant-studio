@@ -862,6 +862,7 @@ async function runTests() {
     for (const page of [homeRu, homeEn, projRu, projEn]) {
       const footerMatch = page.match(/<footer class="site-footer">[\s\S]*?<\/footer>/);
       assert.ok(footerMatch && footerMatch[0].includes("https://t.me/velavant_studio"), "Footer must include studio Telegram link");
+      assert.ok(footerMatch && footerMatch[0].includes("https://vk.ru/velavant_studio"), "Footer must include studio VK link");
     }
 
     assert.ok(projRu.includes('id="related"') && projRu.includes("Другие игры Velavant"), "RU project page should render related games block");
@@ -874,7 +875,9 @@ async function runTests() {
       );
 
     const homeSchemas = extractJsonLd(homeRu);
-    assert.ok(homeSchemas.some((s) => s["@type"] === "Organization"), "Home should include Organization JSON-LD");
+    const orgSchema = homeSchemas.find((s) => s["@type"] === "Organization");
+    assert.ok(orgSchema, "Home should include Organization JSON-LD");
+    assert.ok(Array.isArray(orgSchema.sameAs) && orgSchema.sameAs.includes("https://t.me/velavant_studio") && orgSchema.sameAs.includes("https://vk.ru/velavant_studio"), "Organization JSON-LD must include Telegram and VK links");
     assert.ok(homeSchemas.some((s) => s["@type"] === "WebSite"), "Home should include WebSite JSON-LD");
 
     const gameSchemas = extractJsonLd(projRu);
@@ -953,7 +956,17 @@ async function runTests() {
     assert.ok(porRu.includes('data-track="pc"'), "Porubezhye page must track PC ZIP button");
     assert.ok(porRu.includes('data-track="itch"'), "Porubezhye page must track itch.io button");
     assert.ok(homeRu.includes('data-track="tg"') && supportRu.includes('data-track="tg"'), "Telegram links must carry data-track=tg");
+    assert.ok(homeRu.includes('data-track="vk"') && supportRu.includes('data-track="vk"') && homeRu.includes("https://vk.ru/velavant_studio"), "VK links must carry data-track=vk");
     assert.ok(homeRu.includes('data-track="email"') && supportRu.includes('data-track="email"') && pressRu.includes('data-track="email"'), "Email links/buttons must carry data-track=email");
+
+    // Playgama is primary CTA on the 3 Qualification web games
+    for (const webSlug of ["vyshe-borta", "shred-yard", "pickup-rush"]) {
+      const webHtml = fs.readFileSync(path.join(ROOT_DIR, "dist", "projects", webSlug, "index.html"), "utf8");
+      assert.ok(
+        /class="btn btn-primary btn-store btn-store-playgama[^"]*"[^>]*data-store="playgama" data-track="playgama"/.test(webHtml),
+        `Playgama must be primary tracked CTA on /projects/${webSlug}/`
+      );
+    }
 
     // Honest site-level disclosures (no stale '0 счётчиков / 0 трекеров / zero-tracker')
     for (const html of [homeRu, homeEn, privacyIndex, termsPage]) {

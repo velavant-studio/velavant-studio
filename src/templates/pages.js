@@ -732,6 +732,10 @@ function renderHomePage(site, projects, lang) {
   const telegramBtn = safeTelegram
     ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeTelegram)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml(t.buttons.telegram)}</a>`
     : "";
+  const safeVk = sanitizeUrl(site.vkUrl);
+  const vkBtn = safeVk
+    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeVk)}" target="_blank" rel="noopener noreferrer" data-track="vk">${escapeHtml(t.buttons.vk || "VK")}</a>`
+    : "";
 
   return `    <section class="studio-hero">
       <div class="container studio-strip">
@@ -783,7 +787,7 @@ ${desktopShelfHtml}${webShelfHtml}
               <a class="email-box" href="mailto:${escapeHtml(site.email)}" data-track="email">${escapeHtml(site.email)}</a>
               <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}" data-track="email">${escapeHtml(t.buttons.copyEmail)}</button>
               <a class="btn btn-secondary btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}">${escapeHtml(t.buttons.pressKit)}</a>
-              ${telegramBtn}
+              ${telegramBtn}${vkBtn ? `\n              ${vkBtn}` : ""}
             </div>
           </div>
 
@@ -1751,6 +1755,7 @@ function renderSupportPage(site, projects, lang) {
   const t = site.i18n[lang];
   const sp = t.supportPage;
   const telegramUrl = sanitizeUrl(site.telegramUrl);
+  const vkUrl = sanitizeUrl(site.vkUrl);
   const bugMailto = `mailto:${site.email}?subject=${encodeURIComponent(sp.bugTemplateSubject)}`;
 
   const projectLinksHtml = projects
@@ -1806,6 +1811,7 @@ function renderSupportPage(site, projects, lang) {
               <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}" data-track="email">${escapeHtml(t.buttons.writeEmail)}</a>
               <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}" data-track="email">${escapeHtml(t.buttons.copyEmail)}</button>
               ${telegramUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(telegramUrl)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml(t.buttons.telegram)}</a>` : ""}
+              ${vkUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(vkUrl)}" target="_blank" rel="noopener noreferrer" data-track="vk">${escapeHtml(t.buttons.vk || "VK")}</a>` : ""}
             </div>
           </div>
 

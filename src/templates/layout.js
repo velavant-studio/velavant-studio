@@ -94,6 +94,7 @@ function renderLayout({
 
   const jsonLdHtml = serializeJsonLd(structuredData);
   const safeTelegramUrl = sanitizeUrl(site.telegramUrl);
+  const safeVkUrl = sanitizeUrl(site.vkUrl);
   let safeStatsUrl = "";
   const rawStatsUrl = sanitizeUrl(site.statsIngestUrl);
   if (rawStatsUrl && rawStatsUrl.startsWith("https://")) {
@@ -113,6 +114,9 @@ function renderLayout({
     : "";
   const footerTelegramLink = safeTelegramUrl
     ? `\n        <a href="${escapeHtml(safeTelegramUrl)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml((t.footer && t.footer.telegramLabel) || "Telegram")}</a>`
+    : "";
+  const footerVkLink = safeVkUrl
+    ? `\n        <a href="${escapeHtml(safeVkUrl)}" target="_blank" rel="noopener noreferrer" data-track="vk">${escapeHtml((t.footer && t.footer.vkLabel) || "VK")}</a>`
     : "";
 
   return `<!DOCTYPE html>
@@ -195,7 +199,7 @@ ${bodyHtml}
         <a href="${escapeHtml(supportUrl)}">${escapeHtml(t.nav.support)}</a>
         <a href="${escapeHtml(privacyUrl)}">${escapeHtml(t.nav.privacy)}</a>
         <a href="/terms/">${escapeHtml(t.nav.terms || "Terms")}</a>
-        <a href="${escapeHtml(pressUrl)}">${escapeHtml(t.nav.press)}</a>${footerTelegramLink}
+        <a href="${escapeHtml(pressUrl)}">${escapeHtml(t.nav.press)}</a>${footerTelegramLink}${footerVkLink}
       </div>
     </div>
   </footer>

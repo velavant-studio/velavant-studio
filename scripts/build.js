@@ -56,6 +56,7 @@ Sitemap: ${baseUrl}/sitemap.xml
 function buildStudioJsonLd(site, lang) {
   const t = site.i18n[lang] || site.i18n.ru;
   const safeTelegram = sanitizeUrl(site.telegramUrl);
+  const safeVk = sanitizeUrl(site.vkUrl);
   const logoUrl = `${site.baseUrl}${sanitizeUrl((site.brandAssets && site.brandAssets.logo512) || "/assets/brand/velavant_logo_512.png")}`;
   const org = {
     "@context": "https://schema.org",
@@ -65,8 +66,9 @@ function buildStudioJsonLd(site, lang) {
     logo: logoUrl,
     email: site.email
   };
-  if (safeTelegram) {
-    org.sameAs = [safeTelegram];
+  const sameAs = [safeTelegram, safeVk].filter(Boolean);
+  if (sameAs.length) {
+    org.sameAs = sameAs;
   }
   const website = {
     "@context": "https://schema.org",
