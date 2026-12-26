@@ -1172,6 +1172,43 @@ async function runTests() {
       r: "",
       u: ""
     });
+
+    // 9. gp and beta UTM values are allowlisted for Google Play / closed testing
+    const gpHit = runSiteJs({
+      statsUrl: ingestUrl,
+      statsPage: "/projects/porubezhye/",
+      hostname: "velavant.ru",
+      pathname: "/projects/porubezhye/",
+      search: "?utm=gp"
+    });
+    assert.equal(JSON.parse(gpHit.fetchCalls[0].init.body).u, "gp");
+    const betaHit = runSiteJs({
+      statsUrl: ingestUrl,
+      statsPage: "/projects/porubezhye/",
+      hostname: "velavant.ru",
+      pathname: "/projects/porubezhye/",
+      search: "?utm=beta"
+    });
+    assert.equal(JSON.parse(betaHit.fetchCalls[0].init.body).u, "beta");
+  });
+
+  test("project pages include TG/VK follow strip and porubezhye puts menu screenshot last", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-follow-test-"));
+    try {
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
+      const porRu = fs.readFileSync(path.join(tmpDir, "projects", "porubezhye", "index.html"), "utf8");
+      const porEn = fs.readFileSync(path.join(tmpDir, "en", "projects", "porubezhye", "index.html"), "utf8");
+      assert.ok(porRu.includes('id="follow"') && porRu.includes("project-follow-strip"));
+      assert.ok(porRu.includes('data-track="tg"') && porRu.includes('data-track="vk"'));
+      assert.ok(porRu.includes("https://t.me/velavant_studio") && porRu.includes("https://vk.ru/velavant_studio"));
+      assert.ok(porEn.includes('id="follow"') && porEn.includes("Follow Updates") && porEn.includes('data-track="tg"') && porEn.includes('data-track="vk"'));
+      const idxSkills = porRu.indexOf("05_skills.webp");
+      const idxBestiary = porRu.indexOf("06_bestiary.webp");
+      const idxMenu = porRu.indexOf("01_menu.webp");
+      assert.ok(idxSkills > 0 && idxBestiary > idxSkills && idxMenu > idxBestiary, "Porubezhye gallery should place 01_menu.webp after 05_skills and 06_bestiary");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 
   let passed = 0;

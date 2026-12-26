@@ -900,6 +900,33 @@ function renderProjectPage(site, project, lang, allProjects = []) {
     "";
   const versionText = formatProjectVersion(project.version, lang);
   const projectsSectionAnchor = isReleasedProject(project) ? "#releases" : "#in-dev";
+  const safeTelegram = sanitizeUrl(site.telegramUrl);
+  const safeVk = sanitizeUrl(site.vkUrl);
+  const followTelegramBtn = safeTelegram
+    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeTelegram)}" target="_blank" rel="noopener noreferrer" data-track="tg">${escapeHtml(t.buttons.telegram)}</a>`
+    : "";
+  const followVkBtn = safeVk
+    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeVk)}" target="_blank" rel="noopener noreferrer" data-track="vk">${escapeHtml(t.buttons.vk || "VK")}</a>`
+    : "";
+  const followSectionHtml =
+    followTelegramBtn || followVkBtn
+      ? `
+
+    <section class="section" id="follow">
+      <div class="container">
+        <div class="project-follow-strip">
+          <div class="project-follow-copy">
+            <h2>${escapeHtml(pp.followTitle || (lang === "ru" ? "Следить за обновлениями" : "Follow Updates"))}</h2>
+            <p>${escapeHtml(pp.followNote || (lang === "ru" ? "Анонсы патчей, новые офлайн-игры и заметки из разработки без спама." : "Patch notes, new offline releases, and dev logs with no spam."))}</p>
+          </div>
+          <div class="actions">
+            ${followTelegramBtn}${followVkBtn ? `\n            ${followVkBtn}` : ""}
+          </div>
+        </div>
+      </div>
+    </section>`
+      : "";
+
   const relatedProjects = pickRelatedProjects(project, allProjects, 3);
   const relatedSectionHtml =
     relatedProjects.length > 0
@@ -1028,7 +1055,7 @@ function renderProjectPage(site, project, lang, allProjects = []) {
           </div>
         </div>
       </div>
-    </section>${relatedSectionHtml}
+    </section>${followSectionHtml}${relatedSectionHtml}
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="${escapeHtml(pp.galleryTitle)}">
       <div class="lightbox-inner">

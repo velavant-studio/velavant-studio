@@ -1421,6 +1421,38 @@ a:hover > .cta-arrow {
   margin: 0;
 }
 
+.project-follow-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+}
+
+.project-follow-copy {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.project-follow-copy h2 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+
+.project-follow-copy p {
+  font-size: 15px;
+  line-height: 1.52;
+  color: var(--ink-2);
+  margin: 0;
+}
+
 /* Matte Lightbox */
 .lightbox {
   position: fixed;
@@ -2152,6 +2184,7 @@ a:hover > .cta-arrow {
   .contact-strip,
   .doc-card,
   .privacy-callout,
+  .project-follow-strip,
   .press-project-card,
   .not-found-box {
     padding: 18px 16px;
@@ -2168,6 +2201,10 @@ a:hover > .cta-arrow {
   .email-pill-group {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .project-follow-strip .actions {
+    width: 100%;
   }
 
   .actions .btn,

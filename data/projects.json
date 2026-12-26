@@ -54,18 +54,6 @@
           }
         },
         {
-          "src": "/assets/projects/porubezhye/01_menu.webp",
-          "aspect": "portrait",
-          "alt": {
-            "ru": "Порубежье: главное меню с живой 2.5D-диорамой Марены и Острога",
-            "en": "Porubezhye: main menu featuring the animated 2.5D Marena diorama"
-          },
-          "caption": {
-            "ru": "Главное меню и 2.5D-диорама стужи Марены",
-            "en": "Main menu and Marena's living 2.5D winter diorama"
-          }
-        },
-        {
           "src": "/assets/projects/porubezhye/05_skills.webp",
           "aspect": "portrait",
           "alt": {
@@ -87,6 +75,18 @@
           "caption": {
             "ru": "Бестиарий и былины: существа, приметы и предания",
             "en": "Bestiary and folklore: creatures, omens, and chronicles"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/01_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье: главное меню с живой 2.5D-диорамой Марены и Острога",
+            "en": "Porubezhye: main menu featuring the animated 2.5D Marena diorama"
+          },
+          "caption": {
+            "ru": "Главное меню и 2.5D-диорама стужи Марены",
+            "en": "Main menu and Marena's living 2.5D winter diorama"
           }
         }
       ]

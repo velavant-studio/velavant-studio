@@ -168,7 +168,9 @@
         "wipLabel": "WORK IN PROGRESS",
         "relatedTitle": "Другие игры Velavant",
         "relatedNote": "Ещё одиночные проекты студии для Android, ПК и браузера",
-        "relatedAllCta": "Весь каталог"
+        "relatedAllCta": "Весь каталог",
+        "followTitle": "Следить за обновлениями",
+        "followNote": "Анонсы патчей, новые офлайн-игры и заметки из разработки без спама."
       },
       "footer": {
         "note": "Статический сайт без cookie и сторонних трекеров",
@@ -394,7 +396,9 @@
         "wipLabel": "WORK IN PROGRESS",
         "relatedTitle": "More Games by Velavant",
         "relatedNote": "Explore more single-player titles for Android, PC, and browser",
-        "relatedAllCta": "Full Catalog"
+        "relatedAllCta": "Full Catalog",
+        "followTitle": "Follow Updates",
+        "followNote": "Patch notes, new offline releases, and dev logs with no spam."
       },
       "footer": {
         "note": "Static site with no cookies or third-party trackers",

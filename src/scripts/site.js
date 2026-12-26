@@ -297,6 +297,8 @@
       rustore: 1,
       appgallery: 1,
       playgama: 1,
+      gp: 1,
+      beta: 1,
       yt: 1,
       shorts: 1,
       clips: 1,
