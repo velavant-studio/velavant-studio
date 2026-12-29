@@ -625,7 +625,7 @@
       "fullTitle": "Багровое досье: Нуар-детектив",
       "statusLabel": "Релиз v1.2.3 · Android / ПК",
       "genre": "Нуарный детектив-дедукция · Офлайн",
-      "shortDesc": "Нуарный детектив-дедукция в духе Golden Idol и Obra Dinn, только под телефон и ПК. Свидетели врут, игра не водит за руку: осматривайте комнаты, крутите вещдоки руками, ломайте алиби на очной ставке и сами заполняйте «Вывод I» в протоколе следствия. Полностью офлайн, без рекламы и доната.",
+      "shortDesc": "Камерный нуарный детектив-дедукция для телефона и ПК. Свидетели врут, игра не водит за руку: осматривайте комнаты, крутите вещдоки руками, ломайте алиби на очной ставке и сами заполняйте «Вывод I» в протоколе следствия. Полностью офлайн, без рекламы и доната.",
       "longDesc": [
         "Делал «Багровое досье» для тех, кому в детективах не хватает настоящей работы головой без подсвеченных ответов и угадайки. Архив 1928-1936 годов начинается с убийства в запертом изнутри кабинете барона Вайса, а дальше ниточки тянутся через поддельные векселя, кинохронику, маяк и ночной экспресс к единой тайной сети «Алая Пломба».",
         "Здесь нельзя просто прокликать диалоги до победы: нужно осматривать сцены, вытаскивать факты из протоколов, руками вскрывать часы, замки и сургучные конверты, ловить подозреваемых на лжи в озвученных допросах и самому вписывать имена, время и мотив в бланк вердикта. Вся игра выдержана в мрачном стиле ночного кабинета под лампой, бумаги верже и тушевой гравюры, а для тех, кто любит пожёстче, есть режим «Чистый сыщик» вообще без наводок."
@@ -641,7 +641,7 @@
       "features": [
         {
           "title": "Честная дедукция без спойлеров",
-          "text": "Как в Golden Idol и Obra Dinn, хронологию ночи, мотивы и имена виновных нужно сложить самому прямо в протоколе следствия. Защита от слепого перебора и режим «Чистый сыщик» не дают прокликать ответ наугад."
+          "text": "Хронологию ночи, мотивы и имена виновных нужно сложить самому прямо в протоколе следствия, без подсказок за ручку. Защита от слепого перебора и режим «Чистый сыщик» не дают прокликать ответ наугад."
         },
         {
           "title": "Тактильные вещдоки руками",
@@ -692,7 +692,7 @@
       "fullTitle": "Crimson Dossier: Noir Deduction Mystery",
       "statusLabel": "Release v1.2.3 · Android / PC",
       "genre": "Noir Deduction Detective · Offline",
-      "shortDesc": "A tactile noir deduction game in the spirit of Golden Idol and Obra Dinn, built for Android and Windows PC. Witnesses lie and the UI never spoils answers: search crime scenes, work physical evidence by hand, break alibis in voiced confrontations, and fill in each case protocol yourself. Offline, with no ads or IAP.",
+      "shortDesc": "A tactile noir deduction mystery built for Android and Windows PC. Witnesses lie and the UI never spoils answers: search crime scenes, work physical evidence by hand, break alibis in voiced confrontations, and fill in each case protocol yourself. Offline, with no ads or IAP.",
       "longDesc": [
         "Crimson Dossier is made for players who want real detective work instead of glowing hint buttons and dialogue click-throughs. Starting with a locked-room murder in Baron Weiss's 1928 study, the archive stretches through forged promissory notes, a coastal lighthouse, and a night express toward a single shadow network called the Crimson Seal.",
         "You search engraved rooms, pull key facts out of witness protocols, open pocket watches, locks, and wax-sealed envelopes by hand, expose lies during voiced interrogations, and write names, times, and motives straight into the verdict protocol. Presented in a late-night desk aesthetic of warm lamp light, laid paper, and crimson wax, with an optional no-hints Pure Detective mode."
@@ -708,7 +708,7 @@
       "features": [
         {
           "title": "True Deduction Without Spoilers",
-          "text": "Inspired by Golden Idol and Obra Dinn, you piece together timelines, motives, and culprits directly inside the case protocol. Anti-brute-force rules and Pure Detective mode keep guesswork out of the way."
+          "text": "With no hand-holding or highlighted answers, you piece together timelines, motives, and culprits directly inside the case protocol. Anti-brute-force rules and Pure Detective mode keep guesswork out of the way."
         },
         {
           "title": "Hands-On Physical Evidence",
@@ -3766,7 +3766,7 @@
       "genre": "Ритм-менеджер · Симулятор ПВЗ · HTML5",
       "shortDesc": "Встань за берёзовую стойку ПВЗ #07: сканируй ячейки A1–D5, разруливай примерочные и за 2 секунды лови подмены на возврате, от кирпича вместо смартфона до сорванной пломбы.",
       "longDesc": [
-        "Бодрый симулятор пункта выдачи у дома в духе Good Pizza, Great Pizza и Papers, Please. Клиенты выкрикивают коды полок, посылки летят под звонкий «пик!» сканера, в примерочных звенят шторки, а на полу растёт новая поставка.",
+        "Бодрый ритм-симулятор пункта выдачи заказов у дома с ручной проверкой возвратов. Клиенты выкрикивают коды полок, посылки летят под звонкий «пик!» сканера, в примерочных звенят шторки, а на полу растёт новая поставка.",
         "Никакого автопилота: каждый спорный возврат сверяй вручную с эталоном по весу, штрихкоду, пломбе, бирке или следам носки. Пройди 15 смен и 3 босс-дня («День зарплаты», «1 Сентября», «Чёрная пятница»), прокачай 9 улучшений ПВЗ до 20 ячеек и открой бесконечную «Сверхурочную»."
       ],
       "tags": [
@@ -3821,7 +3821,7 @@
       "genre": "Time Management · Parcel Counter Sim · HTML5",
       "shortDesc": "Step behind the birch counter of Hub #07: scan shelf slots A1–D5, juggle fitting rooms, and catch return scams in 2 seconds, from bricks in smartphone boxes to torn security seals.",
       "longDesc": [
-        "Inspired by Good Pizza, Great Pizza and Papers, Please, Pickup Point Rush puts you in charge of a bustling neighborhood parcel shop. Customers call out rack codes, scanners beep on combo streaks, fitting room curtains swish, and delivery vans pile boxes onto the floor.",
+        "A brisk neighborhood parcel-counter rhythm sim with hands-on return inspections. Customers call out rack codes, scanners beep on combo streaks, fitting room curtains swish, and delivery vans pile boxes onto the floor.",
         "No autopilot: manually cross-check every suspicious return against the reference card for weight, barcode, seal, tag, or wear clues. Clear 15 shifts and 3 Boss Days (Payday, Back to School, Black Friday), grow your hub across 9 upgrades up to 20 slots, and unlock endless Overtime mode."
       ],
       "tags": [
