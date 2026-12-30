@@ -384,7 +384,16 @@ async function runTests() {
             en: "In Huawei AppGallery review · coming soon"
           }
         },
-        ...cd.storeBadges.filter((b) => b.id !== "appgallery")
+        {
+          id: "rustore",
+          store: "rustore",
+          tone: "soon",
+          label: {
+            ru: "Готовится к релизу в RuStore",
+            en: "Preparing for RuStore release"
+          }
+        },
+        ...cd.storeBadges.filter((b) => b.id !== "appgallery" && b.id !== "rustore")
       ];
       for (const st of cd.stores) {
         if (st.id === "appgallery") {
@@ -459,6 +468,7 @@ async function runTests() {
       assert.ok(homeRu.body.includes('rel="preload" href="/assets/fonts/alegreya-sans-400.woff2"'), "Head should preload local Alegreya Sans WOFF2");
       assert.ok(!homeRu.body.includes("ambient-grid") && !homeRu.body.includes("hero-emblem-card") && !homeRu.body.includes("eyebrow-star"), "Home must be free of SaaS/AI slop markup");
       assert.ok(homeRu.body.includes("btn-store-rustore") && homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore CTA should render on home spotlight");
+      assert.ok(homeRu.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"), "Live Crimson Dossier RuStore CTA should render on home page");
       assert.ok(homeRu.body.includes("btn-store-appgallery") && homeRu.body.includes("https://appgallery.huawei.com/app/C120199129"), "Live Crimson Dossier AppGallery link should render on home page");
       assert.ok(homeRu.body.includes("https://appgallery.huawei.com/app/C120187991") && homeRu.body.includes("https://appgallery.huawei.com/app/C120269291") && homeRu.body.includes("https://appgallery.huawei.com/app/C120269299"), "Live AppGallery links for Clockwork Vault, Proba 999, and Shlyuz-7 should render on home page");
       assert.ok(homeRu.body.includes("На модерации: Huawei AppGallery"), "Spotlight should show compact quiet moderation status line");
@@ -473,7 +483,10 @@ async function runTests() {
       assert.ok(homeRu.body.includes('data-game-card="gear-bastion" data-bucket="soon"') && homeRu.body.includes('data-game-card="vyshe-borta" data-bucket="soon"') && homeRu.body.includes('data-game-card="shred-yard" data-bucket="soon"') && homeRu.body.includes('data-game-card="pickup-rush" data-bucket="soon"') && homeRu.body.includes('data-game-card="rune-blast" data-bucket="soon"'), "Web titles should be in In Development section");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"), "Porubezhye APK CTA should render on spotlight");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/ChasovoyLar.apk"), "Released Chasovoy Lar APK CTA should render on home page");
-      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
+      const cdPageRu = await httpGet(port, "/projects/crimson-dossier/");
+      assert.equal(cdPageRu.status, 200);
+      assert.ok(cdPageRu.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"), "Crimson Dossier page should link to RuStore");
+      assert.ok(cdPageRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"), "Crimson Dossier page should keep direct APK CTA");
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Trassa0.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Prismforge.apk"));
       assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk"));
@@ -495,9 +508,12 @@ async function runTests() {
       assert.ok(homeEn.body.includes("In Development") && homeEn.body.includes('id="comingSoonGrid"'), "EN home should render In Development section");
       assert.ok(homeEn.body.includes("/assets/projects/prismforge/cover_en.webp") && homeEn.body.includes("/assets/projects/proba-999/cover_en.webp"), "EN home should use localized cover_en.webp assets");
       assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.porubezhye.game"), "Live Porubezhye RuStore CTA should render on EN spotlight");
+      assert.ok(homeEn.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"), "Live Crimson Dossier RuStore CTA should render on EN home");
       assert.ok(homeEn.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(homeEn.body.includes("APK · 67 MB"));
-      assert.ok(homeEn.body.includes("APK · 74 MB"));
+      const cdPageEn = await httpGet(port, "/en/projects/crimson-dossier/");
+      assert.equal(cdPageEn.status, 200);
+      assert.ok(cdPageEn.body.includes("74 MB") && cdPageEn.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
       assert.ok(homeEn.body.includes("APK · 54 MB"));
 
@@ -522,11 +538,13 @@ async function runTests() {
       const cdProj = await httpGet(port, "/projects/crimson-dossier/");
       assert.equal(cdProj.status, 200);
       assert.ok(cdProj.body.includes("Алая Пломба"));
+      assert.ok(cdProj.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"));
+      assert.ok(cdProj.body.includes("btn-store-rustore"));
       assert.ok(cdProj.body.includes("https://appgallery.huawei.com/app/C120199129"));
       assert.ok(cdProj.body.includes("btn-store-appgallery"));
       assert.ok(cdProj.body.includes("CrimsonDossier-Windows.zip"));
       assert.ok(!cdProj.body.includes("На модерации в Huawei AppGallery"));
-      assert.ok(cdProj.body.includes("Готовится к релизу в RuStore"));
+      assert.ok(!cdProj.body.includes("Готовится к релизу в RuStore"));
       assert.ok(cdProj.body.includes("CrimsonDossier.apk"));
       assert.ok(cdProj.body.includes("ru.velavant.crimson_dossier"));
 

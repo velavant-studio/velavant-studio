@@ -473,10 +473,25 @@
     },
     "stores": [
       {
+        "id": "rustore",
+        "type": "rustore",
+        "available": true,
+        "primary": true,
+        "url": "https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier",
+        "sublabel": {
+          "ru": "Скачать в",
+          "en": "Download on"
+        },
+        "label": {
+          "ru": "RuStore",
+          "en": "RuStore"
+        }
+      },
+      {
         "id": "appgallery",
         "type": "appgallery",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://appgallery.huawei.com/app/C120199129",
         "sublabel": {
           "ru": "Доступно в",
@@ -525,21 +540,6 @@
         }
       },
       {
-        "id": "rustore",
-        "type": "rustore",
-        "available": false,
-        "primary": false,
-        "url": "",
-        "sublabel": {
-          "ru": "Скачать в",
-          "en": "Download on"
-        },
-        "label": {
-          "ru": "RuStore",
-          "en": "RuStore"
-        }
-      },
-      {
         "id": "vkplay",
         "type": "vkplay",
         "available": false,
@@ -563,15 +563,6 @@
         "label": {
           "ru": "На модерации в VK Play (ПК) · скоро в каталоге",
           "en": "In VK Play review (PC) · coming soon"
-        }
-      },
-      {
-        "id": "rustore",
-        "store": "rustore",
-        "tone": "soon",
-        "label": {
-          "ru": "Готовится к релизу в RuStore",
-          "en": "Preparing for RuStore release"
         }
       }
     ],
