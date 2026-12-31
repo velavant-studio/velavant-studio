@@ -513,7 +513,7 @@ async function runTests() {
       assert.ok(homeEn.body.includes("APK · 67 MB"));
       const cdPageEn = await httpGet(port, "/en/projects/crimson-dossier/");
       assert.equal(cdPageEn.status, 200);
-      assert.ok(cdPageEn.body.includes("74 MB") && cdPageEn.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"));
+      assert.ok(cdPageEn.body.includes("75 MB") && cdPageEn.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"));
       assert.ok(homeEn.body.includes("APK · 48 MB"));
       assert.ok(homeEn.body.includes("APK · 54 MB"));
 

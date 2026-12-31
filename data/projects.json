@@ -403,7 +403,7 @@
     "featured": true,
     "order": 2,
     "packageId": "ru.velavant.crimson_dossier",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "ageRating": "16+",
     "platforms": [
       "Android",
@@ -527,8 +527,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~74 МБ)",
-          "en": "Download APK (Android, ~74 MB)"
+          "ru": "Скачать APK (Android, ~75 МБ)",
+          "en": "Download APK (Android, ~75 MB)"
         }
       },
       {
@@ -632,7 +632,7 @@
     "ru": {
       "title": "Багровое досье",
       "fullTitle": "Багровое досье: Нуар-детектив",
-      "statusLabel": "Релиз v1.2.3 · Android / ПК",
+      "statusLabel": "Релиз v1.2.4 · Android / ПК",
       "genre": "Нуарный детектив-дедукция · Офлайн",
       "shortDesc": "Камерный нуарный детектив-дедукция для телефона и ПК. Свидетели врут, игра не водит за руку: осматривайте комнаты, крутите вещдоки руками, ломайте алиби на очной ставке и сами заполняйте «Вывод I» в протоколе следствия. Полностью офлайн, без рекламы и доната.",
       "longDesc": [
@@ -645,7 +645,7 @@
         "Офлайн",
         "Русская озвучка"
       ],
-      "storesNote": "Бесплатно, без рекламы и покупок · Android (Huawei AppGallery, APK ~74 МБ) и ПК (Windows ~63 МБ, itch.io) · VK Play на проверке, готовится выход в RuStore",
+      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, Huawei AppGallery, APK ~75 МБ) и ПК (Windows ~63 МБ, itch.io) · VK Play на проверке",
       "coverAlt": "Багровое досье: ночной особняк под дождём и стол сыщика с газетой, часами и конвертом с багровой сургучной печатью",
       "features": [
         {
@@ -680,7 +680,7 @@
         },
         {
           "label": "Размер и память",
-          "value": "APK ~74 МБ · Windows ZIP ~63 МБ · ~160 МБ свободного места"
+          "value": "APK ~75 МБ · Windows ZIP ~63 МБ · ~160 МБ свободного места"
         },
         {
           "label": "Интернет",
@@ -699,7 +699,7 @@
     "en": {
       "title": "Crimson Dossier",
       "fullTitle": "Crimson Dossier: Noir Deduction Mystery",
-      "statusLabel": "Release v1.2.3 · Android / PC",
+      "statusLabel": "Release v1.2.4 · Android / PC",
       "genre": "Noir Deduction Detective · Offline",
       "shortDesc": "A tactile noir deduction mystery built for Android and Windows PC. Witnesses lie and the UI never spoils answers: search crime scenes, work physical evidence by hand, break alibis in voiced confrontations, and fill in each case protocol yourself. Offline, with no ads or IAP.",
       "longDesc": [
@@ -712,7 +712,7 @@
         "Offline",
         "Voiced Suspects"
       ],
-      "storesNote": "Free with no ads or IAP · Android (Huawei AppGallery, direct APK ~74 MB) and PC (Windows ~63 MB, itch.io) · In VK Play review (PC), RuStore release coming soon",
+      "storesNote": "Free with no ads or IAP · Android (RuStore, Huawei AppGallery, direct APK ~75 MB) and PC (Windows ~63 MB, itch.io) · In VK Play review (PC)",
       "coverAlt": "Crimson Dossier: rain-swept manor and detective desk with newspaper, pocket watch, and wax-sealed envelope",
       "features": [
         {
@@ -747,7 +747,7 @@
         },
         {
           "label": "Download & Storage",
-          "value": "~74 MB APK · ~63 MB Windows ZIP · ~160 MB free space"
+          "value": "~75 MB APK · ~63 MB Windows ZIP · ~160 MB free space"
         },
         {
           "label": "Connection",
