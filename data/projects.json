@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.1.8",
+    "version": "1.2.0",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -114,8 +114,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~113 МБ)",
-          "en": "Download APK (Android, ~113 MB)"
+          "ru": "Скачать APK (Android, ~147 МБ)",
+          "en": "Download APK (Android, ~147 MB)"
         }
       },
       {
@@ -125,8 +125,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~112 МБ)",
-          "en": "Download for PC (Windows, ~112 MB)"
+          "ru": "Скачать для ПК (Windows, ~145 МБ)",
+          "en": "Download for PC (Windows, ~145 MB)"
         }
       },
       {
@@ -196,18 +196,34 @@
       }
     ],
     "privacy": {
-      "effectiveDate": "2026-12-27",
+      "effectiveDate": "2026-12-31",
       "effectiveDateDisplay": {
-        "ru": "27 декабря 2026 г.",
-        "en": "December 27, 2026"
+        "ru": "31 декабря 2026 г.",
+        "en": "December 31, 2026"
       },
       "collectsData": false,
-      "offlineOnly": true,
+      "offlineOnly": false,
       "hasAccounts": false,
       "hasAds": false,
-      "hasIap": false,
-      "hasThirdPartySdk": false,
+      "hasIap": true,
+      "hasThirdPartySdk": true,
       "permissionsCount": 1,
+      "permissionsCountDisplay": {
+        "ru": "1 в офлайн-сборке AppGallery и прямом APK (VIBRATE); до 5 в сборке RuStore с официальным RuStore Pay SDK",
+        "en": "1 in offline AppGallery and direct APK build (VIBRATE); up to 5 in RuStore build with official RuStore Pay SDK"
+      },
+      "modeSummary": {
+        "ru": "Офлайн-игра · без рекламы · опциональная поддержка в RuStore",
+        "en": "Offline Game · No Ads · Optional Support in RuStore"
+      },
+      "iapDeclaration": {
+        "ru": "Внутриигровые покупки: отсутствуют в сборках AppGallery, прямом APK и ПК; в сборке для RuStore доступна строго добровольная поддержка автора через официальный RuStore Pay SDK (без рекламы и без влияния на баланс).",
+        "en": "In-app purchases: none in AppGallery, direct APK, and PC builds; the RuStore build includes an optional voluntary developer-support tip via the official RuStore Pay SDK (no ads and no gameplay impact)."
+      },
+      "sdkDeclaration": {
+        "ru": "Сторонние SDK: 0 в сборках AppGallery, прямом APK и ПК; в сборке для RuStore встроен только официальный платёжный модуль RuStore Pay SDK (ООО «Много приложений»), без рекламных и сторонних трекеров.",
+        "en": "Third-party SDKs: 0 in AppGallery, direct APK, and PC builds; the RuStore build embeds only the official RuStore Pay SDK (OOO Mnogo Prilozheniy), with zero ad networks or third-party trackers."
+      },
       "storesTargeted": [
         "RuStore",
         "Huawei AppGallery",
@@ -216,38 +232,40 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Текущая сборка игры полностью автономна: 0 сетевых и файловых разрешений (запрашивается только VIBRATE для отключаемого виброотклика в бою), без учётных записей и сторонних трекеров. Прогресс хранится локально на устройстве.",
-        "en": "The current release is 100% offline: 0 network or storage permissions (only android.permission.VIBRATE for optional toggleable haptics), no accounts, and no third-party tracking SDKs. Saves are stored locally on your device."
+        "ru": "Весь игровой процесс и сюжетная кампания работают полностью офлайн, без учётных записей, рекламы и серверов Velavant. Сборки для Huawei AppGallery, прямой APK с velavant.ru и версия для ПК не имеют сетевых разрешений и платёжных SDK. В сборку для RuStore встроен исключительно официальный модуль RuStore Pay SDK для добровольной поддержки разработки; сохранения и настройки всегда хранятся локально на устройстве.",
+        "en": "All gameplay and the story campaign work completely offline with no accounts, ads, or Velavant backend servers. Builds for Huawei AppGallery, the direct APK from velavant.ru, and PC have zero network permissions and zero billing SDKs. The RuStore build embeds only the official RuStore Pay SDK for optional voluntary support; saves and settings are always stored locally on your device."
       },
       "permissions": {
         "ru": [
-          "Приложение запрашивает только одно системное разрешение Android - android.permission.VIBRATE, используемое исключительно для отключаемого виброотклика в бою и интерфейсе (переключатель «Вибрация» в Настройках и паузе). Сетевых, файловых и личных разрешений (интернет, геолокация, камера, микрофон, контакты, телефон, внешнее хранилище) приложение не запрашивает.",
+          "Офлайн-сборка (Huawei AppGallery и прямой APK с velavant.ru): запрашивается только одно системное разрешение — android.permission.VIBRATE (отключаемый виброотклик в бою и интерфейсе). Сетевых, файловых и личных разрешений нет.",
+          "Сборка для RuStore: помимо android.permission.VIBRATE, официальный модуль RuStore Pay SDK и базовые компоненты AndroidX добавляют системные разрешения android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.RECEIVE_BOOT_COMPLETED и ru.porubezhye.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION — они используются исключительно для открытия официальной платёжной шторки RuStore и проверки статуса добровольного платежа. Доступа к контактам, геолокации, камере, микрофону или внешнему хранилищу приложение не запрашивает.",
           "Локальное чтение датчика акселерометра устройства (не требует системного разрешения Android) используется исключительно в оперативной памяти для визуального эффекта параллакса на главном экране; показания датчика не сохраняются и не передаются за пределы устройства."
         ],
         "en": [
-          "The application requests only a single Android system permission - android.permission.VIBRATE - used solely for optional in-game haptic feedback (can be disabled via the Vibration toggle in Settings and Pause). Zero network, storage, or personal-data permissions (internet, location, camera, microphone, contacts, phone state, or external storage) are requested.",
+          "Offline build (Huawei AppGallery and direct APK from velavant.ru): requests only a single Android permission — android.permission.VIBRATE (optional toggleable haptics). Zero network, storage, or personal-data permissions.",
+          "RuStore build: in addition to android.permission.VIBRATE, the official RuStore Pay SDK and AndroidX components declare android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.RECEIVE_BOOT_COMPLETED, and ru.porubezhye.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION solely to launch the official RuStore payment sheet and verify voluntary support purchases. The app never requests contacts, location, camera, microphone, or external storage permissions.",
           "Local reading of the device accelerometer sensor (requires no Android system permission) is processed exclusively in volatile memory for the main menu parallax tilt effect; sensor readings are never stored or transmitted off the device."
         ]
       },
       "storage": {
-        "ru": "Файлы сохранений кампании, настроек и «Свитка деяний» создаются и хранятся исключительно локально в изолированной памяти приложения на устройстве пользователя. Они никогда не отправляются на внешние серверы и полностью удаляются при очистке данных приложения или его деинсталляции в настройках ОС.",
-        "en": "Campaign saves, settings, and Chronicle records are stored exclusively on the user's device inside the application's private sandboxed storage. They are never transmitted to external servers and are deleted automatically when you clear app data or uninstall the game."
+        "ru": "Файлы сохранений кампании, настроек, «Свитка деяний» и локальная отметка добровольной поддержки создаются и хранятся исключительно локально в изолированной памяти приложения на устройстве пользователя. Они никогда не отправляются на серверы Velavant и полностью удаляются при очистке данных приложения или его деинсталляции в настройках ОС.",
+        "en": "Campaign saves, settings, Chronicle records, and any local supporter badge flag are stored exclusively on the user's device inside the application's private sandboxed storage. They are never sent to Velavant servers and are removed automatically when you clear app data or uninstall the game."
       },
       "networkAndThirdParties": {
-        "ru": "В текущую офлайн-сборку игры не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Приложение не устанавливает сетевых соединений. Если в будущих обновлениях будут добавлены сетевые функции или рекламные SDK, данная политика будет обновлена до их публикации. Магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические данные загрузки и обновлений согласно собственным политикам конфиденциальности.",
-        "en": "The current offline build contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or social plugins, and makes no network connections. If future updates introduce online features or ad SDKs, this policy will be updated prior to release. App stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical installation and update metadata under their own privacy policies."
+        "ru": "Рекламные сети, краш-репортеры и сторонние трекеры отсутствуют во всех сборках игры. Сборка для Huawei AppGallery, прямой APK и версия для ПК не устанавливают сетевых соединений. В сборке для RuStore сетевое взаимодействие выполняется исключительно официальным RuStore Pay SDK (ООО «Много приложений») при открытии экрана «Поддержать автора» и проверке статуса платежа. Если пользователь добровольно включает опцию «Указать мой ник в титрах», введённый игровой псевдоним (одно слово без ФИО и контактов) сохраняется локально и передаётся в служебном поле заказа RuStore (developerPayload) для формирования титров будущих обновлений. Магазины приложений (RuStore, Huawei AppGallery, Google Play и др.) обрабатывают данные аккаунта, установок и платежей согласно собственным политикам конфиденциальности.",
+        "en": "Ad networks, crash reporters, and third-party tracking SDKs are absent from all builds. Huawei AppGallery, direct APK, and PC builds make zero network connections. In the RuStore build, network requests occur solely through the official RuStore Pay SDK (OOO Mnogo Prilozheniy) when you open the voluntary Support screen or check payment status. If you optionally opt in to display a nickname in the credits, the single-word gaming handle you enter (no real name or contacts) is stored locally and attached to the RuStore order metadata (developerPayload) to include in future credits. App stores independently handle account, installation, and billing data under their own privacy policies."
       },
       "children": {
-        "ru": "Возрастной рейтинг игры: 12+. Приложение не собирает персональные данные и не имеет сетевых функций, поэтому не собирает сведений о детях и соответствует требованиям 152-ФЗ, COPPA и GDPR по защите несовершеннолетних.",
-        "en": "The game carries a 12+ age rating. Because the app collects zero personal data and has no network features, it never knowingly collects information from children and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
+        "ru": "Возрастной рейтинг игры: 12+. Приложение не собирает персональные данные детей на серверах разработчика, не содержит рекламы и соответствует требованиям 152-ФЗ, COPPA и GDPR. Добровольные покупки в сборке RuStore защищены платёжной авторизацией магазина и родительским контролем устройства.",
+        "en": "The game carries a 12+ age rating. The app collects zero personal data from children on developer servers, contains no ads, and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ. Optional voluntary tips in the RuStore build are gated by store billing authentication and device parental controls."
       }
     },
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "Релиз v1.1.8 · Android / ПК",
+      "statusLabel": "Релиз v1.2.0 · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
-      "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и доната.",
+      "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и пейволлов.",
       "longDesc": [
         "Делал «Порубежье» для тех, кто скучает по вдумчивым пошаговым боям без таймеров, энергии и сундуков. На карте похода ты выбираешь дорогу, разбираешь моральные развилки и тянешь Острог, а в бою всё решает позиция: костры греют своих и обжигают врага при отбросе, тонкий лёд трещит под ногами, а сильные удары нечисти видны заранее.",
         "Главная фишка - «Ведание нечисти». Упырей, волколаков, навок и колдунов не нужно закликивать в лоб: прямо по ходу схваток ты раскрываешь их приметы, подбираешь обереги и заходишь с нужной стороны. Вся графика выдержана в книжной манере под старые русские сказки, а сюжетный Акт I полностью озвучен на русском."
@@ -258,7 +276,7 @@
         "Офлайн",
         "Под одну руку"
       ],
-      "storesNote": "Бесплатно, без рекламы и покупок · Android (RuStore, APK ~113 МБ) и ПК (Windows, itch.io) · Huawei AppGallery и VK Play на проверке",
+      "storesNote": "Бесплатно, без рекламы и пейволлов (в RuStore есть добровольная поддержка автора) · Android (RuStore, прямой офлайн-APK ~147 МБ) и ПК (Windows ~145 МБ, itch.io) · Huawei AppGallery и VK Play на проверке",
       "coverAlt": "Порубежье: воевода Долослав и хозяйка стужи Марена на фоне заснеженного Острога",
       "features": [
         {
@@ -293,15 +311,15 @@
         },
         {
           "label": "Память",
-          "value": "От 2 ГБ ОЗУ · ~250 МБ свободного места"
+          "value": "От 2 ГБ ОЗУ · ~320 МБ свободного места"
         },
         {
           "label": "Интернет",
-          "value": "Не требуется (офлайн)"
+          "value": "Не требуется для игры (в RuStore — только для добровольной поддержки)"
         },
         {
           "label": "Разрешения Android",
-          "value": "Только VIBRATE (отключаемая вибрация, 0 сетевых)"
+          "value": "Только VIBRATE в офлайн APK / AppGallery; в RuStore добавлен официальный RuStore Pay SDK"
         },
         {
           "label": "Язык игры",
@@ -312,7 +330,7 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "Release v1.1.8 · Android / PC",
+      "statusLabel": "Release v1.2.0 · Android / PC",
       "genre": "Turn-based Slavic Tactics · Offline",
       "shortDesc": "An old-school turn-based hex tactics game steeped in dark Slavic folklore and built for one-handed portrait play. Rebuild your frontier fortress, raise a warband, and exploit folklore omens instead of brute-forcing fights. Completely offline, with no ads or paywalls.",
       "longDesc": [
@@ -325,7 +343,7 @@
         "Offline",
         "One-Hand Play"
       ],
-      "storesNote": "Free with no ads or IAP · Android (RuStore, direct APK ~113 MB) and PC (Windows, itch.io) · Huawei AppGallery and VK Play in review",
+      "storesNote": "Free with no ads or paywalls (optional developer tip in RuStore) · Android (RuStore, direct offline APK ~147 MB) and PC (Windows ~145 MB, itch.io) · Huawei AppGallery and VK Play in review",
       "coverAlt": "Porubezhye: Voivode Doloslav and frost spirit Marena before the snowbound timber Ostrog",
       "features": [
         {
@@ -360,15 +378,15 @@
         },
         {
           "label": "Memory & Storage",
-          "value": "2 GB RAM · ~250 MB free space"
+          "value": "2 GB RAM · ~320 MB free space"
         },
         {
           "label": "Connection",
-          "value": "Not required (offline)"
+          "value": "Not required for gameplay (RuStore build uses network only for optional tip)"
         },
         {
           "label": "Android Permissions",
-          "value": "VIBRATE only (toggleable haptics, 0 network)"
+          "value": "VIBRATE only in offline APK / AppGallery; RuStore build adds official RuStore Pay SDK"
         },
         {
           "label": "In-game Language",

@@ -1379,7 +1379,9 @@ function renderProjectPrivacyPage(site, project) {
   const dataDeclarationRu = [
     priv.collectsData === false
       ? hasPlatformSdkOrAds
-        ? "Персональные данные на серверах Velavant: <strong>не собираются</strong> (технические и рекламные идентификаторы могут обрабатываться исключительно официальным SDK площадки, см. раздел 5)."
+        ? priv.hasAds
+          ? "Персональные данные на серверах Velavant: <strong>не собираются</strong> (технические и рекламные идентификаторы могут обрабатываться исключительно официальным SDK площадки, см. раздел 5)."
+          : "Персональные данные на серверах Velavant: <strong>не собираются</strong> (технические и платёжные данные при добровольном использовании функций магазина могут обрабатываться исключительно официальным SDK площадки, см. раздел 5)."
         : "Персональные данные (имя, телефон, почта, геолокация, контакты, рекламный ID): <strong>не собираются</strong>."
       : "Обработка данных ограничена минимумом, необходимым для работы функций приложения.",
     priv.hasAccounts === false
@@ -1390,16 +1392,22 @@ function renderProjectPrivacyPage(site, project) {
       : "Реклама: используется официальный рекламный SDK площадки (раскрыт в разделе 5 и декларации магазина).",
     priv.hasIap === false
       ? "Внутриигровые покупки и платежи: <strong>отсутствуют</strong>."
-      : "Внутриигровые покупки: обрабатываются исключительно платёжным шлюзом магазина приложений.",
+      : priv.iapDeclaration && priv.iapDeclaration.ru
+        ? priv.iapDeclaration.ru
+        : "Внутриигровые покупки: обрабатываются исключительно платёжным шлюзом магазина приложений.",
     priv.hasThirdPartySdk === false
       ? "Сторонние аналитические и трекинговые SDK: <strong>отсутствуют (0 SDK)</strong>."
-      : "Сторонние SDK: только официальные SDK площадок (сейвы, лидерборд, реклама/платежи площадки), раскрытые в разделе 5."
+      : priv.sdkDeclaration && priv.sdkDeclaration.ru
+        ? priv.sdkDeclaration.ru
+        : "Сторонние SDK: только официальные SDK площадок (сейвы, лидерборд, реклама/платежи площадки), раскрытые в разделе 5."
   ];
 
   const dataDeclarationEn = [
     priv.collectsData === false
       ? hasPlatformSdkOrAds
-        ? "Personal data on Velavant servers: <strong>not collected</strong> (technical and advertising identifiers may be processed solely by the official host platform SDK; see Section 5)."
+        ? priv.hasAds
+          ? "Personal data on Velavant servers: <strong>not collected</strong> (technical and advertising identifiers may be processed solely by the official host platform SDK; see Section 5)."
+          : "Personal data on Velavant servers: <strong>not collected</strong> (technical and billing data for optional store features may be processed solely by the official store SDK; see Section 5)."
         : "Personal data (name, phone, email, location, contacts, advertising ID): <strong>not collected</strong>."
       : "Data handling is strictly limited to core functionality.",
     priv.hasAccounts === false
@@ -1410,27 +1418,37 @@ function renderProjectPrivacyPage(site, project) {
       : "Advertising: powered strictly by the official host platform SDK (disclosed in Section 5 and store declarations).",
     priv.hasIap === false
       ? "In-app purchases and billing: <strong>none</strong>."
-      : "In-app purchases: processed strictly by the respective app store billing system.",
+      : priv.iapDeclaration && priv.iapDeclaration.en
+        ? priv.iapDeclaration.en
+        : "In-app purchases: processed strictly by the respective app store billing system.",
     priv.hasThirdPartySdk === false
       ? "Third-party analytics or tracking SDKs: <strong>none (0 SDKs)</strong>."
-      : "Third-party SDKs: strictly official host platform SDKs (saves, leaderboards, platform ads/billing) disclosed in Section 5."
+      : priv.sdkDeclaration && priv.sdkDeclaration.en
+        ? priv.sdkDeclaration.en
+        : "Third-party SDKs: strictly official host platform SDKs (saves, leaderboards, platform ads/billing) disclosed in Section 5."
   ];
 
   const permsCount = Number(priv.permissionsCount) || 0;
-  const modeSummaryRu = priv.offlineOnly
-    ? permsCount === 0
-      ? "100% офлайн · 0 разрешений"
-      : `100% офлайн · ${permsCount} разр. (без сети)`
-    : priv.hasThirdPartySdk
-      ? "SDK площадки · без сервера Velavant"
-      : "Локальные сейвы · минимум данных";
-  const modeSummaryEn = priv.offlineOnly
-    ? permsCount === 0
-      ? "100% Offline · 0 Permissions"
-      : `100% Offline · ${permsCount} Perm. (No Network)`
-    : priv.hasThirdPartySdk
-      ? "Platform SDK · No Velavant Server"
-      : "Local Saves · Data Minimization";
+  const permsCountRu = (priv.permissionsCountDisplay && priv.permissionsCountDisplay.ru) || String(permsCount);
+  const permsCountEn = (priv.permissionsCountDisplay && priv.permissionsCountDisplay.en) || String(permsCount);
+  const modeSummaryRu =
+    (priv.modeSummary && priv.modeSummary.ru) ||
+    (priv.offlineOnly
+      ? permsCount === 0
+        ? "100% офлайн · 0 разрешений"
+        : `100% офлайн · ${permsCount} разр. (без сети)`
+      : priv.hasThirdPartySdk
+        ? "SDK площадки · без сервера Velavant"
+        : "Локальные сейвы · минимум данных");
+  const modeSummaryEn =
+    (priv.modeSummary && priv.modeSummary.en) ||
+    (priv.offlineOnly
+      ? permsCount === 0
+        ? "100% Offline · 0 Permissions"
+        : `100% Offline · ${permsCount} Perm. (No Network)`
+      : priv.hasThirdPartySdk
+        ? "Platform SDK · No Velavant Server"
+        : "Local Saves · Data Minimization");
 
   const ruSections = [
     {
@@ -1449,7 +1467,7 @@ function renderProjectPrivacyPage(site, project) {
     {
       title: "3. Разрешения устройства",
       paragraphs: [
-        `Приложение придерживается принципа минимальных привилегий (запрашиваемых системных разрешений: <strong>${escapeHtml(priv.permissionsCount || 0)}</strong>):`
+        `Приложение придерживается принципа минимальных привилегий (запрашиваемых системных разрешений: <strong>${escapeHtml(permsCountRu)}</strong>):`
       ],
       items: permsRu.map((x) => escapeHtml(x))
     },
@@ -1501,7 +1519,7 @@ function renderProjectPrivacyPage(site, project) {
     {
       title: "3. Device Permissions",
       paragraphs: [
-        `The application follows strict least-privilege principles (system permissions requested: <strong>${escapeHtml(priv.permissionsCount || 0)}</strong>):`
+        `The application follows strict least-privilege principles (system permissions requested: <strong>${escapeHtml(permsCountEn)}</strong>):`
       ],
       items: permsEn.map((x) => escapeHtml(x))
     },
@@ -1637,9 +1655,10 @@ function renderTermsPage(site, projects) {
       ]
     },
     {
-      title: "4. Магазины приложений и обновления",
+      title: "4. Магазины приложений, добровольная поддержка и обновления",
       paragraphs: [
-        `Игры Velavant распространяются через официальные площадки (${escapeHtml(storesText)}). Условия загрузки, возврата средств (если применимо) и автоматических обновлений дополнительно регулируются правилами соответствующего магазина.`,
+        `Игры Velavant распространяются через официальные площадки (${escapeHtml(storesText)}). Условия загрузки, оплаты, возврата средств (если применимо) и автоматических обновлений дополнительно регулируются правилами соответствующего магазина.`,
+        "В отдельных сборках игр для RuStore может присутствовать функция добровольной поддержки автора через официальный платёжный сервис RuStore Pay SDK (платёжный агент: ООО «Много приложений»). Такой платёж является полностью добровольным, не открывает скрытых игровых преимуществ и не влияет на баланс; расчёты, выдача чеков и рассмотрение запросов на возврат осуществляются через платформу RuStore в соответствии с её правилами.",
         "Студия вправе выпускать обновления, исправления баланса и улучшения совместимости. Мы стремимся сохранять совместимость локальных сохранений при обновлениях."
       ]
     },
@@ -1690,9 +1709,10 @@ function renderTermsPage(site, projects) {
       ]
     },
     {
-      title: "4. App Stores & Updates",
+      title: "4. App Stores, Voluntary Support & Updates",
       paragraphs: [
         `Official Velavant releases are distributed via authorized stores (${escapeHtml(storesText)}). Downloads, billing or refunds (where applicable), and automatic updates are also governed by each platform's own terms.`,
+        "Selected RuStore builds may offer an optional voluntary developer-support tip processed exclusively via the official RuStore Pay SDK (payment agent: OOO Mnogo Prilozheniy / RuStore). Voluntary support grants no gameplay advantage and does not affect balance; billing, receipts, and refund requests are handled directly by RuStore under its store rules.",
         "We may release patches, balance updates, and compatibility improvements while aiming to preserve local save compatibility whenever possible."
       ]
     },
