@@ -1485,7 +1485,7 @@
     "flagship": false,
     "order": 5,
     "packageId": "ru.velavant.prismforge",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "ageRating": "6+",
     "platforms": [
       "Android"
@@ -1548,14 +1548,29 @@
     },
     "stores": [
       {
+        "id": "appgallery",
+        "type": "appgallery",
+        "available": true,
+        "primary": true,
+        "url": "https://appgallery.huawei.com/app/C120299595",
+        "sublabel": {
+          "ru": "Доступно в",
+          "en": "Explore it on"
+        },
+        "label": {
+          "ru": "Huawei AppGallery",
+          "en": "Huawei AppGallery"
+        }
+      },
+      {
         "id": "apk-direct",
         "type": "apk",
         "available": true,
-        "primary": true,
+        "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Prismforge.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~32 МБ)",
-          "en": "Download APK (Android, ~32 MB)"
+          "ru": "Скачать APK (Android, ~29 МБ)",
+          "en": "Download APK (Android, ~29 MB)"
         }
       },
       {
@@ -1571,21 +1586,6 @@
         "label": {
           "ru": "RuStore",
           "en": "RuStore"
-        }
-      },
-      {
-        "id": "appgallery",
-        "type": "appgallery",
-        "available": false,
-        "primary": false,
-        "url": "",
-        "sublabel": {
-          "ru": "Доступно в",
-          "en": "Explore it on"
-        },
-        "label": {
-          "ru": "Huawei AppGallery",
-          "en": "Huawei AppGallery"
         }
       }
     ],
@@ -1797,7 +1797,7 @@
     "featured": true,
     "order": 6,
     "packageId": "com.proba999.game",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "ageRating": "16+",
     "platforms": [
       "Android",
@@ -1894,8 +1894,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~48 МБ)",
-          "en": "Download APK (Android, ~48 MB)"
+          "ru": "Скачать APK (Android, ~46 МБ)",
+          "en": "Download APK (Android, ~46 MB)"
         }
       },
       {
@@ -1905,8 +1905,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Proba999-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~57 МБ)",
-          "en": "Download for PC (Windows, ~57 MB)"
+          "ru": "Скачать для ПК (Windows, ~46 МБ)",
+          "en": "Download for PC (Windows, ~46 MB)"
         }
       },
       {
@@ -2237,8 +2237,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7.apk",
         "label": {
-          "ru": "Скачать APK (Android, ~54 МБ)",
-          "en": "Download APK (Android, ~54 MB)"
+          "ru": "Скачать APK (Android, ~60 МБ)",
+          "en": "Download APK (Android, ~60 MB)"
         }
       },
       {
@@ -2248,8 +2248,8 @@
         "primary": false,
         "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Shlyuz7-Windows.zip",
         "label": {
-          "ru": "Скачать для ПК (Windows, ~54 МБ)",
-          "en": "Download PC (Windows, ~54 MB)"
+          "ru": "Скачать для ПК (Windows, ~60 МБ)",
+          "en": "Download PC (Windows, ~60 MB)"
         }
       },
       {
