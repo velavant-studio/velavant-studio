@@ -514,8 +514,8 @@ async function runTests() {
       const cdPageEn = await httpGet(port, "/en/projects/crimson-dossier/");
       assert.equal(cdPageEn.status, 200);
       assert.ok(cdPageEn.body.includes("75 MB") && cdPageEn.body.includes("https://www.rustore.ru/catalog/app/ru.velavant.crimson_dossier"));
-      assert.ok(homeEn.body.includes("APK · 48 MB"));
-      assert.ok(homeEn.body.includes("APK · 54 MB"));
+      assert.ok(homeEn.body.includes("APK · 46 MB"));
+      assert.ok(homeEn.body.includes("APK · 60 MB"));
 
       const proj = await httpGet(port, "/projects/porubezhye/");
       assert.equal(proj.status, 200);
@@ -527,7 +527,7 @@ async function runTests() {
 
       const pfProj = await httpGet(port, "/projects/prismforge/");
       assert.equal(pfProj.status, 200);
-      assert.ok(pfProj.body.includes("Лучелом") && pfProj.body.includes("Prismforge.apk"));
+      assert.ok(pfProj.body.includes("Лучелом") && pfProj.body.includes("Prismforge.apk") && pfProj.body.includes("https://appgallery.huawei.com/app/C120299595"));
       const sh7Proj = await httpGet(port, "/projects/shlyuz-7/");
       assert.equal(sh7Proj.status, 200);
       assert.ok(sh7Proj.body.includes("https://appgallery.huawei.com/app/C120269299") && sh7Proj.body.includes("Shlyuz7-Windows.zip"));
