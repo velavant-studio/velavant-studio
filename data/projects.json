@@ -1659,7 +1659,7 @@
     "ru": {
       "title": "Лучелом",
       "fullTitle": "Лучелом (Prismforge)",
-      "statusLabel": "Релиз v1.0.0 · Android (APK)",
+      "statusLabel": "Релиз v1.0.2 · Android (APK)",
       "genre": "Оптический билд-рогалик · 9:16 одной рукой · Офлайн",
       "shortDesc": "Расставьте кристаллы в латунной астролябии, сверьте точный расчёт лучей до выстрела и решите: сберечь камень или взорвать его «Последним светом» ради решающего залпа. 72 кристалла, 5 Оправ, офлайн.",
       "longDesc": [
@@ -1672,7 +1672,7 @@
         "Одной рукой",
         "Офлайн"
       ],
-      "storesNote": "Официальная подписанная сборка Velavant (v1.0.1, 32 МБ APK) через GitHub Releases · На модерации в Huawei AppGallery, готовится к RuStore",
+      "storesNote": "Официальная подписанная сборка Velavant (v1.0.2, ~29 МБ APK) в Huawei AppGallery и через GitHub Releases · Готовится к RuStore",
       "coverAlt": "Лучелом (Prismforge): оптический билд-рогалик внутри латунной астролябии",
       "features": [
         {
@@ -1697,7 +1697,7 @@
         },
         {
           "title": "Компактная сборка, шрифт 200% и 0 разрешений",
-          "text": "APK весит ~32 МБ, автосохранение срабатывает после каждого хода, шрифт увеличивается до 200%, а обучение занимает полминуты. Без сети и разрешений Android."
+          "text": "APK весит ~29 МБ, автосохранение срабатывает после каждого хода, шрифт увеличивается до 200%, а обучение занимает полминуты. Без сети и разрешений Android."
         }
       ],
       "systemRequirements": [
@@ -1707,7 +1707,7 @@
         },
         {
           "label": "Память",
-          "value": "От 2 ГБ ОЗУ · ~32 МБ APK (~70 МБ места)"
+          "value": "От 2 ГБ ОЗУ · ~29 МБ APK (~70 МБ места)"
         },
         {
           "label": "Интернет",
@@ -1726,7 +1726,7 @@
     "en": {
       "title": "Prismforge",
       "fullTitle": "Prismforge (Luchelom)",
-      "statusLabel": "Release v1.0.0 · Android (APK)",
+      "statusLabel": "Release v1.0.2 · Android (APK)",
       "genre": "Optical Build Roguelike · One-Hand 9:16 · Offline",
       "shortDesc": "Arrange crystals inside a brass astrolabe, read the exact beam calculation before committing, and decide whether to keep a gem intact or shatter it in a Last Light burst. 72 crystals, 5 Frames, offline.",
       "longDesc": [
@@ -1739,7 +1739,7 @@
         "One-Hand Play",
         "Offline"
       ],
-      "storesNote": "Official signed Velavant build (v1.0.1, 32 MB APK) via GitHub Releases · In Huawei AppGallery review, preparing for RuStore",
+      "storesNote": "Official signed Velavant build (v1.0.2, ~29 MB APK) on Huawei AppGallery and GitHub Releases · Preparing for RuStore",
       "coverAlt": "Prismforge: optical build-roguelike set inside a brass astrolabe",
       "features": [
         {
@@ -1764,7 +1764,7 @@
         },
         {
           "title": "Compact APK, 200% Font Scale & 0 Permissions",
-          "text": "Lightweight 32 MB APK, instant autosave after every turn, 200% UI font scaling, a 30-second hands-on tutorial, and 0 Android permissions."
+          "text": "Lightweight ~29 MB APK, instant autosave after every turn, 200% UI font scaling, a 30-second hands-on tutorial, and 0 Android permissions."
         }
       ],
       "systemRequirements": [
@@ -1774,7 +1774,7 @@
         },
         {
           "label": "Memory & Storage",
-          "value": "2 GB RAM · ~32 MB APK (~70 MB free space)"
+          "value": "2 GB RAM · ~29 MB APK (~70 MB free space)"
         },
         {
           "label": "Connection",
@@ -2025,7 +2025,7 @@
     "ru": {
       "title": "Проба 999",
       "fullTitle": "Проба 999: Ломбард и мастер подделок 1995",
-      "statusLabel": "Релиз v1.4.0 · Android / ПК",
+      "statusLabel": "Релиз v1.4.1 · Android / ПК",
       "genre": "Нуар-симулятор ломбарда и мастера подделок · Офлайн",
       "shortDesc": "Приволжск, осень 1995 года. Под зелёной лампой ломбарда вы собираете фальшивые слитки и часы из неидеальных металлов, бьёте клеймо «999» ради ×3 выручки и держите удар на проверке скупщика.",
       "longDesc": [
@@ -2038,7 +2038,7 @@
         "Дуэль проверок",
         "Офлайн"
       ],
-      "storesNote": "Официальные сборки v1.4.0 (Android APK и ПК Windows) доступны напрямую; также на itch.io · На модерации в Huawei AppGallery и VK Play, черновик RuStore готов",
+      "storesNote": "Официальные сборки v1.4.1 (Android APK и ПК Windows) доступны напрямую и на itch.io · В Huawei AppGallery (обновление v1.4.1 на проверке), на модерации в RuStore и VK Play",
       "coverAlt": "Проба 999: нуарный стол скупщика 1995 года с тёплой лампой на зелёном сукне, весами и золотым слитком 999",
       "features": [
         {
@@ -2080,7 +2080,7 @@
     "en": {
       "title": "Proba 999",
       "fullTitle": "Proba 999: 1995 Pawnshop & Forger Simulator",
-      "statusLabel": "Release v1.4.0 · Android / PC",
+      "statusLabel": "Release v1.4.1 · Android / PC",
       "genre": "Noir Pawnshop & Forgery Workbench Sim · Offline",
       "shortDesc": "Privolzhsk, autumn 1995. Under a green pawnshop lamp, build counterfeit gold bars and luxury watches from flawed metals, strike the 999 hallmark for ×3 payout, and survive the buyer's inspection duel.",
       "longDesc": [
@@ -2093,7 +2093,7 @@
         "Inspection Duels",
         "Offline"
       ],
-      "storesNote": "Official v1.4.0 builds (Android APK & Windows PC) via direct download; also on itch.io · In Huawei AppGallery & VK Play review, RuStore release coming soon",
+      "storesNote": "Official v1.4.1 builds (Android APK & Windows PC) via direct download and itch.io · Live in Huawei AppGallery (v1.4.1 update in review), in RuStore & VK Play review",
       "coverAlt": "Proba 999: 1995 noir pawnshop desk with a warm banker's lamp on green felt, brass scales, and 999 gold ingot",
       "features": [
         {
@@ -2368,7 +2368,7 @@
     "ru": {
       "title": "Ночной шлюз-7",
       "fullTitle": "Ночной шлюз-7: Тактический триллер диспетчера 1986",
-      "statusLabel": "Релиз v1.4.0 · Android / ПК",
+      "statusLabel": "Релиз v1.4.1 · Android / ПК",
       "genre": "Ретро-футуристичный тактический триллер · Офлайн",
       "shortDesc": "Ноябрь 1986 года, станция «Орбита-7». Вы за ЭЛТ-пультом СКД-84 без оружия: четыре перемычки питания на шесть цепей, рация и датчики без лиц. Подадите ток в один отсек, и в соседнем распахнутся двери.",
       "longDesc": [
@@ -2423,7 +2423,7 @@
     "en": {
       "title": "Night Airlock-7",
       "fullTitle": "Night Airlock-7 (Nochnoy Shlyuz-7): 1986 Dispatcher Thriller",
-      "statusLabel": "Release v1.4.0 · Android / PC",
+      "statusLabel": "Release v1.4.1 · Android / PC",
       "genre": "Retro-Futuristic Tactical Thriller · Offline",
       "shortDesc": "November 1986, orbital station Orbita-7. You sit unarmed at the SKD-84 CRT console: four power jumpers for six circuits, a crackling radio, and sensors without faces. Power one bay and the next bulkhead springs open.",
       "longDesc": [
