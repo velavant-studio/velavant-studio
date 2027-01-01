@@ -3337,7 +3337,7 @@
     "flagship": false,
     "order": 11,
     "packageId": "web.velavant.shred_yard",
-    "version": "1.4.1",
+    "version": "1.4.4",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -3885,7 +3885,7 @@
     "featured": false,
     "order": 13,
     "packageId": "web.velavant.bolt_sort",
-    "version": "1.1.0",
+    "version": "1.1.2",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
@@ -4182,7 +4182,7 @@
     "featured": false,
     "order": 14,
     "packageId": "web.velavant.sand_cascade",
-    "version": "0.6.2",
+    "version": "0.6.5",
     "ageRating": "6+",
     "platforms": [
       "Web (HTML5)"
