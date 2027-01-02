@@ -5,7 +5,7 @@
     "featured": true,
     "order": 1,
     "packageId": "ru.porubezhye.game",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "ageRating": "12+",
     "platforms": [
       "Android",
@@ -263,7 +263,7 @@
     "ru": {
       "title": "Порубежье",
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
-      "statusLabel": "Релиз v1.2.0 · Android / ПК",
+      "statusLabel": "Релиз v1.2.1 · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
       "shortDesc": "Пошаговая тактика старой школы в мрачной славянской сказке и под одну руку на телефоне. У острога встала стужа Марены - отстраивай крепость, собирай дружину и ломай нечисть через её же приметы, а не слепой силой. Полностью офлайн, без рекламы и пейволлов.",
       "longDesc": [
@@ -330,7 +330,7 @@
     "en": {
       "title": "Porubezhye",
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
-      "statusLabel": "Release v1.2.0 · Android / PC",
+      "statusLabel": "Release v1.2.1 · Android / PC",
       "genre": "Turn-based Slavic Tactics · Offline",
       "shortDesc": "An old-school turn-based hex tactics game steeped in dark Slavic folklore and built for one-handed portrait play. Rebuild your frontier fortress, raise a warband, and exploit folklore omens instead of brute-forcing fights. Completely offline, with no ads or paywalls.",
       "longDesc": [
